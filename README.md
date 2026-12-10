@@ -62,7 +62,15 @@
 
 ## 스크린샷
 
-배포 후 추가됩니다.
+배포본(PC)에서 촬영했습니다.
+
+| 타이틀 | 인게임 HUD |
+| --- | --- |
+| ![타이틀](screenshots/42-shot-1-title.png) | ![인게임 HUD](screenshots/43-shot-2-gameplay.png) |
+
+| 스킬 트리 |
+| --- |
+| ![스킬 트리](screenshots/44-shot-3-skills.png) |
 
 ## 원작 숫자 (원본 README 발췌)
 
