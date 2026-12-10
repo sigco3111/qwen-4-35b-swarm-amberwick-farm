@@ -25,7 +25,7 @@ On my last two videos, lots of people asked the same thing: *what if Qwen was al
 
 ## How we ran it
 
-1. **One prompt, nothing else.** I took the two farm games from my last videos (the one the team built and the one Opus built alone) and turned everything they had into one long prompt. That prompt is the only help Qwen got.
+1. **One prompt, nothing else.** I took the two farm games from my last videos (the one the team built and the one Opus built alone) and turned everything they had into one long prompt. That prompt is the only help Qwen got. **It's in this repo: [`PROMPT.md`](PROMPT.md)**, exactly as Qwen got it in round 1. Later, my three owner notes (below) were added at the top of it, word for word.
 2. **A Qwen orchestrator.** It read the prompt, wrote a full design (it named the game Amberwick Farm), split the work into jobs and wrote a brief for each agent.
 3. **Six Qwen agents, each with its own files:**
    - `core` runs the main loop
@@ -98,7 +98,8 @@ Then open http://localhost:8000.
 
 ## Notes
 
-- The code is exactly what Qwen wrote, with one change: short quotes from my private prompt were removed from the code comments and replaced with `[...]`. The game itself is unchanged. The comments still refer to prompt sections, rounds and design notes by number.
+- The code is exactly what Qwen wrote, with one change: short quotes from the prompt were removed from the code comments and replaced with `[...]`. The game itself is unchanged. The comments still refer to prompt sections (see `PROMPT.md`), rounds and design notes by number.
+- `PROMPT.md` says to load three.js from `../../vendor/`. That was the folder layout during the run. In this repo it is `./vendor/`.
 - `vendor/` holds the parts of [three.js](https://threejs.org) r187 the game uses (MIT licence, see `vendor/LICENSE`). The import map in `index.html` was changed to point at this local copy.
 
 Made for the Code Bear YouTube channel.
