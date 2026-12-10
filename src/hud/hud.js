@@ -2,7 +2,7 @@
 // Every number is read from S; the DOM is only touched when a value actually changes.
 
 import { D, cropPal, camera, toolBox, clockInfo } from './deps.js';
-import { el, canvas, money, clockOf, phaseOf, titleCase, drawIcon, clamp, iconCanvas, grp } from './dom.js';
+import { phaseKo, el, canvas, money, clockOf, phaseOf, titleCase, drawIcon, clamp, iconCanvas, grp } from './dom.js';
 import { createMinimap } from './minimap.js';
 import { createOrderChip } from './orders.js';
 import { createPour } from './pour.js';
@@ -41,7 +41,7 @@ export function createHud(layer, opts){
   const fieldHead = el('div', 'fhead');
   const fieldIcon = canvas(20, 20); fieldIcon.className = 'ficon';
   const fieldSwatch = el('span', 'fswatch');
-  const fieldName = el('div', 'fname', 'Amberwick Farm');
+  const fieldName = el('div', 'fname', '앰버윅 농장');
   fieldHead.appendChild(fieldIcon); fieldHead.appendChild(fieldSwatch); fieldHead.appendChild(fieldName);
   const fieldBar = el('div', 'bar thin'); const fieldFill = el('i');
   fieldBar.appendChild(fieldFill);
@@ -78,8 +78,8 @@ export function createHud(layer, opts){
   const clockCard = el('div', 'panel clock-card');
   const clockRow = el('div', 'row');
   const weatherCv = canvas(24, 24); weatherCv.className = 'weather';
-  const clockText = el('div', 'clock', 'Day 1 - 17:20');
-  const phaseText = el('div', 'phase', 'Golden hour');
+  const clockText = el('div', 'clock', '1일차 - 17:20');
+  const phaseText = el('div', 'phase', '황금 시간대');
   /* ROUND 15 (P10, the owner's clock). The owner asked for a 15-minute day and a 2-minute
      night, so "Day 5 - 15:35" alone no longer tells a player anything about how much time
      is left: the day band races at 1x and the night band at 5x, and `S.dayLength` is now the
@@ -110,11 +110,11 @@ export function createHud(layer, opts){
   moneyRow.appendChild(curSym); moneyRow.appendChild(amtText);
   const sack = el('div', 'sack');
   const sackTop = el('div', 'stop');
-  const sackLabel = el('span', 'label', 'Sack');
+  const sackLabel = el('span', 'label', '자루');
   const sackCap = el('span', 'cap num', '0 / 200');
   sackTop.appendChild(sackLabel); sackTop.appendChild(sackCap);
   const sackBar = el('div', 'bar'); const sackFill = el('i'); sackBar.appendChild(sackFill);
-  const sackWarn = el('div', 'warn', 'Sack full - sell at the trailer');
+  const sackWarn = el('div', 'warn', '자루가 가득 - 트레일러에서 팔기');
   sack.appendChild(sackTop); sack.appendChild(sackBar); sack.appendChild(sackWarn);
   const goods = el('div', 'goods');
   moneyCard.appendChild(saleLine);
@@ -127,12 +127,12 @@ export function createHud(layer, opts){
      the player gets one quiet 1.5 s line above the money card. */
   const savePill = el('div', 'savepill hidden');
   savePill.appendChild(el('i', 'dot'));
-  savePill.appendChild(el('span', null, 'saved'));
+  savePill.appendChild(el('span', null, '저장됨'));
   bl.insertBefore(savePill, moneyCard);
   let savePillT = 0;
   D.on('save:done', e => {
     const ms = e && typeof e.ms === 'number' ? ' - ' + Math.round(e.ms) + ' ms' : '';
-    savePill.lastChild.textContent = 'saved' + ms;
+    savePill.lastChild.textContent = '저장됨' + ms;
     savePill.classList.remove('hidden');
     if (savePillT) clearTimeout(savePillT);
     savePillT = setTimeout(() => { savePillT = 0; savePill.classList.add('hidden'); }, 1500);
@@ -143,30 +143,30 @@ export function createHud(layer, opts){
   // (round 2 brief 4). It rides ABOVE the money card so the money never moves.
   const machineCard = el('div', 'panel machine-card hidden');
   const mRowTop = el('div', 'mrow');
-  const machineKind = el('div', 'mk', 'Tractor');
+  const machineKind = el('div', 'mk', '트랙터');
   const speedEl = el('div', 'mspd num', '0 km/h');
   mRowTop.appendChild(machineKind); mRowTop.appendChild(speedEl);
   const tankRow = el('div', 'mrow');
-  const tankLabel = el('div', 'mlab', 'Tank');
+  const tankLabel = el('div', 'mlab', '탱크');
   const tankBar = el('div', 'bar'); const tankFill = el('i'); tankBar.appendChild(tankFill);
   const tankNum = el('div', 'mnum num', '0');
   tankRow.appendChild(tankLabel); tankRow.appendChild(tankBar); tankRow.appendChild(tankNum);
   const trailerRow = el('div', 'mrow');
-  const trailerLabel = el('div', 'mlab', 'Trailer');
+  const trailerLabel = el('div', 'mlab', '트레일러');
   const trailerBar = el('div', 'bar'); const trailerFill = el('i'); trailerBar.appendChild(trailerFill);
   const trailerNum = el('div', 'mnum num', '0');
   trailerRow.appendChild(trailerLabel); trailerRow.appendChild(trailerBar); trailerRow.appendChild(trailerNum);
   // the full warning (round 3, DESIGN 21.3; round 4 brief 1 gives it the right words per
   // machine): the combine unloads at the barn or the trailer, the tractor's grain lives in
   // the towed trailer and is sold at the farm trailer.
-  const tankFull = el('div', 'mfull hidden', 'Tank full - park by the trailer and press E');
+  const tankFull = el('div', 'mfull hidden', '탱크 가득 - 트레일러 옆에 주차하고 E');
   // the straw chute and the unloading arm, lit while they run (combine)
   const mWork = el('div', 'mwork hidden');
-  const chutePill = el('span', 'mchip', 'straw chute');
-  const armPill = el('span', 'mchip', 'unloading arm');
+  const chutePill = el('span', 'mchip', '짚 내보내기');
+  const armPill = el('span', 'mchip', '내리는 팔');
   mWork.appendChild(chutePill); mWork.appendChild(armPill);
   const mFoot = el('div', 'mfoot');
-  const cutEl = el('span', 'cut', 'Cutter 3 m');
+  const cutEl = el('span', 'cut', '예초 폭 3m');
   const modeEl = el('span', 'mode dim', 'idle');
   mFoot.appendChild(cutEl); mFoot.appendChild(modeEl);
   machineCard.appendChild(mRowTop); machineCard.appendChild(tankRow);
@@ -183,16 +183,16 @@ export function createHud(layer, opts){
   const goalNeed = el('span', 'gneed', '');
   goalChip.appendChild(goalName); goalChip.appendChild(goalNeed);
   const badge = el('div', 'skill-badge hidden', '1');
-  badge.title = 'Skill points - press Tab';
+  badge.title = '스킬 포인트 - Tab으로 열기';
   badge.style.pointerEvents = 'auto'; badge.style.cursor = 'pointer';
   // when everything is bought the goal chip goes away; the points then get their own pill
   const soloTip = el('div', 'goal-chip hidden');
   soloTip.style.pointerEvents = 'auto'; soloTip.style.cursor = 'pointer';
-  soloTip.title = 'Skill points - press Tab';
+  soloTip.title = '스킬 포인트 - Tab으로 열기';
   const soloNum = el('span', 'gname', '1');
   soloTip.appendChild(el('span', 'dot'));
   soloTip.appendChild(soloNum);
-  soloTip.appendChild(el('span', 'gneed', 'skill points - Tab'));
+  soloTip.appendChild(el('span', 'gneed', '스킬 포인트 - Tab'));
   goalWrap.appendChild(goalChip); goalWrap.appendChild(badge); goalWrap.appendChild(soloTip);
   bc.appendChild(goalWrap);
 
@@ -249,8 +249,8 @@ export function createHud(layer, opts){
      `weather:set` payload that carried one, then `World.rainbow` if land ever exports
      it. With none of the three the bow is 0 and the chip shows the phase - honest. */
   const WEATHER_SKY = {
-    storm: { text: 'Storm',        cls: 'wx-storm',   icon: 'storm'   },
-    rain:  { text: 'Rain showers', cls: 'wx-rain',    icon: 'rain'    },
+    storm: { text: '폭풍',        cls: 'wx-storm',   icon: 'storm'   },
+    rain:  { text: '소나기', cls: 'wx-rain',    icon: 'rain'    },
   };
   let bowLatch = -1;                       // the last `bow` a weather:set payload carried
   /** the rainbow, 0..1, from core's state - never inferred, never latched past the payload */
@@ -275,8 +275,8 @@ export function createHud(layer, opts){
     const w = (s.weather && s.weather.kind) || 'clear';
     const wx = WEATHER_SKY[w];
     if (wx) return wx;
-    if (bowUp(s)) return { text: 'Rainbow', cls: 'wx-rainbow', icon: 'rainbow' };
-    const base = titleCase(ph === 'golden' ? 'golden hour' : ph);
+    if (bowUp(s)) return { text: '무지개', cls: 'wx-rainbow', icon: 'rainbow' };
+    const base = phaseKo(ph === 'golden' ? 'golden hour' : ph);
     if (w === 'cloud') return { text: base, cls: 'wx-cloud', icon: ph === 'night' || ph === 'dawn' ? 'mooncloud' : 'cloud' };
     return { text: base, cls: '', icon: '' };
   }
@@ -313,7 +313,7 @@ export function createHud(layer, opts){
       if (v != null){
         // two words, two sources, exactly as the contract maps them: the day counts down to
         // night (secsToDusk) and the night counts down to dawn (secsToDawn)
-        txt = (night ? 'dawn in ' : 'night in ') + mmss(v);
+        txt = (night ? '새벽까지 ' : '밤까지 ') + mmss(v);
       }
     }
     if (txt !== lastSub){
@@ -457,7 +457,7 @@ export function createHud(layer, opts){
   }
   /** queue one cut number. `n` is the clump count, `golden` the golden ears. */
   function queueCut(n, golden, big){
-    const text = '+' + n + (golden ? ' golden!' : '');
+    const text = '+' + n + (golden ? ' 황금 이삭!' : '');
     if (cutQueue.length >= CUT_Q_MAX) cutQueue.shift();
     cutQueue.push({ text: text, n: n | 0, big: !!big });
   }
@@ -556,7 +556,7 @@ export function createHud(layer, opts){
     goalName.textContent = g.name || g.id;
     const price = g.price || 0;
     const need = price - (s.money || 0);
-    goalNeed.textContent = need > 0 ? money(need) + ' to go' : 'ready - ' + money(price);
+    goalNeed.textContent = need > 0 ? money(need) + ' 부족' : '구매 가능 - ' + money(price);
   }
 
   function syncBadge(){
@@ -592,8 +592,8 @@ export function createHud(layer, opts){
   }
 
   const MODE_WORD = {
-    idle: 'idle', parked: 'parked', driving: 'driving', cut: 'cutting',
-    cutting: 'cutting', unloading: 'unloading', full: 'trailer full',
+    idle: '대기', parked: '주차', driving: '주행', cut: '베는 중',
+    cutting: '베는 중', unloading: '내리는 중', full: '트레일러 가득',
   };
 
   function syncMachine(){
@@ -610,7 +610,7 @@ export function createHud(layer, opts){
     machineCard.classList.remove('hidden');
     const m = s.machines?.[kind];
     const isCombo = kind === 'combine';
-    const name = isCombo ? 'Combine' : 'Tractor';
+    const name = isCombo ? 'Combine' : '트랙터';
     if (machineKind.textContent !== name) machineKind.textContent = name;
     // round 4 brief 1 (b67a): the combine has NO towed trailer - m.trailer stays 0 - so the
     // trailer row is hidden for it and the card speaks in tank terms; the tractor keeps the
@@ -620,11 +620,11 @@ export function createHud(layer, opts){
       machineCard.classList.toggle('is-combine', isCombo);
       machineCard.classList.toggle('is-tractor', !isCombo);
       trailerRow.classList.toggle('hidden', isCombo);
-      tankLabel.textContent = isCombo ? 'Tank' : 'Hopper';
-      trailerLabel.textContent = 'Trailer';
+      tankLabel.textContent = isCombo ? '탱크' : 'Hopper';
+      trailerLabel.textContent = '트레일러';
       tankFull.textContent = isCombo
-        ? 'Tank full - park by the barn or the trailer and press E'
-        : 'Trailer full - park by the farm trailer and press E to sell';
+        ? '탱크 가득 - 헛간이나 트레일러 옆에 주차하고 E'
+        : '트레일러 가득 - 농장 트레일러 옆에 주차하고 E로 판매';
     }
 
     const tank = (m && m.tank) || 0;
@@ -661,7 +661,7 @@ export function createHud(layer, opts){
     const cw = cutterWidth(kind, m);
     if (cw !== lastCut){
       lastCut = cw;
-      cutEl.textContent = (isCombo ? 'Header ' : 'Cutter ') + cw + ' m';
+      cutEl.textContent = (isCombo ? '헤더 ' : '예초 폭 ') + cw + 'm';
     }
 
     // farmer's mode wins when he sets one; 'idle' while moving is just the default
@@ -714,8 +714,8 @@ export function createHud(layer, opts){
     const n = units > 0 ? units : grain;
     pour.sale(n);
     sackFlash();
-    saleLine.textContent = n > 0 ? grp(n) + ' grain into the trailer'
-                                 : 'The grain is in the trailer';
+    saleLine.textContent = n > 0 ? '곡물 ' + grp(n) + '개를 트레일러에'
+                                 : '곡물이 트레일러에 있어요';
     saleLine.classList.add('on');
     saleLineT = 2.6;
     // the rolling count: from where the number is now to where it is going
@@ -838,7 +838,7 @@ export function createHud(layer, opts){
       }
       if (fieldCard.style.display === 'none') fieldCard.style.display = '';
       if (f){
-        const name = f.name || f.def?.name || titleCase(f.id || 'Field');
+        const name = f.name || f.def?.name || titleCase(f.id || '밭');
         if (name !== lastField){ lastField = name; fieldName.textContent = name; }
         const id = f.id || '';
         const inside = near <= 1;
@@ -867,16 +867,16 @@ export function createHud(layer, opts){
         const totN = tot0;
         const pctv = clamp(pct * 100, 0, 100);
         fieldFill.style.width = (inside ? Math.max(pctv, cutN > 0 ? 1.2 : 0) : 0).toFixed(1) + '%';
-        const ps = !inside ? Math.round(near) + ' m away'
-          : pctv < 1 ? (cutN > 0 ? grp(cutN) + ' / ' + grp(totN) + ' cut' : 'nothing cut yet')
-          : (pctv < 10 ? pctv.toFixed(1) : String(Math.round(pctv))) + '% harvested';
+        const ps = !inside ? Math.round(near) + 'm 거리'
+          : pctv < 1 ? (cutN > 0 ? grp(cutN) + ' / ' + grp(totN) + ' 베기' : '아직 벤 게 없어요')
+          : (pctv < 10 ? pctv.toFixed(1) : String(Math.round(pctv))) + '% 수확';
         if (ps !== lastPctStr){
           lastPctStr = ps;
           fieldPct.textContent = ps;
           fieldPct.classList.toggle('dim', !inside);
           fieldPct.classList.toggle('gold', inside);
         }
-        fieldPct.title = totN ? grp(totN) + ' planted rows in this field' : '';
+        fieldPct.title = totN ? '이 밭에 심긴 줄 ' + grp(totN) + '개' : '';
       } else {
         fieldCard.style.display = 'none';
       }
@@ -885,7 +885,7 @@ export function createHud(layer, opts){
     // clock (4 Hz)
     const t = s.t || 0;
     const ph = s.phase || phaseOf(t);
-    const cs2 = 'Day ' + (s.day || 1) + ' - ' + clockOf(t);
+    const cs2 = (s.day || 1) + '일차 - ' + clockOf(t);
     if (cs2 !== lastClock){ lastClock = cs2; clockText.textContent = cs2; }
     syncClockSub(s, ph);
     const sky = skyLine(s, ph);
@@ -957,7 +957,7 @@ export function createHud(layer, opts){
     D.on('machine:tank', () => { lastTank = -1; lastTrailer = -1; });
     D.on('machine:enter', e => {
       lastTank = -1; lastTrailer = -1; lastSpeed = -1; lastCut = -1;
-      if (e && e.kind) machineKind.textContent = e.kind === 'combine' ? 'Combine' : 'Tractor';
+      if (e && e.kind) machineKind.textContent = e.kind === 'combine' ? 'Combine' : '트랙터';
       machineCard.classList.remove('hidden');
     });
     D.on('machine:exit', () => { machineCard.classList.add('hidden'); lastTank = -1; lastTrailer = -1; });

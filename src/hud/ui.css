@@ -14,6 +14,8 @@
    except on real buttons and real panels.
    ========================================================================= */
 
+@font-face{font-family:'Noto Serif KR';src:url('../../fonts/NotoSerifKR-sub.woff2') format('woff2');font-weight:100 900;font-display:block;}
+@font-face{font-family:'Noto Sans KR';src:url('../../fonts/NotoSansKR-sub.woff2') format('woff2');font-weight:100 900;font-display:block;}
 :root{
   /* palette - round 5: cool glass + one warm accent */
   --panel:      rgba(20,26,36,.78);      /* #141a24 @ .78 */
@@ -50,8 +52,8 @@
   --r-lg:       16px;
 
   /* type */
-  --serif: Georgia,'Times New Roman','Iowan Old Style',serif;
-  --sans: ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --serif:'Noto Serif KR',Georgia,'Times New Roman','Iowan Old Style',serif;
+  --sans:'Noto Sans KR',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --fs:   clamp(12px,1.70vmin,18px);
   --fs-s: clamp(10px,1.38vmin,14px);
   --fs-m: clamp(12px,1.95vmin,20px);

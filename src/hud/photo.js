@@ -16,7 +16,7 @@
 // hides the hud too, instead of leaving the money card floating over the photo.
 
 import { D, camera, renderer } from './deps.js';
-import { el, clamp } from './dom.js';
+import { phaseKo, el, clamp } from './dom.js';
 
 /* ROUND 14 (R11c). The orchestrator's night frame (`farm-125112-85106-02.png`) had four
    pieces of my chrome over an otherwise clean picture: the corner note, the EXP/VIG row,
@@ -38,10 +38,10 @@ const GRADE = 0.25;      // seconds between grade-strip refreshes
    nowhere else, so no piece of the interface is ever tinted, and it is cleared the moment
    photo mode ends - a stale filter on the canvas would follow the player back into the game. */
 const FILTERS = [
-  { id: 'none', label: 'plain', css: '' },
-  { id: 'warm', label: 'warm',  css: 'saturate(1.14) sepia(0.16) hue-rotate(-6deg) brightness(1.03)' },
-  { id: 'cool', label: 'cool',  css: 'saturate(1.06) hue-rotate(10deg) brightness(0.99) contrast(1.03)' },
-  { id: 'mono', label: 'mono',  css: 'grayscale(1) contrast(1.08) brightness(1.02)' },
+  { id: 'none', label: '기본', css: '' },
+  { id: 'warm', label: '따뜻',  css: 'saturate(1.14) sepia(0.16) hue-rotate(-6deg) brightness(1.03)' },
+  { id: 'cool', label: '차분',  css: 'saturate(1.06) hue-rotate(10deg) brightness(0.99) contrast(1.03)' },
+  { id: 'mono', label: '흑백',  css: 'grayscale(1) contrast(1.08) brightness(1.02)' },
 ];
 
 export function createPhoto(root, ui){
@@ -75,10 +75,10 @@ export function createPhoto(root, ui){
   strip.appendChild(gFilter);
   root.appendChild(strip);
 
-  const chip = el('div', 'photo-chip', 'Photo mode - P or Esc to exit');
+  const chip = el('div', 'photo-chip', '포토 모드 - P 또는 Esc로 나가기');
   const note = el('div', 'photo-note',
-    'P hid the whole HUD.  G guides  ·  H chrome  ·  F grade (plain / warm / cool / mono)  ·  ' +
-    'this note fades in 3 s  ·  P or Esc to bring it back.');
+    'P로 HUD 전체를 숨겨요.  G 가이드  ·  H 장식  ·  F 색감 (기본 / 따뜻 / 차분 / 흑백)  ·  ' +
+    '이 메모는 3초 뒤 사라져요  ·  P 또는 Esc로 다시 불러요.');
   const flash = el('div', 'photo-flash');
   const pop = el('div', 'photo-pop');
 
@@ -106,10 +106,10 @@ export function createPhoto(root, ui){
     return { node, sync(){ btns.forEach((b, i) => b.classList.toggle('on', get() === i)); } };
   }
   const evSeg = seg(['-1', '0', '+1'], () => evI, i => { evI = i; });
-  const vgSeg = seg(['off', 'soft', 'deep'], () => vgI, i => { vgI = i; });
-  row.appendChild(el('span', 'pr-l', 'exp'));
+  const vgSeg = seg(['끔', '은은', '진함'], () => vgI, i => { vgI = i; });
+  row.appendChild(el('span', 'pr-l', '노출'));
   row.appendChild(evSeg.node);
-  row.appendChild(el('span', 'pr-l', 'vig'));
+  row.appendChild(el('span', 'pr-l', '비네팅'));
   row.appendChild(vgSeg.node);
   function apply(){
     const e = EV_STOPS[evI];
@@ -195,7 +195,7 @@ export function createPhoto(root, ui){
   function syncGrade(){
     const S = D.S;
     const ph = S.phase || '';
-    gPhase.textContent = ph ? ph.charAt(0).toUpperCase() + ph.slice(1) : 'Golden hour';
+    gPhase.textContent = ph ? phaseKo(ph) : '황금 시간대';
     const k = (S.weather && S.weather.kind) || 'clear';
     gWx.textContent = k === 'clear' ? 'clear' : k;
     const r = renderer();

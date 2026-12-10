@@ -1108,7 +1108,7 @@ function drawCount(n) {
   if (!countCv) return;
   const g = countCv.getContext('2d');
   g.clearRect(0, 0, 256, 128);
-  g.font = 'bold 86px Georgia, "Times New Roman", serif';
+  g.font = 'bold 86px Noto Serif KR, Georgia, "Times New Roman", serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.lineJoin = 'round';

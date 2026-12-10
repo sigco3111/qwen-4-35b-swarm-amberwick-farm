@@ -362,9 +362,9 @@ export function createMinimap(){
         g.fillStyle = 'rgba(12,17,25,.82)';
         const tw = 56, th = 14;
         rrPath(-tw / 2, -th / 2, tw, th, 4); g.fill();
-        g.fillStyle = '#f2e6cd'; g.font = '600 9px ' + 'Georgia,serif';
+        g.fillStyle = '#f2e6cd'; g.font = '600 9px ' + 'Noto Serif KR,Georgia,serif';
         g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText('FOR SALE', 0, 1);
+        g.fillText('매물', 0, 1);
         g.restore();
       }
     }
@@ -451,7 +451,7 @@ export function createMinimap(){
     g.strokeStyle = 'rgba(10,15,22,.7)'; g.lineWidth = 1; g.stroke();
     g.restore();
     g.save();
-    g.font = '700 10px ' + 'Georgia,serif';
+    g.font = '700 10px ' + 'Noto Serif KR,Georgia,serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = 'rgba(242,230,205,.95)';
     g.shadowColor = 'rgba(6,10,17,.9)'; g.shadowBlur = 3;

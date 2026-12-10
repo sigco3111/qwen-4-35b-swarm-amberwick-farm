@@ -37,8 +37,8 @@ let recent = 0;
 let rGrace = 0;
 
 function hint() {
-  if (typeof Hud.toast === 'function') toast('Sack full', 'Sell your grain at the farm trailer', 'warn');
-  else emit('toast', { title: 'Sack full', text: 'Sell your grain at the farm trailer', kind: 'warn' });
+  if (typeof Hud.toast === 'function') toast('자루 가득', '농장 트레일러에서 곡물을 파세요', 'warn');
+  else emit('toast', { title: '자루 가득', text: '농장 트레일러에서 곡물을 파세요', kind: 'warn' });
 }
 
 function wire() {

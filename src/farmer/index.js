@@ -182,7 +182,7 @@ export function init(initScene, initCamera, dom) {
     /* 4.2 m of machine plus a step (round 4, b68: the pill had to reach 8 m) */
     radius: 6.5,
     key: 'E',
-    label: () => (Deps.S.player.inVehicle === 'tractor' ? 'Leave the tractor' : 'Climb into the tractor'),
+    label: () => (Deps.S.player.inVehicle === 'tractor' ? '트랙터에서 내리기' : '트랙터에 타기'),
     price: () => 0,
     enabled: () => !Deps.S.photo && !!(Deps.S.machines && Deps.S.machines.tractor),
     action: () => { Trc.Tractor.toggle(); },
@@ -204,8 +204,8 @@ export function init(initScene, initCamera, dom) {
     radius: 8.5,
     key: 'E',
     label: () => {
-      if (Cmb.Combine.canUnload()) return 'Unload the combine';
-      return Deps.S.player.inVehicle === 'combine' ? 'Leave the combine' : 'Climb into the combine';
+      if (Cmb.Combine.canUnload()) return '콤바인 비우기';
+      return Deps.S.player.inVehicle === 'combine' ? '콤바인에서 내리기' : '콤바인에 타기';
     },
     price: () => 0,
     enabled: () => !Deps.S.photo && !!(Deps.S.machines && Deps.S.machines.combine),
@@ -219,8 +219,8 @@ export function init(initScene, initCamera, dom) {
   };
   Itc.Interact.registerMachine(combineObj);
   Itc.Interact.setUnload([
-    { run: () => { Trc.Tractor.unloadNearby(); }, ready: () => Trc.Tractor.canUnload(), label: 'Unload the tractor' },
-    { run: () => { Cmb.Combine.unloadNearby(); }, ready: () => Cmb.Combine.canUnload(), label: 'Unload the combine' },
+    { run: () => { Trc.Tractor.unloadNearby(); }, ready: () => Trc.Tractor.canUnload(), label: '트랙터 비우기' },
+    { run: () => { Cmb.Combine.unloadNearby(); }, ready: () => Cmb.Combine.canUnload(), label: '콤바인 비우기' },
   ]);
   Cam.Cameras.seats = { tractor: Trc.Tractor.camSeat, combine: Cmb.Combine.camSeat };
   Cam.Cameras.seat = Trc.Tractor.camSeat;      /* one source of truth */

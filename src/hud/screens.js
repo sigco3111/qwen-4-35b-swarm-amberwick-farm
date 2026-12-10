@@ -7,21 +7,21 @@ import { el, canvas, money, drawSheaf, drawIcon, clockOf, keySpan, grp, iconCanv
 import { readOrder, itemLabel } from './orders.js';
 
 const CONTROLS = [
-  ['Click', 'lock the mouse (drag also looks)'],
-  ['Mouse', 'look around'],
-  ['W A S D', 'walk, drive and steer'],
-  ['Shift', 'run'],
-  ['Space', 'jump - brake in a machine'],
-  ['LMB', 'swing the scythe'],
-  ['RMB', 'hold to gather grain'],
-  ['E', 'use: sell, shop, milk, pet, sleep, fish'],
-  ['Tab', 'skill tree'],
-  ['J', 'farm journal'],
-  ['P', 'photo mode'],
-  ['V', 'cycle the camera'],
-  ['M', 'music on and off'],
-  ['Esc', 'pause'],
-  ['1 2 3 4 5', 'morning, noon, golden, sunset, night'],
+  ['Click', '마우스 잠금 (드래그로도 시점 전환)'],
+  ['Mouse', '둘러보기'],
+  ['W A S D', '걷기, 운전, 핸들'],
+  ['Shift', '달리기'],
+  ['Space', '점프 - 기계에서는 브레이크'],
+  ['LMB', '낫 휘두르기'],
+  ['RMB', '누르고 있으면 곡물 줍기'],
+  ['E', '사용: 팔기, 상점, 착유, 쓰다듬기, 잠, 낚시'],
+  ['Tab', '스킬 트리'],
+  ['J', '농장 일지'],
+  ['P', '포토 모드'],
+  ['V', '카메라 전환'],
+  ['M', '음악 켜기/끄기'],
+  ['Esc', '일시정지'],
+  ['1 2 3 4 5', '아침, 정오, 황금, 노을, 밤'],
 ];
 
 function btn(label, cls, fn){
@@ -59,19 +59,19 @@ export function createScreens(root, cb){
     drawSheaf(sheaf.getContext('2d'), 160);
     const bar = el('div', 'bar'); const fill = el('i'); bar.appendChild(fill);
     const pct = el('div', 'lpct', '8%');
-    const txt = el('div', 'ls', 'growing the wheat...');
+    const txt = el('div', 'ls', '밀을 키우는 중...');
     s.appendChild(sheaf);
-    s.appendChild(el('div', 'lt', 'Amberwick Farm'));
+    s.appendChild(el('div', 'lt', '앰버윅 농장'));
     s.appendChild(bar);
     s.appendChild(pct);
     s.appendChild(txt);
     const FLAVOUR = [
-      'growing the wheat...',
-      'waking the roosters...',
-      'filling the trailer...',
-      'sharpening the scythe...',
-      'teaching the dog to follow...',
-      'waiting for the light to turn gold...',
+      '밀을 키우는 중...',
+      '수탉을 깨우는 중...',
+      '트레일러를 채우는 중...',
+      '낫을 가는 중...',
+      '개에게 따라오는 법을 가르치는 중...',
+      '빛이 물들기를 기다리는 중...',
     ];
     let flav = 0, flavT = 0, lastP = -1;
     s.setProgress = p => {
@@ -100,25 +100,25 @@ export function createScreens(root, cb){
     const s = screen('title');
     const poster = el('div', 'poster');
     const card = el('div', 'tcard');
-    card.appendChild(el('div', 'kicker', 'a harvest farm in the valley'));
+    card.appendChild(el('div', 'kicker', '골짜기의 수확 농장'));
     const h1 = el('h1');
-    h1.appendChild(document.createTextNode('Amberwick'));
-    h1.appendChild(el('em', null, 'Farm'));
+    h1.appendChild(document.createTextNode('앰버윅'));
+    h1.appendChild(el('em', null, '농장'));
     card.appendChild(h1);
     card.appendChild(el('div', 'trule'));
-    card.appendChild(el('div', 'tagline', 'Golden wheat to the horizon. One scythe, one sack, one summer.'));
+    card.appendChild(el('div', 'tagline', '수평선까지 황금빛 밀. 낫 하나, 자루 하나, 여름 하나.'));
     const menu = el('div', 'menu');
-    const bNew = btn('New Game', 'primary', () => cb.newGame());
-    const bCont = btn('Continue', '', () => cb.continueGame());
+    const bNew = btn('새 게임', 'primary', () => cb.newGame());
+    const bCont = btn('이어하기', '', () => cb.continueGame());
     menu.appendChild(bNew); menu.appendChild(bCont);
     // the save line under Continue: "Day 5 - $1 000 000" (P1-5)
     const saveLine = el('div', 'tsave');
     menu.appendChild(saveLine);
-    menu.appendChild(btn('How to Play', '', () => cb.show('howto', 'title')));
-    menu.appendChild(btn('Settings', '', () => cb.show('settings', 'title')));
+    menu.appendChild(btn('플레이 방법', '', () => cb.show('howto', 'title')));
+    menu.appendChild(btn('설정', '', () => cb.show('settings', 'title')));
     card.appendChild(menu);
     const foot = el('div', 'tfoot');
-    foot.innerHTML = 'Esc pause&#160;&#160;&#183;&#160;&#160;Tab skills&#160;&#160;&#183;&#160;&#160;J journal&#160;&#160;&#183;&#160;&#160;P photo mode';
+    foot.innerHTML = 'Esc 일시정지&#160;&#160;&#183;&#160;&#160;Tab 스킬&#160;&#160;&#183;&#160;&#160;J 일지&#160;&#160;&#183;&#160;&#160;P 포토 모드';
     card.appendChild(foot);
     poster.appendChild(card);
     s.appendChild(poster);
@@ -149,41 +149,41 @@ export function createScreens(root, cb){
     s.setSave = has => {
       bCont.classList.toggle('off', !has);
       if (has) bCont.removeAttribute('disabled'); else bCont.setAttribute('disabled', '');
-      bCont.textContent = has ? 'Continue' : 'Continue - no save yet';
+      bCont.textContent = has ? '이어하기' : '이어하기 - 저장 없음';
       saveLine.textContent = '';
       if (!has) return;
       const info = saveInfo();
-      if (!info){ saveLine.textContent = 'A farm is waiting.'; return; }
+      if (!info){ saveLine.textContent = '농장이 기다려요.'; return; }
       saveLine.innerHTML = '';
-      saveLine.appendChild(document.createTextNode('Day '));
-      saveLine.appendChild(el('b', null, String(info.day || 1)));
+      saveLine.appendChild(document.createTextNode(''));
+      saveLine.appendChild(el('b', null, (info.day || 1) + '일차'));
       saveLine.appendChild(document.createTextNode(' - '));
       saveLine.appendChild(el('b', null, money(info.money || 0)));
-      saveLine.appendChild(document.createTextNode(' in the jar'));
+      saveLine.appendChild(document.createTextNode(' - 독 안의 돈'));
     };
     s.setSave(false);
   }
 
   /* --------------------------------------------------------- pause */
   {
-    const s = screen('pause');
+    const s = screen('일시정지');
     s.appendChild(el('div', 'scrim'));
     const card = el('div', 'card');
-    card.appendChild(el('h2', null, 'Paused'));
-    card.appendChild(el('div', 'sub', 'The valley waits.'));
+    card.appendChild(el('h2', null, '일시정지'));
+    card.appendChild(el('div', 'sub', '골짜기가 기다려요.'));
     const list = el('div', 'menu-list');
-    list.appendChild(btn('Resume', 'primary wide', () => cb.resume()));
-    list.appendChild(btn('Settings', 'wide', () => cb.show('settings', 'pause')));
-    list.appendChild(btn('How to Play', 'wide', () => cb.show('howto', 'pause')));
-    list.appendChild(btn('Save and quit to title', 'wide', () => cb.quit()));
+    list.appendChild(btn('계속하기', 'primary wide', () => cb.resume()));
+    list.appendChild(btn('설정', 'wide', () => cb.show('settings', '일시정지')));
+    list.appendChild(btn('플레이 방법', 'wide', () => cb.show('howto', '일시정지')));
+    list.appendChild(btn('저장하고 타이틀로', 'wide', () => cb.quit()));
     card.appendChild(list);
     // round 7 (PROMPT 8): a VISIBLE time-of-day switcher. The keys 1-5 already work and
     // the how-to lists them; this is the same five hours you can see and click, and the
     // one that matches the sky is lit.
     const tRow = el('div', 'trow');
-    tRow.appendChild(el('div', 'tlabel', 'Time of day'));
+    tRow.appendChild(el('div', 'tlabel', '시간대'));
     const seg = el('div', 'seg tseg');
-    const TIMES = [['Morning', 0.24], ['Noon', 0.50], ['Golden', 0.635], ['Sunset', 0.76], ['Night', 0.92]];
+    const TIMES = [['아침', 0.24], ['정오', 0.50], ['황금', 0.635], ['노을', 0.76], ['밤', 0.92]];
     const tbtns = [];
     for (const [lab, t] of TIMES){
       const b = el('button', null, lab);
@@ -226,7 +226,7 @@ export function createScreens(root, cb){
       D.audio?.setVolume?.(D.S.volume);
       saveSettings();
     });
-    opt('Volume', vol, '');
+    opt('음량', vol, '');
 
     const music = el('div', 'toggle'); music.appendChild(el('i'));
     music.addEventListener('click', () => {
@@ -235,18 +235,18 @@ export function createScreens(root, cb){
       D.audio?.setMusic?.(D.S.musicOn);
       saveSettings();
     });
-    opt('Music', music, 'M also toggles it');
+    opt('음악', music, 'M으로도 전환돼요');
 
     const sens = el('input', 'rng'); sens.type = 'range'; sens.min = '20'; sens.max = '300'; sens.step = '5';
     sens.addEventListener('input', () => { D.S.sensitivity = sens.value / 100; saveSettings(); });
-    opt('Mouse sensitivity', sens, '');
+    opt('마우스 감도', sens, '');
 
     const qseg = el('div', 'seg');
-    const qh = el('button', null, 'High'), ql = el('button', null, 'Low');
+    const qh = el('button', null, '높음'), ql = el('button', null, '낮음');
     qh.addEventListener('click', () => cb.quality('high'));
     ql.addEventListener('click', () => cb.quality('low'));
     qseg.appendChild(qh); qseg.appendChild(ql);
-    opt('Quality', qseg, 'Low is faster on a laptop');
+    opt('화질', qseg, '노트북에서는 낮음이 빨라요');
 
     const fpsT = el('div', 'toggle'); fpsT.appendChild(el('i'));
     fpsT.addEventListener('click', () => {
@@ -254,7 +254,7 @@ export function createScreens(root, cb){
       fpsT.classList.toggle('on', D.S.showFps);
       saveSettings();
     });
-    opt('FPS counter', fpsT, '');
+    opt('FPS 표시', fpsT, '');
 
     /* ROUND 15 (P10, the owner's clock): one READ-ONLY row. The owner asked for a 15-minute
        day and a 2-minute night; a player cannot tell how long a day is from the HUD alone,
@@ -262,10 +262,10 @@ export function createScreens(root, cb){
        publishes them and fall back to the owner's own words, and the row carries no control:
        nothing on it is adjustable, by design. */
     const clockRow = el('div', 'opt readonly');
-    clockRow.appendChild(el('div', 'oname', 'Day and night'));
-    const clockVal = el('div', 'oval', 'Day 15 min / Night 2 min');
+    clockRow.appendChild(el('div', 'oname', '낮과 밤'));
+    const clockVal = el('div', 'oval', '낮 15분 / 밤 2분');
     clockRow.appendChild(clockVal);
-    clockRow.appendChild(el('div', 'odesc', "the owner's clock"));
+    clockRow.appendChild(el('div', 'odesc', "주인장의 시계"));
     body.appendChild(clockRow);
 
     card.appendChild(body);
@@ -278,13 +278,13 @@ export function createScreens(root, cb){
       fpsT.classList.toggle('on', !!S.showFps);
       qh.classList.toggle('on', S.quality !== 'low');
       ql.classList.toggle('on', S.quality === 'low');
-      let txt = "Day 15 min / Night 2 min", stub = true;
+      let txt = "낮 15분 / 밤 2분", stub = true;
       try {
         const ci = clockInfo();
         stub = !!(ci && ci.stub);
         const dm = ci && typeof ci.daySeconds === 'number' ? Math.round(ci.daySeconds / 60) : 15;
         const nm = ci && typeof ci.nightSeconds === 'number' ? Math.round(ci.nightSeconds / 60) : 2;
-        if (dm > 0 && nm > 0) txt = 'Day ' + dm + ' min / Night ' + nm + ' min';
+        if (dm > 0 && nm > 0) txt = '낮 ' + dm + '분 / 밤 ' + nm + '분';
       } catch (e){ /* nothing answered: the owner's figures stand */ }
       if (clockVal.textContent !== txt) clockVal.textContent = txt;
       clockRow.dataset.clockStub = String(stub);
@@ -297,8 +297,8 @@ export function createScreens(root, cb){
     s.appendChild(el('div', 'scrim'));
     const card = el('div', 'card');
     card.appendChild(closeX(() => cb.back()));
-    card.appendChild(el('h2', null, 'How to play'));
-    card.appendChild(el('div', 'sub', 'Cut the wheat, gather it, sell it at the trailer, and grow the farm.'));
+    card.appendChild(el('h2', null, '플레이 방법'));
+    card.appendChild(el('div', 'sub', '밀을 베어 모으고, 트레일러에서 팔며 농장을 키워요.'));
     const grid = el('div', 'keys');
     for (const [k, what] of CONTROLS){
       const row = el('div', 'krow');
@@ -309,9 +309,9 @@ export function createScreens(root, cb){
     card.appendChild(grid);
     const tip = el('div', 'sub');
     tip.style.marginTop = '.9em';
-    tip.textContent = 'Sell at the trailer by the barn. Spend the money in the shop stall - a bigger sack first, then the tractor.';
+    tip.textContent = '헛간 옆 트레일러에서 파세요. 번 돈은 상점 노점에서 - 먼저 큰 자루, 그다음 트랙터.';
     card.appendChild(tip);
-    const back = btn('Back', 'primary', () => cb.back());
+    const back = btn('뒤로', 'primary', () => cb.back());
     back.style.marginTop = '1em';
     card.appendChild(back);
     s.appendChild(card);
@@ -328,8 +328,8 @@ export function createScreens(root, cb){
     const head = el('div', 'rep-head');
     const sun = iconCanvas('sun', 46); sun.className = 'rep-sun';
     const headTx = el('div', 'rep-headtx');
-    const kicker = el('div', 'rep-kicker', 'Amberwick Farm - morning report');
-    const h = el('h2', null, 'Day 1');
+    const kicker = el('div', 'rep-kicker', '앰버윅 농장 - 아침 보고');
+    const h = el('h2', null, '1일차');
     headTx.appendChild(kicker); headTx.appendChild(h);
     head.appendChild(sun); head.appendChild(headTx);
     card.appendChild(head);
@@ -345,7 +345,7 @@ export function createScreens(root, cb){
     card.appendChild(orderBox);
     const hint = el('div', 'rep-hint');
     card.appendChild(hint);
-    const go = btn('Start the day', 'primary', () => cb.resume());
+    const go = btn('하루 시작', 'primary', () => cb.resume());
     go.style.marginTop = '1em';
     card.appendChild(go);
     s.appendChild(card);
@@ -355,24 +355,24 @@ export function createScreens(root, cb){
     s.set = (day, report, goals, ms) => {
       const r = report || {};
       const d = day || r.day || D.S.day || 1;
-      h.textContent = 'Day ' + d;
+      h.textContent = d + '일차';
       const wet = (D.S.weather?.kind === 'rain' || D.S.weather?.kind === 'storm');
-      sub.textContent = 'You slept well. The fields are growing again' +
-        (wet ? ', and the rain is falling.' : '.') +
-        (D.S.growBoost > 1 ? ' The fertiliser is working today.' : '');
+      sub.textContent = '푹 잤어요. 밭이 다시 자라고 있어요' +
+        (wet ? ', 비가 내리고 있어요.' : '.') +
+        (D.S.growBoost > 1 ? ' 오늘은 비료가 효과를 내요.' : '');
       grid.textContent = '';
       const dash = '-';
       const num = v => (v == null ? dash : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
       // core's report carries the running total (state.js buildDayReport); a per-day figure
       // wins when it exists - asked for it in API.md and he answered it in round 3
-      const earnedLabel = r.dayEarned != null ? 'earned yesterday' : 'earned so far';
+      const earnedLabel = r.dayEarned != null ? '어제 번 돈' : '지금까지 번 돈';
       const earnedVal = r.dayEarned != null ? money(r.dayEarned)
         : (r.earned != null ? money(r.earned) : dash);
       const tiles = [
         [earnedVal, earnedLabel, 'gold'],
-        [r.money != null ? money(r.money) : money(D.S.money || 0), 'in the jar', ''],
-        [num(r.cut), 'plants cut yesterday', ''],
-        [num(r.filled), 'orders filled', r.filled > 0 ? 'green' : ''],
+        [r.money != null ? money(r.money) : money(D.S.money || 0), '독 안의 돈', ''],
+        [num(r.cut), '어제 벤 작물', ''],
+        [num(r.filled), '완료한 주문', r.filled > 0 ? 'green' : ''],
       ];
       for (const [v, l, cls] of tiles){
         const t = el('div', 'rep-tile' + (cls ? ' ' + cls : ''));
@@ -384,36 +384,36 @@ export function createScreens(root, cb){
       const msList = Array.isArray(ms) ? ms.filter(Boolean) : [];
       msLine.textContent = '';
       if (msList.length){
-        msLine.appendChild(document.createTextNode('Milestones: ' + msList.join(', ')));
+        msLine.appendChild(document.createTextNode('이정표: ' + msList.join(', ')));
       } else {
-        msLine.appendChild(document.createTextNode('No milestones today - the valley kept its secrets.'));
+        msLine.appendChild(document.createTextNode('오늘은 이정표가 없어요 - 골짜기가 비밀을 지켰네요.'));
         msLine.style.color = 'var(--muted)';
       }
       if (msList.length) msLine.style.color = '';
       orderBox.textContent = '';
       if (r.failed > 0){
         const miss = el('div', 'rep-miss');
-        miss.textContent = r.failed === 1 ? 'One order missed - only the bonus is gone.'
-                                          : r.failed + ' orders missed - only the bonuses are gone.';
+        miss.textContent = r.failed === 1 ? '주문 하나를 놓쳤어요 - 보너스만 사라져요.'
+                                          : '주문 ' + r.failed + '건을 놓쳤어요 - 보너스만 사라져요.';
         orderBox.appendChild(miss);
       }
       const list = Array.isArray(goals) ? goals.filter(Boolean) : [];
       if (list.length){
         const box = el('div', 'order-card goals');
-        box.appendChild(el('h3', null, 'Goals reached'));
+        box.appendChild(el('h3', null, '달성한 목표'));
         for (const g of list) box.appendChild(el('div', 'tiny gold', g));
         orderBox.appendChild(box);
       }
       const o = readOrder();
       if (o){
         const box = el('div', 'order-card');
-        box.appendChild(el('h3', null, "The miller's order"));
-        box.appendChild(el('div', 'tiny', 'Bring ' + grp(o.need) + ' ' + itemLabel(o.item) +
-          ' by ' + clockOf(o.t) + ' - bonus ' + money(o.bonus)));
+        box.appendChild(el('h3', null, '방앗간 주인의 주문'));
+        box.appendChild(el('div', 'tiny', itemLabel(o.item) + ' ' + grp(o.need) + '개를 ' + clockOf(o.t) +
+          '까지 - 보너스 ' + money(o.bonus)));
         orderBox.appendChild(box);
       }
-      hint.textContent = 'Sleep again in the farmhouse bed to skip to the next morning. ' +
-        'Tab spends skill points, J opens the journal.';
+      hint.textContent = '농가 침대에서 다시 자면 다음 날 아침이에요. ' +
+        'Tab으로 스킬 포인트를 쓰고, J로 일지를 열어요.';
     };
   }
 
@@ -432,17 +432,17 @@ export function createScreens(root, cb){
     const crown = canvas(120, 120); crown.className = 'crown';
     drawIcon(crown.getContext('2d'), 'crown', 120);
     card.appendChild(crown);
-    card.appendChild(el('h2', null, 'The Harvest Crown'));
-    card.appendChild(el('div', 'sub', 'Amberwick has the best farm in the valley. ' +
-      'The village will light up the sky every evening from now on.'));
+    card.appendChild(el('h2', null, '수확의 왕관'));
+    card.appendChild(el('div', 'sub', '앰버윅이 골짜기 최고의 농장이 됐어요. ' +
+      '이제 마을은 매일 저녁 하늘을 밝혀 줄 거예요.'));
     const purse = el('div', 'win-purse');
     card.appendChild(purse);
     const stats = el('div', 'rstats');
     card.appendChild(stats);
     const thanks = el('div', 'sub win-thanks',
-      'Thank you for playing. The farm is yours - keep going as long as you like.');
+      '플레이해 주셔서 고마워요. 농장은 당신 것 - 원하는 만큼 계속하세요.');
     card.appendChild(thanks);
-    const go = btn('Keep playing', 'primary', () => cb.resume());
+    const go = btn('계속 플레이', 'primary', () => cb.resume());
     go.style.marginTop = '1em';
     card.appendChild(go);
     s.appendChild(card);
@@ -527,17 +527,17 @@ export function createScreens(root, cb){
       const fields = st.fields != null ? st.fields : Object.keys(S.fieldsOpen || {}).length;
       const machines = pick('machines');
       const rows = [
-        ['Days on the farm', num(pick('day', 'days') || S.day || 1)],
-        ['Earned', money(pick('earned'))],
-        ['Plants cut', num(pick('cut', 'plants'))],
-        ['Golden ears', num(pick('golden'))],
-        ['Fields owned', num(fields) + ' of 6'],
-        ['Machines', num(machines) + (machines > 1 ? ' - tractor and combine'
-          : machines === 1 ? ' - the tractor' : '')],
-        ['Level', num(pick('level') || S.level || 1)],
-        ['Fish caught', num(pick('fish')) + (pick('koi') ? '  -  ' + num(pick('koi')) + ' koi' : '')],
-        ['Eggs and milk', num((st.eggs || 0) + (st.milk || st.milked || 0))],
-        ['Orders filled', num(pick('orders', 'ordersFilled'))],
+        ['농장에서 보낸 날', num(pick('day', 'days') || S.day || 1)],
+        ['번 돈', money(pick('earned'))],
+        ['벤 작물', num(pick('cut', 'plants'))],
+        ['황금 이삭', num(pick('golden'))],
+        ['소유한 밭', num(fields) + ' / 6'],
+        ['기계', num(machines) + (machines > 1 ? ' - 트랙터와 콤바인'
+          : machines === 1 ? ' - 트랙터' : '')],
+        ['레벨', num(pick('level') || S.level || 1)],
+        ['낚은 물고기', num(pick('fish')) + (pick('koi') ? '  -  황금 잉어 ' + num(pick('koi')) + '마리' : '')],
+        ['달걀과 우유', num((st.eggs || 0) + (st.milk || st.milked || 0))],
+        ['완료한 주문', num(pick('orders', 'ordersFilled'))],
       ];
       for (const [k, v] of rows){
         const row = el('div', 'rs');
@@ -545,7 +545,7 @@ export function createScreens(root, cb){
         row.appendChild(el('b', null, v));
         stats.appendChild(row);
       }
-      if (purse) purse.textContent = 'In the purse: ' + money(pick('money', 'purse') || S.money || 0);
+      if (purse) purse.textContent = '지갑 속: ' + money(pick('money', 'purse') || S.money || 0);
     };
     s.hide = () => { fwOn = false; };
   }

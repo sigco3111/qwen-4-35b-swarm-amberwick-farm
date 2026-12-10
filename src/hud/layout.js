@@ -8,12 +8,12 @@
 // is planted even before the live tables are in. land's pond/jetty stay preferred when he
 // exports them; these two lines are the fallback the brief names.
 export const FIELDS = [
-  { id:'home',      name:'Home Wheat',      crop:'wheat',     x0:  34, z0:   8, x1:  88, z1:  56, buy:    0, colour:'#e8c15a', rowAxis:'x' },
-  { id:'barley',    name:'North Barley',    crop:'barley',    x0: -34, z0: -92, x1:  26, z1: -46, buy: 1200, colour:'#e6d79a', rowAxis:'x' },
-  { id:'sunflower', name:'Sunflower Rise',  crop:'sunflower', x0:  96, z0: -34, x1: 142, z1:  16, buy: 2600, colour:'#f2c022', rowAxis:'z' },
-  { id:'corn',      name:'Stream Corn',     crop:'corn',      x0:  44, z0:  74, x1:  96, z1: 120, buy: 5000, colour:'#d8c85a', rowAxis:'x' },
-  { id:'pumpkin',   name:'Stone Pumpkins',  crop:'pumpkin',   x0:-100, z0:   6, x1: -50, z1:  52, buy: 7000, colour:'#e07a1e', rowAxis:'x' },
-  { id:'lavender',  name:'Ridge Lavender',  crop:'lavender',  x0:-124, z0: -96, x1: -62, z1: -50, buy:12000, colour:'#9a6fc8', rowAxis:'z' },
+  { id:'home',      name:'집 앞 밀밭',      crop:'wheat',     x0:  34, z0:   8, x1:  88, z1:  56, buy:    0, colour:'#e8c15a', rowAxis:'x' },
+  { id:'barley',    name:'북쪽 보리밭',    crop:'barley',    x0: -34, z0: -92, x1:  26, z1: -46, buy: 1200, colour:'#e6d79a', rowAxis:'x' },
+  { id:'sunflower', name:'해바라기 언덕',  crop:'sunflower', x0:  96, z0: -34, x1: 142, z1:  16, buy: 2600, colour:'#f2c022', rowAxis:'z' },
+  { id:'corn',      name:'시냇가 옥수수밭',     crop:'corn',      x0:  44, z0:  74, x1:  96, z1: 120, buy: 5000, colour:'#d8c85a', rowAxis:'x' },
+  { id:'pumpkin',   name:'돌담 호박밭',  crop:'pumpkin',   x0:-100, z0:   6, x1: -50, z1:  52, buy: 7000, colour:'#e07a1e', rowAxis:'x' },
+  { id:'lavender',  name:'능선 라벤더밭',  crop:'lavender',  x0:-124, z0: -96, x1: -62, z1: -50, buy:12000, colour:'#9a6fc8', rowAxis:'z' },
 ];
 
 export const YARD = { x0:-30, z0:-26, x1:30, z1:26 };

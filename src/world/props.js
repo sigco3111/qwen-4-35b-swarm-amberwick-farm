@@ -135,11 +135,11 @@ function makeSign(x, z, ry, fieldId) {
   const post = v.build('sign', MAT.solid, true, true);
   g.add(post);
   const lines = fieldId === 'home'
-    ? [{ text: 'HOME WHEAT', font: 'bold 30px', color: '#f7ecd2' }, { text: 'yours', font: 'bold 30px', color: '#c9e08a' }]
+    ? [{ text: '집 앞 밀밭', font: 'bold 30px', color: '#f7ecd2' }, { text: '내 것', font: 'bold 30px', color: '#c9e08a' }]
     : [
-      { text: 'FOR SALE', font: 'bold 34px', color: '#f7ecd2' },
+      { text: '매물', font: 'bold 34px', color: '#f7ecd2' },
       { text: '$' + PRICES[fieldId], font: 'bold 40px', color: '#ffd166' },
-      { text: 'AMBERWICK FARM', font: '18px', color: '#d8c9a8' },
+      { text: '앰버윅 농장', font: '18px', color: '#d8c9a8' },
     ];
   const board = new THREE.Mesh(
     new THREE.PlaneGeometry(1.9, 1.05),
@@ -230,8 +230,8 @@ export function createProps() {
       v.box(X - 1.5 + i * 1.0, y0 + 1.06, Z + 0.9, 0.7, 0.34, 0.7, i % 2 ? '#c9b070' : '#a8342a');
     const board = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.0),
       new THREE.MeshLambertMaterial({
-        map: textTexture([{ text: 'AMBERWICK FARM', font: 'bold 30px', color: '#f2e7cf' },
-        { text: 'STORE', font: 'bold 34px', color: '#ffd166' }],
+        map: textTexture([{ text: '앰버윅 농장', font: 'bold 30px', color: '#f2e7cf' },
+        { text: '상점', font: 'bold 34px', color: '#ffd166' }],
           { w: 320, h: 120, bg: '#2c3a2e', frame: '#6a4a2c' }),
       }));
     board.position.set(X, y0 + 1.85, Z - 1.35);
@@ -362,7 +362,7 @@ export function createProps() {
     v.boxR(X + 0.5, y0 + 1.55, Z, 1.2, 0.14, 1.8, '#6b4a3a', 0, 0, -0.5);
     v.box(X, y0 + 0.1, Z + 0.78, 0.9, 0.85, 0.1, '#3d3124');
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.28),
-      new THREE.MeshLambertMaterial({ map: textTexture([{ text: 'BRAMBLE', font: 'bold 40px', color: '#443320' }], { w: 160, h: 56, bg: '#e0d0a8' }) }));
+      new THREE.MeshLambertMaterial({ map: textTexture([{ text: '브램블', font: 'bold 40px', color: '#443320' }], { w: 160, h: 56, bg: '#e0d0a8' }) }));
     plate.position.set(X, y0 + 1.02, Z + 0.84);
     group.add(plate);
     addSolid(X, Z, 1.7, 1.5, 'doghouse');
@@ -576,8 +576,8 @@ export function createProps() {
     hv.box(X + 3.9, y0, Z + 1.4, 0.14, 1.7, 0.14, C.wood);
     const board = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.8),
       new THREE.MeshLambertMaterial({
-        map: textTexture([{ text: 'AMBERWICK', font: 'bold 26px', color: '#f2e7cf' },
-        { text: 'BEES', font: 'bold 34px', color: '#ffd166' }],
+        map: textTexture([{ text: '앰버윅', font: 'bold 26px', color: '#f2e7cf' },
+        { text: '꿀벌', font: 'bold 34px', color: '#ffd166' }],
           { w: 220, h: 120, bg: '#66492f', frame: '#443320' }),
       }));
     board.position.set(X + 3.9, y0 + 1.5, Z + 1.48);

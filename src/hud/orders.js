@@ -126,11 +126,11 @@ export function hoursLeft(o){
 function leftText(o){
   const h = hoursLeft(o);
   if (h == null) return '';
-  if (h <= 0) return 'now';
-  if (h < 1) return Math.max(1, Math.round(h * 60)) + ' m game';
+  if (h <= 0) return '지금';
+  if (h < 1) return Math.max(1, Math.round(h * 60)) + '분 (게임)';
   const hh = Math.floor(h);
   const mm = Math.round((h - hh) * 60);
-  return hh + ' h ' + String(mm).padStart(2, '0') + ' game';
+  return hh + '시간 ' + String(mm).padStart(2, '0') + '분 (게임)';
 }
 
 export function itemLabel(item){
@@ -147,7 +147,7 @@ export function itemLabel(item){
 export function createOrderChip(parent){
   const chip = el('div', 'panel order-chip hidden');
   const top  = el('div', 'oct');
-  const who  = el('span', 'oc-who', 'Miller');
+  const who  = el('span', 'oc-who', '방앗간 주인');
   const what = el('span', 'oc-what', '');
   const when = el('span', 'oc-when', '');
   const pay  = el('span', 'oc-pay', '');
@@ -181,13 +181,13 @@ export function createOrderChip(parent){
     chip.classList.toggle('done', done);
     chip.classList.toggle('urgent', urgent);
     what.textContent = grp(o.need) + ' ' + (o.label || itemLabel(o.item));
-    when.textContent = done ? 'delivered' : 'by ' + (o.label2 || clockOf(o.t));
+    when.textContent = done ? '배달됨' : (o.label2 || clockOf(o.t)) + '까지';
     pay.textContent = done ? '' : money(o.bonus);
     pay.style.display = done ? 'none' : '';
     fill.style.width = (o.have / o.need * 100).toFixed(1) + '%';
     bar.classList.toggle('green', done || o.have >= o.need);
     nums.textContent = grp(o.have) + ' / ' + grp(o.need);
-    time.textContent = done ? 'thank you' : leftText(o);
+    time.textContent = done ? '고마워요' : leftText(o);
   }
 
   /**
@@ -231,7 +231,7 @@ export function orderRow(o){
   const line = el('div', 'tiny');
   const done = o.state === 'done' || o.state === 'filled' || o.state === 'delivered';
   line.textContent = grp(o.need) + ' ' + (o.label || itemLabel(o.item)) +
-    (done ? ' - delivered' : ' by ' + (o.label2 || clockOf(o.t))) + ' - ' + money(o.bonus);
+    (done ? ' - 배달됨' : ' - ' + (o.label2 || clockOf(o.t)) + '까지') + ' - ' + money(o.bonus);
   row.appendChild(line);
   const bar = el('div', 'bar thin' + (done ? ' green' : ''));
   const fill = el('i');

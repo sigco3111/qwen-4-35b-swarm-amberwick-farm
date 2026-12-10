@@ -300,7 +300,7 @@ function sellAction() {
   if (!any) {
     /* if the machine has just been paid for, the pour is the whole story */
     if (S.money === before) {
-      toast('Nothing to sell', 'Cut the wheat and gather it into your sack', 'info');
+      toast('팔 것이 없어요', '밀을 베어 자루에 담아 오세요', 'info');
       play('error');
     }
     return;
@@ -352,13 +352,13 @@ function pickAction() {
   const r = pickAt(S.player.pos, 2.6);
   if (!r || !(r.pumpkin > 0)) {
     play('error');
-    toast('Nothing to pick', 'The pumpkins here are not ripe yet', 'info');
+    toast('딸 것이 없어요', '호박이 아직 익지 않았어요', 'info');
     return;
   }
   const St = Deps.State;
   if (St && typeof St.addItem === 'function') St.addItem('pumpkin', r.pumpkin);
   play('crunch', { pitch: 1.15, gain: 0.7 });
-  toast('Pumpkins', r.pumpkin + ' into the sack', 'good');
+  toast('호박', r.pumpkin + '개를 자루에 담았어요', 'good');
 }
 
 /* ---------------------------------------------------------------------
@@ -376,7 +376,7 @@ function ringBell() {
   const n = harvestAllRipe();
   if (!(n > 0)) {
     play('error');
-    toast('Nothing ripe yet', 'The bell only cuts fields that are ready', 'info');
+    toast('아직 익지 않았어요', '종은 다 익은 밭만 수확해요', 'info');
     return;
   }
   bellCool = 25;
@@ -385,7 +385,7 @@ function ringBell() {
   /* crops bumps stats.bigHarvests itself inside harvestAllRipe() (cut.js),
      so farmer must NOT bump it again - that counted the ring twice */
   emit('bell:ring', { n: n });
-  toast('The Big Harvest', n.toLocaleString() + ' plants fall at once', 'good');
+  toast('대수확', n.toLocaleString() + '그루가 한꺼번에 쓰러져요', 'good');
 }
 
 /* land publishes the points of interest; re-bind them if they arrive late */
@@ -421,7 +421,7 @@ export function register() {
     key: 'E',
     label: () => {
       const ua = unloadReady();
-      return ua ? (ua.label || 'Unload the trailer') : 'Sell grain';
+      return ua ? (ua.label || '트레일러 비우기') : '곡물 팔기';
     },
     price: () => 0,
     /* a loaded machine parked here beats the "climb out" pill */
@@ -436,7 +436,7 @@ export function register() {
     pos: bp.pos,
     radius: bp.radius || 2.8,
     key: 'E',
-    label: () => 'Sleep until morning',
+    label: () => '아침까지 잠자기',
     price: () => 0,
     enabled: () => !Deps.S.photo,
     action: sleepAction,
@@ -448,7 +448,7 @@ export function register() {
     pos: hp.pos,
     radius: hp.radius || 3.5,
     key: 'E',
-    label: () => 'Open the shop',
+    label: () => '상점 열기',
     price: () => 0,
     enabled: () => !Deps.S.photo,
     action: shopAction,
@@ -464,7 +464,7 @@ export function register() {
     pos: pumpVec,
     radius: 3.4,
     key: 'E',
-    label: () => 'Pick pumpkins',
+    label: () => '호박 따기',
     price: () => 0,
     prio: () => 1,
     enabled: pumpkinReady,
@@ -478,7 +478,7 @@ export function register() {
     pos: bellVec,
     radius: 5.5,
     key: 'E',
-    label: () => 'Ring the Big Harvest bell',
+    label: () => '대수확의 종 울리기',
     price: () => 0,
     /* the finale is a shop item; before that the bell is just scenery */
     enabled: () => !Deps.S.photo && !!(Deps.S.owns && Deps.S.owns.bell),

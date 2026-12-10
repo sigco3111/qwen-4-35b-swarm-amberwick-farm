@@ -279,10 +279,10 @@ export function onScarecrow() {
     const working = F.phase === 'work';
     F.why = 'scarecrow';
     scatter(0, 0);
-    toast('The scarecrow works', working
-      ? 'The crows broke up and left the ' + fieldName(F.field) + '. The scarecrow drove them off.'
-      : 'The crows turned away from the ' + fieldName(F.field)
-        + ' before they landed. Nothing was eaten.', 'good');
+    toast('허수아비가 해냈어요', working
+      ? '까마귀 떼가 흩어져 ' + fieldName(F.field) + '에서 떠났어요. 허수아비가 쫓아냈어요.'
+      : '까마귀가 착륙하기 전에 ' + fieldName(F.field)
+        + '에서 돌아갔어요. 아무것도 먹히지 않았어요.', 'good');
   }
 }
 
@@ -371,8 +371,8 @@ export function update(dt, elapsed) {
       // this fires 85 m from the field and they never reach the wheat.
       F.why = 'scarecrow';
       scatter();
-      toast('The scarecrow works', 'The crows turned away from the ' + fieldName(F.field)
-        + ' before they landed. Nothing was eaten.', 'good');
+      toast('허수아비가 해냈어요', '까마귀가 착륙하기 전에 ' + fieldName(F.field)
+        + '에서 돌아갔어요. 아무것도 먹히지 않았어요.', 'good');
     } else if (d > 6) { F.x += dx / d * speed * dt; F.z += dz / d * speed * dt; }
     else {
       F.phase = 'work'; F.t = 0;
@@ -386,8 +386,8 @@ export function update(dt, elapsed) {
         c.eat = rr(0.2, 1.6);
       }
       // the player must know: something is in the wheat
-      toast('Crows in the ' + fieldName(F.field),
-        'Run at them, send Bramble, or drive through.', 'bad');
+      toast(fieldName(F.field) + '에 까마귀 떼',
+        '달려가거나, 브램블을 보내거나, 차로 지나가세요.', 'bad');
       animalSound('crow', 'caw', F.px, groundY(F.px, F.pz) + 2, F.pz, 0);
     }
   } else if (F.phase === 'out') {

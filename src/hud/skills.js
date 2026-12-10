@@ -17,9 +17,9 @@ const SKILL_ICON = {
 const BRANCH_ICON = { g:'hand', c:'scythe', s:'coin' };
 
 const COLS = [
-  { key:'g', title:'Gathering', colour:'#8fbb52' },
-  { key:'c', title:'Cutting',   colour:'#e8c15a' },
-  { key:'s', title:'Selling',   colour:'#c8452f' },
+  { key:'g', title:'모으기', colour:'#8fbb52' },
+  { key:'c', title:'베기',   colour:'#e8c15a' },
+  { key:'s', title:'팔기',   colour:'#c8452f' },
 ];
 
 function branchOf(it){
@@ -61,15 +61,15 @@ export function createSkills(root, cb){
 
   const head = el('div', 'row');
   head.style.paddingRight = '2.8em';        // keep clear of the close button
-  head.appendChild(el('h2', null, 'Skills'));
+  head.appendChild(el('h2', null, '스킬'));
   head.appendChild(el('div', 'spacer'));
   const badge = el('div', 'ptbadge');
-  badge.appendChild(el('span', null, 'Skill points'));
+  badge.appendChild(el('span', null, '스킬 포인트'));
   const pts = el('b', null, '0');
   badge.appendChild(pts);
   head.appendChild(badge);
   card.appendChild(head);
-  card.appendChild(el('div', 'sub', 'One point per level. A combo needs one skill from each of two branches.'));
+  card.appendChild(el('div', 'sub', '레벨당 포인트 1개. 콤보는 두 갈래에서 하나씩 필요해요.'));
 
   const tree = el('div', 'tree');
   const lines = document.createElement('canvas');
@@ -154,7 +154,7 @@ export function createSkills(root, cb){
       n.classList.toggle('locked', !own && !rdy);
       n.classList.toggle('ready', !own && rdy);
       const st = n.querySelector('.ns');
-      if (st) st.textContent = own ? 'Owned' : rdy ? 'Ready' : 'Locked';
+      if (st) st.textContent = own ? '보유함' : rdy ? '찍을 수 있어요' : '잠김';
     }
     scheduleDraw();
   }

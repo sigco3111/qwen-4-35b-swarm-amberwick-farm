@@ -153,14 +153,14 @@ export function createToasts(layer){
   function milestone(a, b, c){
     let id = a, title = b, text = c;
     if (c === undefined){ title = a; text = b || ''; id = title; }
-    return enqueue({ title: title || 'Milestone', text: text || '', kind: 'milestone',
+    return enqueue({ title: title || '이정표', text: text || '', kind: 'milestone',
                      ttl: 4.2, key: 'ms:' + (id || title) });
   }
 
   function goal(a, b, c){
     let id = a, title = b, text = c;
     if (c === undefined){ title = a; text = b || ''; id = title; }
-    return enqueue({ title: title || 'Goal complete', text: text || '', kind: 'goal',
+    return enqueue({ title: title || '목표 완료', text: text || '', kind: 'goal',
                      ttl: 3.4, key: 'gl:' + (id || title) });
   }
 
@@ -174,7 +174,7 @@ export function createToasts(layer){
                nodes: wrap.childNodes.length };
     },
     level(n, text){
-      return enqueue({ title: 'Level ' + n, text: text || '', kind: 'good', ttl: 3.4, key: 'lv:' + n });
+      return enqueue({ title: '레벨 ' + n, text: text || '', kind: 'good', ttl: 3.4, key: 'lv:' + n });
     },
     bad(title, text){ return enqueue({ title: title, text: text || '', kind: 'bad', ttl: 4 }); },
     // core's round 3 shape is { item, need, have, deadline, bonus, state }; the round 2
@@ -183,17 +183,17 @@ export function createToasts(layer){
       if (!o) return null;
       const n = normOrder(o);
       const want = String(n.need).replace(/\B(?=(\d{3})+(?!\d))/g, SPACE);
-      return enqueue({ title: 'Miller wants ' + want + ' ' + n.label,
-                       text: 'by ' + (n.label2 || clockOf(n.t)) + ' - bonus ' + money(n.bonus),
+      return enqueue({ title: '방앗간 주인이 ' + n.label + ' ' + want + '개를 원해요',
+                       text: (n.label2 || clockOf(n.t)) + '까지 - 보너스 ' + money(n.bonus),
                        kind: 'order', ttl: 4.4, key: 'on:' + n.id });
     },
     orderFilled(o){
       const n = o ? normOrder(o) : null;
-      return enqueue({ title: 'Order filled', text: 'The miller pays ' + money((n && n.bonus) || 0) + ' on top.',
+      return enqueue({ title: '주문 완료', text: '방앗간 주인이 ' + money((n && n.bonus) || 0) + '를 얹어 줘요.',
                        kind: 'good', ttl: 3.8, key: 'of:' + ((n && n.id) != null ? n.id : Math.random()) });
     },
     orderFailed(o){
-      return enqueue({ title: 'Order missed', text: 'No harm done - only the bonus is gone.',
+      return enqueue({ title: '주문 실패', text: '괜찮아요 - 보너스만 사라져요.',
                        kind: 'bad', ttl: 3.4, key: 'ox:' + ((o && o.id) != null ? o.id : Math.random()) });
     },
     get pending(){ return queued; },

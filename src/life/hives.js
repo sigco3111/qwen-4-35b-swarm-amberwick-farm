@@ -123,7 +123,7 @@ export function init(scene, contactPool) {
     pos: new THREE.Vector3(STAND.x, ty + 0.8, STAND.z),
     radius: 4.2,
     key: 'E',
-    label: () => 'Collect honey',
+    label: () => '꿀 채취하기',
     price: () => 0,
     enabled: () => !!(D.S.owns && D.S.owns.hives) && totalJars() > 0,
     action: collect,

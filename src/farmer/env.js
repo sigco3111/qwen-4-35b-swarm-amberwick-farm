@@ -66,8 +66,8 @@ function fallbackS() {
       swinging: 0, gathering: false,
     },
     machines: { tractor: null, combine: null },
-    dog: { name: 'Bramble', pos: new THREE.Vector3(-14, 0, 17), state: 'follow' },
-    cowNames: ['Daisy', 'Clover', 'Mabel', 'Rosie', 'Bella'],
+    dog: { name: '브램블', pos: new THREE.Vector3(-14, 0, 17), state: 'follow' },
+    cowNames: ['데이지', '클로버', '메이블', '로지', '벨라'],
     interactables: [],
     time: { lastSleepDay: 1, dayReport: null },
   };

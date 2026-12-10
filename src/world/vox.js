@@ -295,7 +295,7 @@ export function textTexture(lines, opts = {}) {
   for (let i = 0; i < n; i++) {
     const L = lines[i];
     g.fillStyle = L.color || opts.fg || '#f2e7cf';
-    g.font = (L.font || (i === 0 ? 'bold 30px' : 'bold 24px')) + ' Georgia, serif';
+    g.font = (L.font || (i === 0 ? 'bold 30px' : 'bold 24px')) + ' Noto Serif KR, Georgia, serif';
     g.fillText(L.text, w / 2, h * ((i + 0.6) / (n + 0.2)));
   }
   const t = new THREE.CanvasTexture(c);

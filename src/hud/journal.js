@@ -69,7 +69,7 @@ export function createJournal(root, cb){
 
   const head = el('div', 'row');
   head.style.paddingRight = '2.8em';        // keep clear of the close button
-  head.appendChild(el('h2', null, 'Farm journal'));
+  head.appendChild(el('h2', null, '농장 일지'));
   head.appendChild(el('div', 'spacer'));
   const tally = el('div', 'ptbadge');
   head.appendChild(tally);
@@ -88,7 +88,7 @@ export function createJournal(root, cb){
     const goals = D.data?.GOALS || [];
     let done = 0;
     left.textContent = '';
-    left.appendChild(el('h3', null, 'Goals'));
+    left.appendChild(el('h3', null, '목표'));
     const grid = el('div', 'jgrid');
     for (const g of goals){
       const target = g.target || 1;
@@ -112,22 +112,22 @@ export function createJournal(root, cb){
       }
       bar.appendChild(fill);
       row.appendChild(bar);
-      row.appendChild(el('div', 'jwr', finished ? 'reward paid' : 'reward  +' + money(g.reward || 0)));
+      row.appendChild(el('div', 'jwr', finished ? '보상 지급됨' : '보상  +' + money(g.reward || 0)));
       grid.appendChild(row);
     }
     left.appendChild(grid);
-    tally.textContent = done + ' of ' + goals.length + ' done';
+    tally.textContent = '총 ' + goals.length + '개 중 ' + done + '개 완료';
 
     right.textContent = '';
     // the miller: the live order and the last few he has sent (round 3, DESIGN 21.4).
     // orders.js reads both of core's shapes, so this works before and after his change.
     const hist = orderHistory(5);
     const oc = el('div', 'order-card');
-    oc.appendChild(el('h3', null, "The miller"));
+    oc.appendChild(el('h3', null, '방앗간 주인'));
     if (hist.length){
       for (const o of hist) oc.appendChild(orderRow(o));
     } else {
-      oc.appendChild(el('div', 'tiny dim', 'No order today. The miller writes most mornings.'));
+      oc.appendChild(el('div', 'tiny dim', '오늘은 주문이 없어요. 방앗간 주인은 대부분 아침에 글을 남겨요.'));
     }
     right.appendChild(oc);
 
@@ -135,7 +135,7 @@ export function createJournal(root, cb){
     const ms = D.data?.MILESTONES || [];
     const mw = el('div');
     mw.style.marginTop = '1em';
-    mw.appendChild(el('h3', null, 'Milestones'));
+    mw.appendChild(el('h3', null, '이정표'));
     const list = el('div', 'mlist');
     for (const m of ms){
       const hit = !!S.milestones?.[m.id];

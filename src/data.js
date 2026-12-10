@@ -95,7 +95,7 @@ export const CROPS = {
      `DBG.cam(60,1.7,30,1.57,-0.10)` + `DBG.box(300,300,680,300)`: hue 37.6 sat 0.683 - the
      brief says "already passing, do not move it", so **head / headLit / headDark / stalk /
      stalkBase / leaf are byte-identical to round 12** and only floor / soil / straw moved. */
-  wheat:     { name: 'Wheat',     price: 1.50, color: '#e8c15a', dark: '#7a6528', height: 1.15, regrow: 210, kind: 'cut',
+  wheat:     { name: '밀',     price: 1.50, color: '#e8c15a', dark: '#7a6528', height: 1.15, regrow: 210, kind: 'cut',
                pal: {
                  head:      '#d8a841',  // 40.9 / 0.699 / 171  RENDERS 37.6 / 0.683 - target 33-42 / 0.60-0.72, PASS, unmoved
                  headLit:   '#f0c85b',  // 43.9 / 0.621 / 201  the sun-facing tip and the gust sheen
@@ -115,7 +115,7 @@ export const CROPS = {
      rendered hue 35.3 sat 0.624 - 5 degrees too red and 0.12 too saturated. The measured transfer
      for this field is -7.8 hue / +0.102 sat, so the albedo moves to 51.4 / 0.321 and lands the
      render near 43.6 / 0.42. Every key is paler than the wheat key above it at the same rung. */
-  barley:    { name: 'Barley',    price: 1.10, color: '#e6d79a', dark: '#8a7a45', height: 1.25, regrow: 230, kind: 'cut', whiskers: true,
+  barley:    { name: '보리',    price: 1.10, color: '#e6d79a', dark: '#8a7a45', height: 1.25, regrow: 230, kind: 'cut', whiskers: true,
                pal: {
                  head:      '#dad094',  // 51.4 / 0.321 / 206  RENDERS ~43.6 / 0.42 - target 40-50 / 0.35-0.50
                  headLit:   '#eee4b0',  // 50.3 / 0.261 / 226  paler than wheat's headLit (201)
@@ -145,7 +145,7 @@ export const CROPS = {
      **lum 120.5 sat 0.566 hue 45.9** - inside R6 on all three, with 52 of the 341 crops meshes kept
      and 289 hidden. `petal` and `flower` are ALIASES of `head` added so crops and hud read one
      source of truth instead of guessing which of the two names the petal lives under. */
-  sunflower: { name: 'Sunflower', price: 2.50, color: '#f2c022', dark: '#5a4a18', height: 2.10, regrow: 300, kind: 'cut', seed: 'seed',
+  sunflower: { name: '해바라기', price: 2.50, color: '#f2c022', dark: '#5a4a18', height: 2.10, regrow: 300, kind: 'cut', seed: 'seed',
                pal: {
                  head:      '#f0c630',  // 46.9 / 0.800 / 196  R6 PETAL: renders 45.9 / 0.566 - target sat>=0.45 hue 40-55 PASS
                  petal:     '#f0c630',  // === head. R6: the ray florets. Same hex, one source of truth.
@@ -165,7 +165,7 @@ export const CROPS = {
      0.519) rendered 69.2 - one degree under the floor of the window - because `FAR_TUNE.corn.fol`
      (0.88) walks the far slab toward the leaf. The albedo moves to 78.2 so the render lands near
      77 with room on both sides, and the leaf stays green-gold (83.8), never kelly green (120+). */
-  corn:      { name: 'Corn',      price: 1.60, color: '#d8c85a', dark: '#4f7a2a', height: 2.30, regrow: 320, kind: 'cut',
+  corn:      { name: '옥수수',      price: 1.60, color: '#d8c85a', dark: '#4f7a2a', height: 2.30, regrow: 320, kind: 'cut',
                pal: {
                  head:      '#adcc66',  // 78.2 / 0.500 / 190  RENDERS ~77 / 0.49 - target 70-95 / 0.40-0.60
                  headLit:   '#c5e388',  // 79.8 / 0.401 / 214  the tassel and the sun-facing leaf edge
@@ -192,7 +192,7 @@ export const CROPS = {
 
      `fruit` is an ALIAS of `head` added so crops and hud read one source of truth. Measured this
      round out of the live table: **hue 26.2 / sat 0.700 / lum 142** - inside R8 on both axes. */
-  pumpkin:   { name: 'Pumpkin',   price: 9.00, color: '#e07a1e', dark: '#4f7a2a', height: 0.55, regrow: 360, kind: 'pick',
+  pumpkin:   { name: '호박',   price: 9.00, color: '#e07a1e', dark: '#4f7a2a', height: 0.55, regrow: 360, kind: 'pick',
                pal: {
                  head:      '#d58140',  // 26.2 / 0.700 / 142  R8 FRUIT: target hue 20-35 sat 0.55-0.75 PASS
                  fruit:     '#d58140',  // === head. R8: the gourd. Same hex, one source of truth.
@@ -224,7 +224,7 @@ export const CROPS = {
      +53 degree rotation that turns this violet into pink on screen is downstream of the table (crops'
      far/billboard path) and pre-rotating the hex to chase it is still refused, for the reasons in
      round 13. */
-  lavender:  { name: 'Lavender',  price: 3.20, color: '#9a6fc8', dark: '#6a7a4a', height: 0.85, regrow: 260, kind: 'cut',
+  lavender:  { name: '라벤더',  price: 3.20, color: '#9a6fc8', dark: '#6a7a4a', height: 0.85, regrow: 260, kind: 'cut',
                pal: {
                  head:      '#9f6ac5',  // 274.9 / 0.462 / 124  R7: target hue 265-295 sat 0.35-0.55 PASS
                  flower:    '#9f6ac5',  // === head. R7: the spike. Same hex, one source of truth.
@@ -455,15 +455,15 @@ export function elevationsOf(phase) {
 
 /** section 5. goods that are not grain. */
 export const GOODS = {
-  egg:        { price: 25,  name: 'Egg',        animal: true },
-  milk:       { price: 90,  name: 'Milk',       animal: true },
-  honey:      { price: 120, name: 'Honey',      animal: true },
+  egg:        { price: 25,  name: '달걀',        animal: true },
+  milk:       { price: 90,  name: '우유',       animal: true },
+  honey:      { price: 120, name: '꿀',      animal: true },
   pumpkin:    { price: 9,   name: 'Pumpkin' },
-  seed:       { price: 6,   name: 'Sunflower Seed' },
-  fish_perch: { price: 30,  name: 'Perch',      animal: true },
-  fish_trout: { price: 60,  name: 'Trout',      animal: true },
-  fish_carp:  { price: 90,  name: 'Carp',       animal: true },
-  fish_koi:   { price: 400, name: 'Golden Koi', animal: true },
+  seed:       { price: 6,   name: '해바라기 씨앗' },
+  fish_perch: { price: 30,  name: '농어',      animal: true },
+  fish_trout: { price: 60,  name: '송어',      animal: true },
+  fish_carp:  { price: 90,  name: '잉어',       animal: true },
+  fish_koi:   { price: 400, name: '황금 잉어', animal: true },
 };
 
 /**
@@ -474,12 +474,12 @@ export const GOODS = {
 // at once and 55 fps with `#all` at 1280x720. Crops owns the triangle cost: if he cannot hold
 // the budget he lowers `clumps` through a request to core, he does not edit this file.
 export const FIELDS = [
-  { id: 'home',      name: 'Home Wheat',     crop: 'wheat',     x0:  34, z0:   8, x1:  88, z1:  56, clumps: 7200, buy: 0,     rowAxis: 'x' },
-  { id: 'barley',    name: 'North Barley',   crop: 'barley',    x0: -34, z0: -92, x1:  26, z1: -46, clumps: 6200, buy: 1200,  rowAxis: 'x' },
-  { id: 'sunflower', name: 'Sunflower Rise', crop: 'sunflower', x0:  96, z0: -34, x1: 142, z1:  16, clumps: 3600, buy: 2600,  rowAxis: 'z' },
-  { id: 'corn',      name: 'Stream Corn',    crop: 'corn',      x0:  44, z0:  74, x1:  96, z1: 120, clumps: 4400, buy: 5000,  rowAxis: 'x' },
-  { id: 'pumpkin',   name: 'Stone Pumpkins', crop: 'pumpkin',   x0:-100, z0:   6, x1: -50, z1:  52, clumps: 1600, buy: 7000,  rowAxis: 'x' },
-  { id: 'lavender',  name: 'Ridge Lavender', crop: 'lavender',  x0:-124, z0: -96, x1: -62, z1: -50, clumps: 5400, buy: 12000, rowAxis: 'z' },
+  { id: 'home',      name: '집 앞 밀밭',     crop: 'wheat',     x0:  34, z0:   8, x1:  88, z1:  56, clumps: 7200, buy: 0,     rowAxis: 'x' },
+  { id: 'barley',    name: '북쪽 보리밭',   crop: 'barley',    x0: -34, z0: -92, x1:  26, z1: -46, clumps: 6200, buy: 1200,  rowAxis: 'x' },
+  { id: 'sunflower', name: '해바라기 언덕', crop: 'sunflower', x0:  96, z0: -34, x1: 142, z1:  16, clumps: 3600, buy: 2600,  rowAxis: 'z' },
+  { id: 'corn',      name: '시냇가 옥수수밭',    crop: 'corn',      x0:  44, z0:  74, x1:  96, z1: 120, clumps: 4400, buy: 5000,  rowAxis: 'x' },
+  { id: 'pumpkin',   name: '돌담 호박밭', crop: 'pumpkin',   x0:-100, z0:   6, x1: -50, z1:  52, clumps: 1600, buy: 7000,  rowAxis: 'x' },
+  { id: 'lavender',  name: '능선 라벤더밭', crop: 'lavender',  x0:-124, z0: -96, x1: -62, z1: -50, clumps: 5400, buy: 12000, rowAxis: 'z' },
 ];
 
 /** total clumps across the six fields (28 400 in round 2) - for the probes and the tests */
@@ -500,31 +500,31 @@ for (const f of FIELDS) FIELD_BY_ID[f.id] = f;
  * requires: shop ids that must be owned first.
  */
 export const SHOP = [
-  { id: 'sack2',        name: 'Bigger Sack',          price: 180,    kind: 'sack',       icon: 'sack',    requires: [],             desc: 'Carry 600 grain instead of 200.',            gives: { cap: 600 } },
-  { id: 'blade1',       name: 'Longer Blade',         price: 320,    kind: 'upgrade',    icon: 'blade',   requires: [],             desc: 'Scythe reach 2.3 m to 3.0 m.',              gives: { blade: 3.0 } },
-  { id: 'cart',         name: 'Farm Cart',            price: 750,    kind: 'sack',       icon: 'cart',    requires: ['sack2'],      desc: 'A cart you drag: carry 2 400 grain.',       gives: { cap: 2400 } },
-  { id: 'swing1',       name: 'Oiled Hinges',         price: 520,    kind: 'upgrade',    icon: 'oil',     requires: ['blade1'],     desc: 'Swing 0.42 s down to 0.32 s.',              gives: { swing: 0.32 } },
-  { id: 'fertilizer',   name: 'Fertilizer',           price: 500,    kind: 'consumable', icon: 'bag',     requires: [],             desc: 'x2 crop growth for one day.',               gives: { growMul: 2 } },
-  { id: 'field:barley', name: 'North Barley',         price: 1200,   kind: 'field',      icon: 'field',   requires: [],             desc: 'Buy the barley field north of the yard.',   gives: { field: 'barley' } },
-  { id: 'rod',          name: 'Fishing Rod',          price: 1200,   kind: 'tool',       icon: 'rod',     requires: [],             desc: 'Fish from the jetty. Koi pay $400.',        gives: { flag: 'fishing' } },
-  { id: 'arc1',         name: 'Wide Arc',             price: 900,    kind: 'upgrade',    icon: 'arc',     requires: ['blade1'],     desc: 'Swing half-angle 0.9 to 1.25 rad.',         gives: { arc: 1.25 } },
-  { id: 'bigtrailer',   name: 'Bigger Trailer',       price: 1500,   kind: 'upgrade',    icon: 'trailer', requires: ['tractor'],    desc: 'Tractor trailer holds 12 000.',             gives: { trailerCap: 12000 } },
-  { id: 'widecutter',   name: 'Wide Cutter',          price: 1800,   kind: 'upgrade',    icon: 'cutter',  requires: ['tractor'],    desc: 'Tractor cutter strip 3 m to 5 m.',          gives: { cutter: 5 } },
-  { id: 'tractor',      name: 'Tractor',              price: 2800,   kind: 'machine',    icon: 'tractor', requires: [],             desc: 'Red tractor with a 3 m cutter and trailer.', gives: { machine: 'tractor' } },
-  { id: 'engine',       name: 'Tractor Engine',       price: 2200,   kind: 'upgrade',    icon: 'engine',  requires: ['tractor'],    desc: '+40% tractor speed.',                       gives: { mul: 'speed', v: 1.4 } },
-  { id: 'field:sunflower', name: 'Sunflower Rise',    price: 2600,   kind: 'field',      icon: 'field',   requires: [],             desc: 'Sunflowers on the east rise. Seeds sell.',  gives: { field: 'sunflower' } },
-  { id: 'hopper',       name: 'Grain Hopper',         price: 2600,   kind: 'upgrade',    icon: 'hopper',  requires: ['tractor'],    desc: 'Keeps everything, empties into the trailer.', gives: { flag: 'hopper' } },
-  { id: 'hives',        name: 'Beehives',             price: 3000,   kind: 'prop',       icon: 'hive',    requires: [],             desc: 'Three hives by the sunflowers. Honey $120.', gives: { flag: 'hives' } },
-  { id: 'scarecrow',    name: 'Scarecrow',            price: 4000,   kind: 'prop',       icon: 'crow',    requires: [],             desc: 'Crows stay away from your fields.',         gives: { flag: 'scarecrow' } },
-  { id: 'field:corn',   name: 'Stream Corn',          price: 5000,   kind: 'field',      icon: 'field',   requires: [],             desc: 'Corn by the stream, with the bridge.',      gives: { field: 'corn' } },
-  { id: 'header2',      name: 'Wide Header',          price: 5000,   kind: 'upgrade',    icon: 'header',  requires: ['combine'],    desc: 'Combine header 6 m to 9 m.',                gives: { header: 9 } },
-  { id: 'field:pumpkin',name: 'Stone Pumpkins',       price: 7000,   kind: 'field',      icon: 'field',   requires: [],             desc: 'Pumpkins between the stone walls. Pick E.', gives: { field: 'pumpkin' } },
-  { id: 'combine',      name: 'Combine Harvester',    price: 12000,  kind: 'machine',    icon: 'combine', requires: ['tractor'],    desc: 'Cuts and collects in one pass. Tank 18 000.', gives: { machine: 'combine', tank: 18000 } },
-  { id: 'field:lavender', name: 'Ridge Lavender',     price: 12000,  kind: 'field',      icon: 'field',   requires: [],             desc: 'Lavender rows on the ridge, view of all.',  gives: { field: 'lavender' } },
-  { id: 'tank2',        name: 'Bigger Tank',          price: 6000,   kind: 'upgrade',    icon: 'tank',    requires: ['combine'],    desc: 'Combine tank 18 000 to 30 000.',            gives: { tank: 30000 } },
-  { id: 'goldenscythe', name: 'Golden Scythe',        price: 15000,  kind: 'upgrade',    icon: 'gold',    requires: ['arc1'],       desc: '1.6x arc, 1.3x speed, a gold trail.',       gives: { mul: 'blade', v: 1.6, mulSwing: 1.3, golden: true } },
-  { id: 'bell',         name: 'The Big Harvest Bell', price: 25000,  kind: 'finale',     icon: 'bell',    requires: [],             desc: 'Rings: every ripe field is cut at once.',   gives: { flag: 'bell' } },
-  { id: 'crown',        name: 'Harvest Crown',        price: 100000, kind: 'finale',     icon: 'crown',   requires: ['bell'],       desc: 'The farm is yours. Fireworks on the barn.', gives: { flag: 'crown' } },
+  { id: 'sack2',        name: '큰 자루',          price: 180,    kind: 'sack',       icon: 'sack',    requires: [],             desc: '곡물을 200 대신 600까지 담아요.',            gives: { cap: 600 } },
+  { id: 'blade1',       name: '긴 낫날',         price: 320,    kind: 'upgrade',    icon: 'blade',   requires: [],             desc: '낫 닿는 거리가 2.3m에서 3.0m로.',              gives: { blade: 3.0 } },
+  { id: 'cart',         name: '농장 수레',            price: 750,    kind: 'sack',       icon: 'cart',    requires: ['sack2'],      desc: '끌고 다니는 수레: 곡물 2,400까지.',       gives: { cap: 2400 } },
+  { id: 'swing1',       name: '기름칠한 경첩',         price: 520,    kind: 'upgrade',    icon: 'oil',     requires: ['blade1'],     desc: '휘두르기가 0.42초에서 0.32초로.',              gives: { swing: 0.32 } },
+  { id: 'fertilizer',   name: '비료',           price: 500,    kind: 'consumable', icon: 'bag',     requires: [],             desc: '하루 동안 작물 성장 2배.',               gives: { growMul: 2 } },
+  { id: 'field:barley', name: '북쪽 보리밭',         price: 1200,   kind: 'field',      icon: 'field',   requires: [],             desc: '마당 북쪽의 보리밭을 사요.',   gives: { field: 'barley' } },
+  { id: 'rod',          name: '낚싯대',          price: 1200,   kind: 'tool',       icon: 'rod',     requires: [],             desc: '부두에서 낚시해요. 잉어는 $400.',        gives: { flag: 'fishing' } },
+  { id: 'arc1',         name: '넓은 궤적',             price: 900,    kind: 'upgrade',    icon: 'arc',     requires: ['blade1'],     desc: '휘두르는 각도가 0.9에서 1.25라디안으로.',         gives: { arc: 1.25 } },
+  { id: 'bigtrailer',   name: '큰 트레일러',       price: 1500,   kind: 'upgrade',    icon: 'trailer', requires: ['tractor'],    desc: '트랙터 트레일러가 12,000을 실어요.',             gives: { trailerCap: 12000 } },
+  { id: 'widecutter',   name: '넓은 예초기',          price: 1800,   kind: 'upgrade',    icon: 'cutter',  requires: ['tractor'],    desc: '트랙터 예초 폭이 3m에서 5m로.',          gives: { cutter: 5 } },
+  { id: 'tractor',      name: '트랙터',              price: 2800,   kind: 'machine',    icon: 'tractor', requires: [],             desc: '3m 예초기와 트레일러를 단 빨간 트랙터.', gives: { machine: 'tractor' } },
+  { id: 'engine',       name: '트랙터 엔진',       price: 2200,   kind: 'upgrade',    icon: 'engine',  requires: ['tractor'],    desc: '트랙터 속도 +40%.',                       gives: { mul: 'speed', v: 1.4 } },
+  { id: 'field:sunflower', name: '해바라기 언덕',    price: 2600,   kind: 'field',      icon: 'field',   requires: [],             desc: '동쪽 언덕의 해바라기. 씨앗도 팔려요.',  gives: { field: 'sunflower' } },
+  { id: 'hopper',       name: '곡물 호퍼',         price: 2600,   kind: 'upgrade',    icon: 'hopper',  requires: ['tractor'],    desc: '전부 보관하고 트레일러로 비워요.', gives: { flag: 'hopper' } },
+  { id: 'hives',        name: '벌통',             price: 3000,   kind: 'prop',       icon: 'hive',    requires: [],             desc: '해바라기 옆 벌통 세 개. 꿀은 $120.', gives: { flag: 'hives' } },
+  { id: 'scarecrow',    name: '허수아비',            price: 4000,   kind: 'prop',       icon: 'crow',    requires: [],             desc: '까마귀가 밭에 오지 않아요.',         gives: { flag: 'scarecrow' } },
+  { id: 'field:corn',   name: '시냇가 옥수수밭',          price: 5000,   kind: 'field',      icon: 'field',   requires: [],             desc: '다리가 있는 시냇가 옥수수밭.',      gives: { field: 'corn' } },
+  { id: 'header2',      name: '넓은 헤더',          price: 5000,   kind: 'upgrade',    icon: 'header',  requires: ['combine'],    desc: '콤바인 헤더가 6m에서 9m로.',                gives: { header: 9 } },
+  { id: 'field:pumpkin',name: '돌담 호박밭',       price: 7000,   kind: 'field',      icon: 'field',   requires: [],             desc: '돌담 사이 호박밭. E로 따요.', gives: { field: 'pumpkin' } },
+  { id: 'combine',      name: '콤바인 수확기',    price: 12000,  kind: 'machine',    icon: 'combine', requires: ['tractor'],    desc: '베기와 수거를 한 번에. 탱크 18,000.', gives: { machine: 'combine', tank: 18000 } },
+  { id: 'field:lavender', name: '능선 라벤더밭',     price: 12000,  kind: 'field',      icon: 'field',   requires: [],             desc: '능선의 라벤더, 전경이 보여요.',  gives: { field: 'lavender' } },
+  { id: 'tank2',        name: '큰 탱크',          price: 6000,   kind: 'upgrade',    icon: 'tank',    requires: ['combine'],    desc: '콤바인 탱크가 18,000에서 30,000으로.',            gives: { tank: 30000 } },
+  { id: 'goldenscythe', name: '황금 낫',        price: 15000,  kind: 'upgrade',    icon: 'gold',    requires: ['arc1'],       desc: '궤적 1.6배, 속도 1.3배, 황금 궤적.',       gives: { mul: 'blade', v: 1.6, mulSwing: 1.3, golden: true } },
+  { id: 'bell',         name: '대수확의 종', price: 25000,  kind: 'finale',     icon: 'bell',    requires: [],             desc: '울리면 다 익은 밭이 한꺼번에 베여요.',   gives: { flag: 'bell' } },
+  { id: 'crown',        name: '수확의 왕관',        price: 100000, kind: 'finale',     icon: 'crown',   requires: ['bell'],       desc: '농장은 당신 것. 헛간 위 불꽃놀이.', gives: { flag: 'crown' } },
 ];
 
 /** lookup by id, built once */
@@ -569,22 +569,22 @@ export const MACHINE_UPGRADES = [
  */
 export const SKILLS = [
   // Gathering (green)
-  { id: 'g1', name: 'Light Fingers',  branch: 'gathering', cost: 1, req: [],    desc: '+25% gather radius.' },
-  { id: 'g2', name: 'Deep Pockets',   branch: 'gathering', cost: 1, req: ['g1'], desc: '+50% sack capacity.' },
-  { id: 'g3', name: 'Magnetic Grain', branch: 'gathering', cost: 1, req: ['g2'], desc: 'Grain flies to you from 8 m.' },
+  { id: 'g1', name: '가벼운 손놀림',  branch: 'gathering', cost: 1, req: [],    desc: '주움 반경 +25%.' },
+  { id: 'g2', name: '깊은 주머니',   branch: 'gathering', cost: 1, req: ['g1'], desc: '자루 용량 +50%.' },
+  { id: 'g3', name: '자석 곡물', branch: 'gathering', cost: 1, req: ['g2'], desc: '8m 밖 곡물이 날아와요.' },
   // Cutting (gold)
-  { id: 'c1', name: 'Sharp Edge',     branch: 'cutting',   cost: 1, req: [],    desc: '+20% cut radius.' },
-  { id: 'c2', name: 'Rhythm',         branch: 'cutting',   cost: 1, req: ['c1'], desc: 'Each swing 8% faster, stacks to 5.' },
-  { id: 'c3', name: 'Wide Sweep',     branch: 'cutting',   cost: 1, req: ['c2'], desc: '+40% arc angle.' },
+  { id: 'c1', name: '날카로운 날',     branch: 'cutting',   cost: 1, req: [],    desc: '베기 반경 +20%.' },
+  { id: 'c2', name: '리듬',         branch: 'cutting',   cost: 1, req: ['c1'], desc: '휘두를 때마다 8% 빨라져요. 5번까지.' },
+  { id: 'c3', name: '넓은 스윙',     branch: 'cutting',   cost: 1, req: ['c2'], desc: '휘두르는 각도 +40%.' },
   // Selling (red)
-  { id: 's1', name: 'Good Relations', branch: 'selling',   cost: 1, req: [],    desc: '+10% prices.' },
-  { id: 's2', name: "Miller's Friend",branch: 'selling',   cost: 1, req: ['s1'], desc: 'Miller orders pay +25%.' },
-  { id: 's3', name: 'Market Stall',   branch: 'selling',   cost: 1, req: ['s2'], desc: '+20% on animal goods.' },
+  { id: 's1', name: '좋은 관계', branch: 'selling',   cost: 1, req: [],    desc: '판매가 +10%.' },
+  { id: 's2', name: '방앗간 주인의 친구',branch: 'selling',   cost: 1, req: ['s1'], desc: '방앗간 주문 보수 +25%.' },
+  { id: 's3', name: '시장 노점',   branch: 'selling',   cost: 1, req: ['s2'], desc: '축산물 +20%.' },
   // Combos
-  { id: 'x1', name: 'Swift Harvest',  branch: 'combo',     cost: 1, req: ['c1', 'g1'], desc: 'Every swing also gathers 25% of what it cuts.' },
-  { id: 'x2', name: 'Momentum',       branch: 'combo',     cost: 1, req: ['c2', 's1'], desc: 'Cut without stopping: up to +60% speed.' },
-  { id: 'x3', name: 'Long Reach',     branch: 'combo',     cost: 1, req: ['g3', 'c3'], desc: 'Gather radius 12 m, cut radius +25%.' },
-  { id: 'x4', name: 'Golden Touch',   branch: 'combo',     cost: 1, req: ['s3', 'c1'], desc: 'Golden ears at 1 in 220 instead of 1 in 400.' },
+  { id: 'x1', name: '빠른 수확',  branch: 'combo',     cost: 1, req: ['c1', 'g1'], desc: '휘두를 때마다 벤 것의 25%를 함께 주워요.' },
+  { id: 'x2', name: '탄력',       branch: 'combo',     cost: 1, req: ['c2', 's1'], desc: '멈추지 않고 베면 속도 최대 +60%.' },
+  { id: 'x3', name: '긴 손길',     branch: 'combo',     cost: 1, req: ['g3', 'c3'], desc: '주움 반경 12m, 베기 반경 +25%.' },
+  { id: 'x4', name: '황금 손길',   branch: 'combo',     cost: 1, req: ['s3', 'c1'], desc: '황금 이삭 확률이 1/400에서 1/220으로.' },
 ];
 
 export const SKILL_BY_ID = {};
@@ -595,20 +595,20 @@ for (const s of SKILLS) SKILL_BY_ID[s.id] = s;
  * state.js: 'fields', 'machine', 'day'). reward is paid the moment it is reached.
  */
 export const GOALS = [
-  { id: 'cut100',     title: 'Cut 100 plants',           stat: 'cut',        target: 100,    reward: 50 },
-  { id: 'cut1000',    title: 'Cut 1 000 plants',         stat: 'cut',        target: 1000,   reward: 200 },
-  { id: 'cut10000',   title: 'Cut 10 000 plants',        stat: 'cut',        target: 10000,  reward: 1500 },
-  { id: 'firstsale',  title: 'Make your first sale',     stat: 'sales',      target: 1,      reward: 25 },
-  { id: 'sell5000',   title: 'Earn $5 000',              stat: 'earned',     target: 5000,   reward: 400 },
-  { id: 'sell50000',  title: 'Earn $50 000',             stat: 'earned',     target: 50000,  reward: 4000 },
-  { id: 'eggs12',     title: 'Sell 12 eggs',             stat: 'eggs',       target: 12,     reward: 150 },
-  { id: 'milk5',      title: 'Milk a cow 5 times',       stat: 'milk',       target: 5,      reward: 300 },
-  { id: 'koi',        title: 'Catch a golden koi',       stat: 'koi',        target: 1,      reward: 500 },
-  { id: 'golden25',   title: 'Find 25 golden ears',      stat: 'golden',     target: 25,     reward: 800 },
-  { id: 'fields3',    title: 'Own 3 fields',             stat: 'fields',     target: 3,      reward: 600 },
-  { id: 'machine',    title: 'Buy any machine',          stat: 'machine',    target: 1,      reward: 500 },
-  { id: 'day8',       title: 'Reach day 8',              stat: 'day',        target: 8,      reward: 350 },
-  { id: 'bigharvest', title: 'Ring the Big Harvest bell',stat: 'bigHarvests',target: 1,      reward: 5000 },
+  { id: 'cut100',     title: '작물 100그루 베기',           stat: 'cut',        target: 100,    reward: 50 },
+  { id: 'cut1000',    title: '작물 1,000그루 베기',         stat: 'cut',        target: 1000,   reward: 200 },
+  { id: 'cut10000',   title: '작물 10,000그루 베기',        stat: 'cut',        target: 10000,  reward: 1500 },
+  { id: 'firstsale',  title: '첫 판매 하기',     stat: 'sales',      target: 1,      reward: 25 },
+  { id: 'sell5000',   title: '$5,000 벌기',              stat: 'earned',     target: 5000,   reward: 400 },
+  { id: 'sell50000',  title: '$50,000 벌기',             stat: 'earned',     target: 50000,  reward: 4000 },
+  { id: 'eggs12',     title: '달걀 12개 팔기',             stat: 'eggs',       target: 12,     reward: 150 },
+  { id: 'milk5',      title: '소 젖 5번 짜기',       stat: 'milk',       target: 5,      reward: 300 },
+  { id: 'koi',        title: '황금 잉어 낚기',       stat: 'koi',        target: 1,      reward: 500 },
+  { id: 'golden25',   title: '황금 이삭 25개 찾기',      stat: 'golden',     target: 25,     reward: 800 },
+  { id: 'fields3',    title: '밭 3개 소유하기',             stat: 'fields',     target: 3,      reward: 600 },
+  { id: 'machine',    title: '기계 하나 사기',          stat: 'machine',    target: 1,      reward: 500 },
+  { id: 'day8',       title: '8일차 도달하기',              stat: 'day',        target: 8,      reward: 350 },
+  { id: 'bigharvest', title: '대수확의 종 울리기',stat: 'bigHarvests',target: 1,      reward: 5000 },
 ];
 
 export const GOAL_BY_ID = {};
@@ -619,18 +619,18 @@ for (const g of GOALS) GOAL_BY_ID[g.id] = g;
  * `stat` follows the same rules as GOALS.
  */
 export const MILESTONES = [
-  { id: 'ms_firstsale', title: 'First Sale',        text: 'The trailer is empty and your purse is not.', stat: 'sales',       target: 1 },
-  { id: 'ms_1000',      title: 'First $1 000',      text: 'A thousand dollars in the jar.',             stat: 'earned',      target: 1000 },
-  { id: 'ms_field',     title: 'Land of Your Own',  text: 'The first new field is yours.',              stat: 'fields',      target: 2 },
-  { id: 'ms_machine',   title: 'Machinery',         text: 'Something with an engine on the farm.',      stat: 'machine',     target: 1 },
-  { id: 'ms_tank',      title: 'First Full Tank',   text: 'The combine tank is full to the brim.',      stat: 'fullTanks',   target: 1 },
-  { id: 'ms_golden10',  title: 'Ten Golden Ears',   text: 'Ten sparks of the good harvest.',            stat: 'golden',      target: 10 },
-  { id: 'ms_golden100', title: 'One Hundred Golden Ears', text: 'The field is glittering for you.',     stat: 'golden',      target: 100 },
-  { id: 'ms_allfields', title: 'Every Field',       text: 'All six fields belong to Amberwick.',        stat: 'fields',      target: 6 },
-  { id: 'ms_bigharvest',title: 'The Big Harvest',   text: 'One ring and the whole valley is cut.',      stat: 'bigHarvests', target: 1 },
-  { id: 'ms_crown',     title: 'The Harvest Crown', text: 'Amberwick Farm is complete.',                stat: 'crown',       target: 1 },
-  { id: 'ms_day7',      title: 'One Week',          text: 'Seven days on the farm.',                    stat: 'day',         target: 7 },
-  { id: 'ms_day30',     title: 'One Month',         text: 'Thirty days. The wheat never minds.',        stat: 'day',         target: 30 },
+  { id: 'ms_firstsale', title: '첫 판매',           text: '트레일러는 비고 주머니는 채워졌어요.', stat: 'sales',       target: 1 },
+  { id: 'ms_1000',      title: '첫 $1,000',         text: '독에 천 달러가 모였어요.',             stat: 'earned',      target: 1000 },
+  { id: 'ms_field',     title: '내 땅',             text: '첫 번째 새 밭이 생겼어요.',              stat: 'fields',      target: 2 },
+  { id: 'ms_machine',   title: '기계화',            text: '농장에 엔진 달린 것이 왔어요.',      stat: 'machine',     target: 1 },
+  { id: 'ms_tank',      title: '첫 만탱크',         text: '콤바인 탱크가 가득 찼어요.',      stat: 'fullTanks',   target: 1 },
+  { id: 'ms_golden10',  title: '황금 이삭 열 개',   text: '풍년을 알리는 불빛 열 개.',            stat: 'golden',      target: 10 },
+  { id: 'ms_golden100', title: '황금 이삭 백 개',          text: '밭이 당신을 위해 반짝여요.',     stat: 'golden',      target: 100 },
+  { id: 'ms_allfields', title: '모든 밭',           text: '여섯 밭 모두 앰버윅의 것.',        stat: 'fields',      target: 6 },
+  { id: 'ms_bigharvest',title: '대수확',            text: '종 한 번에 온 골짜기가 베였어요.',      stat: 'bigHarvests', target: 1 },
+  { id: 'ms_crown',     title: '수확의 왕관',       text: '앰버윅 농장이 완성됐어요.',                stat: 'crown',       target: 1 },
+  { id: 'ms_day7',      title: '일주일',            text: '농장에서 보낸 이레.',                    stat: 'day',         target: 7 },
+  { id: 'ms_day30',     title: '한 달',             text: '서른 날. 밀은 괜찮아해요.',        stat: 'day',         target: 30 },
 ];
 
 export const MILESTONE_BY_ID = {};
@@ -714,10 +714,10 @@ export const ORDER_GOODS = ['grain', 'seed', 'egg', 'pumpkin'];
  * and not twelve thousand of them.
  */
 export const ORDER_ITEMS = [
-  { item: 'grain',    good: 'grain',   name: 'Wheat',           base: 1.5, field: null },
-  { item: 'seeds',    good: 'seed',    name: 'Sunflower Seed',  base: 6,   field: 'sunflower' },
-  { item: 'pumpkins', good: 'pumpkin', name: 'Pumpkin',         base: 9,   field: 'pumpkin' },
-  { item: 'eggs',     good: 'egg',     name: 'Egg',             base: 25,  field: null },
+  { item: 'grain',    good: 'grain',   name: '밀',           base: 1.5, field: null },
+  { item: 'seeds',    good: 'seed',    name: '해바라기 씨앗',  base: 6,   field: 'sunflower' },
+  { item: 'pumpkins', good: 'pumpkin', name: '호박',         base: 9,   field: 'pumpkin' },
+  { item: 'eggs',     good: 'egg',     name: '달걀',             base: 25,  field: null },
 ];
 
 /**
@@ -773,20 +773,20 @@ export function orderDeadlineT(level) {
  *   advance 'owns'  - done when S.owns[owns]
  */
 export const TUTORIAL = [
-  { id: 'walk',    title: 'Out to the wheat', key: 'W',
-    text: 'Head east along the dirt lane to the home gate - the wheat is 34 m that way',
+  { id: 'walk',    title: '밭으로', key: 'W',
+    text: '흙길을 따라 동쪽 집 앞 대문으로 가세요. 밀밭은 34m 앞이에요',
     target: { x: 36, z: 20 }, radius: 7, advance: 'near' },
-  { id: 'cut',     title: 'Your first swing', key: 'LMB',
-    text: 'Left click to swing the scythe through the wheat',
+  { id: 'cut',     title: '첫 휘두르기', key: 'LMB',
+    text: '왼쪽 클릭으로 낫을 휘둘러 밀을 베세요',
     stat: 'cut', gte: 1, advance: 'stat' },
-  { id: 'gather',  title: 'Fill the sack', key: 'RMB',
-    text: 'Hold the right button - the loose grain flies into your sack',
+  { id: 'gather',  title: '자루 채우기', key: 'RMB',
+    text: '오른쪽 버튼을 누르고 있으면 곡물이 자루로 날아와요',
     sackGte: 1, advance: 'sack' },
-  { id: 'sell',    title: 'Sell it', key: 'E',
-    text: 'Walk back to the trailer by the barn and press E to pour it in',
+  { id: 'sell',    title: '팔기', key: 'E',
+    text: '헛간 옆 트레일러로 돌아가 E를 눌러 부으세요',
     stat: 'sales', gte: 1, advance: 'stat' },
-  { id: 'machine', title: 'The tractor', key: 'E',
-    text: 'Buy the tractor in the shop, walk up to it and press E to climb in',
+  { id: 'machine', title: '트랙터', key: 'E',
+    text: '상점에서 트랙터를 사고, 다가가 E를 눌러 올라타세요',
     owns: 'tractor', advance: 'owns' },
 ];
 

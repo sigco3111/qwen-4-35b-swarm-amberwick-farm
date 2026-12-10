@@ -7,10 +7,10 @@ import { el, money, drawIcon, canvas, titleCase } from './dom.js';
 import { FIELDS, POND } from './layout.js';
 
 const GROUPS = [
-  ['tools', 'Sack and tools'],
-  ['fields', 'Fields'],
-  ['machines', 'Machines and upgrades'],
-  ['extras', 'Extras'],
+  ['tools', '자루와 도구'],
+  ['fields', '밭'],
+  ['machines', '기계와 업그레이드'],
+  ['extras', '기타'],
 ];
 
 const ICON_BY_ID = {
@@ -103,12 +103,12 @@ export function createShop(root, cb){
   card.appendChild(x);
 
   const head = el('div', 'shop-head');
-  head.appendChild(el('h2', null, 'Amberwick Farm Store'));
+  head.appendChild(el('h2', null, '앰버윅 농장 상점'));
   head.appendChild(el('div', 'spacer'));
   const purse = el('div', 'shop-money num', '$0');
   head.appendChild(purse);
   card.appendChild(head);
-  card.appendChild(el('div', 'sub', 'Chalkboard sign by the stall - E opens it, Esc closes it.'));
+  card.appendChild(el('div', 'sub', '노점 옆 칠판 - E로 열고 Esc로 닫아요.'));
 
   // ROUND 17 (T1a): `af-scroll` is the hook hud/scroll.js uses for drag-to-scroll and the
   // up/down keys; ui.css 24 gives it the visible slim scrollbar.
@@ -180,15 +180,15 @@ export function createShop(root, cb){
 
     const st = el('div', 'st');
     if (has){
-      st.appendChild(el('div', 'p', 'Owned'));
+      st.appendChild(el('div', 'p', '보유함'));
     } else if (need){
       st.appendChild(el('div', 'p', money(price)));
-      st.appendChild(el('div', 'tiny dim', 'needs ' + need));
+      st.appendChild(el('div', 'tiny dim', '필요: ' + need));
       node.classList.add('poor');
     } else {
       st.appendChild(el('div', 'p', money(price)));
-      if (afford) st.appendChild(el('div', 'tiny gold', 'Buy'));
-      else if ((S.money || 0) > 0) st.appendChild(el('div', 'tiny dim', money(price - (S.money || 0)) + ' to go'));
+      if (afford) st.appendChild(el('div', 'tiny gold', '구매'));
+      else if ((S.money || 0) > 0) st.appendChild(el('div', 'tiny dim', money(price - (S.money || 0)) + ' 부족'));
     }
     node.appendChild(st);
 
@@ -221,7 +221,7 @@ export function createShop(root, cb){
       const id = 'field:' + f.id;
       if (has(id)) continue;
       shop.push({ id: id, name: f.name, price: f.buy || 0, kind: 'field', icon: 'field',
-                  requires: [], desc: (f.crop ? titleCase(f.crop) : 'Field') + ' - the first field, already yours.' });
+                  requires: [], desc: (f.crop && D.data?.CROPS?.[f.crop]?.name || titleCase(f.crop || '밭')) + ' - 첫 번째 밭, 이미 내 것이에요.' });
     }
     return shop;
   }

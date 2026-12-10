@@ -31,8 +31,8 @@ function stubState() {
     rainGrowth: 1, indoors: false,
     player: { pos: V(0, 1.7, 18), yaw: Math.PI, pitch: 0, fwd: V(0, 0, -1), speed: 0, onGround: true, inVehicle: null, view: 'fp', viewMachines: 'chase', swinging: 0, gathering: false },
     machines: { tractor: null, combine: null },
-    dog: { name: 'Bramble', pos: V(-14, 0, 17), state: 'follow' },
-    cowNames: ['Daisy', 'Clover', 'Mabel', 'Rosie', 'Bella'],
+    dog: { name: '브램블', pos: V(-14, 0, 17), state: 'follow' },
+    cowNames: ['데이지', '클로버', '메이블', '로지', '벨라'],
     interactables: [],
     time: { lastSleepDay: 1, dayReport: null },
   };

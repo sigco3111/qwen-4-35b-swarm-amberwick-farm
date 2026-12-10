@@ -117,7 +117,7 @@ function begin() {
   pickWaterDir();
   state.active = true;
   state.phase = 'cast';
-  state.message = 'Click to cast';
+  state.message = '클릭해서 캐스팅';
   state.fish = ''; state.price = 0; state.got = 0; state.needs = 3;
   state.t = 0;
   resultT = 0;
@@ -161,7 +161,7 @@ export function click() {
   if (!state.active) return;
   if (state.phase === 'cast') {
     state.phase = 'wait';
-    state.message = 'Wait for it...';
+    state.message = '기다리세요...';
     const rain = D.S.weather.kind === 'rain' || D.S.weather.kind === 'storm';
     biteIn = rr(1.4, 4.5) * (rain ? 0.6 : 1);
     state.t = 0;
@@ -169,7 +169,7 @@ export function click() {
     // the bobber lands: one soft ring where it hit (b131)
     waterRipple(spot.x + castDX * 4.2, spot.z + castDZ * 4.2, 0.7);
   } else if (state.phase === 'wait') {
-    fail('Too early!');
+    fail('너무 빨라요!');
   } else if (state.phase === 'bite') {
     const f = pickFish();
     hooked = f;
@@ -183,7 +183,7 @@ export function click() {
     state.zoneC = rr(0.28, 0.72);
     state.got = 0;
     state.needs = 3;
-    state.message = 'Stop it in the green!  0/3';
+    state.message = '초록 구간에서 멈추세요!  0/3';
     if (D.Audio && D.Audio.play) D.Audio.play('reel', { gain: 0.4 });
   } else if (state.phase === 'reel') {
     const inZone = Math.abs(state.marker - state.zoneC) <= state.zone * 0.5;
@@ -193,10 +193,10 @@ export function click() {
       else {
         state.zoneC = rr(0.25, 0.75);
         state.speed *= 1.18;
-        state.message = 'Nice!  ' + state.got + '/' + state.needs;
+        state.message = '좋아요!  ' + state.got + '/' + state.needs;
         if (D.Audio && D.Audio.play) D.Audio.play('coin', { gain: 0.4 });
       }
-    } else fail('It got away!');
+    } else fail('놓쳤어요!');
   }
 }
 
@@ -249,7 +249,7 @@ export function init(scene, contacts) {
        distance inside the same circle. */
     radius: 5,
     key: 'E',
-    label: () => 'Fish',
+    label: () => '낚시하기',
     price: () => 0,
     enabled: () => !!(D.S.owns && D.S.owns.rod) && !state.active,
     prio: () => {
@@ -347,7 +347,7 @@ export function update(dt, elapsed) {
       waterRipple(spot.x + castDX * 4.2, spot.z + castDZ * 4.2, 0.85);
     }
   } else if (state.phase === 'bite') {
-    if (state.t > 0.95) fail('It got away!');
+    if (state.t > 0.95) fail('놓쳤어요!');
   } else if (state.phase === 'reel') {
     state.marker += state.dir * state.speed * dt;
     if (state.marker > 1) { state.marker = 1; state.dir = -1; }

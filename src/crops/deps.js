@@ -44,12 +44,12 @@ export const FB_GROUND_PAL = {
 
 // DESIGN.md 1.3 - the six fields
 export const FB_FIELDS = [
-  { id: 'home', name: 'Home Wheat', crop: 'wheat', x0: 34, z0: 8, x1: 88, z1: 56, clumps: 6000, buy: 0, rowAxis: 'x' },
-  { id: 'barley', name: 'North Barley', crop: 'barley', x0: -34, z0: -92, x1: 26, z1: -46, clumps: 5400, buy: 1200, rowAxis: 'x' },
-  { id: 'sunflower', name: 'Sunflower Rise', crop: 'sunflower', x0: 96, z0: -34, x1: 142, z1: 16, clumps: 3600, buy: 2600, rowAxis: 'z' },
-  { id: 'corn', name: 'Stream Corn', crop: 'corn', x0: 44, z0: 74, x1: 96, z1: 120, clumps: 4200, buy: 5000, rowAxis: 'x' },
-  { id: 'pumpkin', name: 'Stone Pumpkins', crop: 'pumpkin', x0: -100, z0: 6, x1: -50, z1: 52, clumps: 1400, buy: 7000, rowAxis: 'x' },
-  { id: 'lavender', name: 'Ridge Lavender', crop: 'lavender', x0: -124, z0: -96, x1: -62, z1: -50, clumps: 4600, buy: 12000, rowAxis: 'z' },
+  { id: 'home', name: '집 앞 밀밭', crop: 'wheat', x0: 34, z0: 8, x1: 88, z1: 56, clumps: 6000, buy: 0, rowAxis: 'x' },
+  { id: 'barley', name: '북쪽 보리밭', crop: 'barley', x0: -34, z0: -92, x1: 26, z1: -46, clumps: 5400, buy: 1200, rowAxis: 'x' },
+  { id: 'sunflower', name: '해바라기 언덕', crop: 'sunflower', x0: 96, z0: -34, x1: 142, z1: 16, clumps: 3600, buy: 2600, rowAxis: 'z' },
+  { id: 'corn', name: '시냇가 옥수수밭', crop: 'corn', x0: 44, z0: 74, x1: 96, z1: 120, clumps: 4200, buy: 5000, rowAxis: 'x' },
+  { id: 'pumpkin', name: '돌담 호박밭', crop: 'pumpkin', x0: -100, z0: 6, x1: -50, z1: 52, clumps: 1400, buy: 7000, rowAxis: 'x' },
+  { id: 'lavender', name: '능선 라벤더밭', crop: 'lavender', x0: -124, z0: -96, x1: -62, z1: -50, clumps: 4600, buy: 12000, rowAxis: 'z' },
 ];
 
 // DESIGN.md 2 - the parts of S that crops reads
@@ -72,8 +72,8 @@ function fbState() {
       speed: 0, onGround: true, inVehicle: null, view: 'fp', viewMachines: 'chase', swinging: 0, gathering: false,
     },
     machines: { tractor: null, combine: null },
-    dog: { name: 'Bramble', pos: new THREE.Vector3(-14, 0, 17), state: 'follow' },
-    cowNames: ['Daisy', 'Clover', 'Mabel', 'Rosie', 'Bella'],
+    dog: { name: '브램블', pos: new THREE.Vector3(-14, 0, 17), state: 'follow' },
+    cowNames: ['데이지', '클로버', '메이블', '로지', '벨라'],
     interactables: [],
     time: { lastSleepDay: 1, dayReport: null },
   };

@@ -18,7 +18,7 @@ const d = {
   petT: 0, petCool: 0, sitAmt: 0, curlAmt: 0, moveAmt: 0, attention: 0,
   tx: 0, tz: 0, side: 0, seed: rr(0, 10), boltT: 0, barkT: 0, tint: 0,
   photoState: null, photoHold: false,
-  vpos: new THREE.Vector3(), slot: -1, name: 'Bramble',
+  vpos: new THREE.Vector3(), slot: -1, name: '브램블',
   /** round 7: the day he was last petted, so the save can carry "petted today" */
   petDay: -1, pets: 0,
   /** round 8: the second bark of a pet, and the wiggle phase */
@@ -188,7 +188,7 @@ export function init(scene, contactPool) {
     pos: d.vpos,
     radius: 2.6,
     key: 'E',
-    label: () => 'Pet ' + d.name,
+    label: () => d.name + ' 쓰다듬기',
     enabled: () => d.petT <= 0 && d.petCool <= 0,
     action: pet,
     kind: 'animal',

@@ -29,18 +29,18 @@ const WHEAT = { x: 52, z: 24 };     // a point inside the home field, for the ar
 const TRAIL = { x: 3,  z: 5  };     // the farm trailer (World.sellPoint when land has it)
 
 const STEPS = [
-  { id:'gate',    title:'To the wheat',     key:'W',
-    text:'Hold Shift and run east down the lane to the gate in the field fence',
+  { id:'gate',    title:'밭으로',     key:'W',
+    text:'Shift를 누르고 달려서 동쪽 길 끝 밭 울타리 대문으로 가세요',
     legs: LEGS, target: GATE },
-  { id:'wheat',   title:'Your first swing', key:'LMB',
-    text:'Left click to swing the scythe through the wheat',
-    then:'Hold the right button - the loose grain flies into your sack',
+  { id:'wheat',   title:'첫 휘두르기', key:'LMB',
+    text:'왼쪽 클릭으로 낫을 휘둘러 밀을 베세요',
+    then:'오른쪽 버튼을 누르고 있으면 곡물이 자루로 날아와요',
     target: WHEAT },
-  { id:'sell',    title:'Sell it',          key:'E',
-    text:'Walk back to the trailer by the barn and press E to pour it in',
+  { id:'sell',    title:'팔기',          key:'E',
+    text:'헛간 옆 트레일러로 돌아가 E를 눌러 부으세요',
     target: TRAIL },
-  { id:'machine', title:'The tractor',      key:'E',
-    text:'Buy the tractor in the shop, walk up to it and press E to climb in' },
+  { id:'machine', title:'트랙터',      key:'E',
+    text:'상점에서 트랙터를 사고, 다가가 E를 눌러 올라타세요' },
 ];
 
 const TIMEOUT = 90;      // never trap a player on a step
@@ -54,7 +54,7 @@ export function createTutorial(parent){
   const tx = el('div', 'tx');
   const x = el('div', 'tx-x');
   x.innerHTML = '&#215;';
-  x.title = 'Turn the hints off';
+  x.title = '힌트 끄기';
   card.appendChild(dir); card.appendChild(keyWrap); card.appendChild(tt); card.appendChild(tx); card.appendChild(x);
   parent.appendChild(card);
   x.addEventListener('click', ev => { ev.stopPropagation(); skipAll(); });

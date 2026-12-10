@@ -41,7 +41,7 @@ const COATS = [
 ];
 /** Daisy and Bella are the horned dairy black-and-white; Clover the brown; Mabel and Rosie the black-and-white */
 const COW_COAT = [0, 2, 1, 1, 0];
-const FALLBACK_NAMES = ['Daisy', 'Clover', 'Mabel', 'Rosie', 'Bella'];
+const FALLBACK_NAMES = ['데이지', '클로버', '메이블', '로지', '벨라'];
 
 export const cows = [];
 let rigs = null, bucket = null, contacts = null;
@@ -258,7 +258,7 @@ export function init(scene, contactPool) {
   for (let i = 0; i < N; i++) {
     const c = {
       name: names[i] || FALLBACK_NAMES[i],
-      label: 'Milk ' + (names[i] || FALLBACK_NAMES[i]),
+      label: (names[i] || FALLBACK_NAMES[i]) + ' 젖 짜기',
       x: rr(PASTURE.x0 + 5, PASTURE.x1 - 5), z: rr(PASTURE.z0 + 6, PASTURE.z1 - 5), y: 0,
       yaw: rr(0, 6.28), tx: 0, tz: 0, state: 'graze', t: rr(1, 6), ph: rr(0, 6.28),
       graze: 1, look: 0, moo: rr(6, 26), milkedToday: false, milkT: 0,

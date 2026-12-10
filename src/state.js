@@ -64,8 +64,8 @@ export const S = {
             swinging: 0, gathering: false },
   machines: { tractor: null, combine: null },
             // null until owned; then { pos:V3, yaw, speed, tank, tankCap, trailer, trailerCap, mode }
-  dog: { name: 'Bramble', pos: new THREE.Vector3(-14, 0, 17), state: 'follow' },
-  cowNames: ['Daisy', 'Clover', 'Mabel', 'Rosie', 'Bella'],
+  dog: { name: '브램블', pos: new THREE.Vector3(-14, 0, 17), state: 'follow' },
+  cowNames: ['데이지', '클로버', '메이블', '로지', '벨라'],
   interactables: [],          // section 2.1
   time: { lastSleepDay: 1, dayReport: null, dayEarned: 0 },   // dayEarned: money since the last sleep
   // --- core extras (documented in API.md; other modules must not write them) ---
@@ -1482,7 +1482,7 @@ function fallbackFromCorruptSave(why) {
   clearSave();
   try { newGame(!!S.test); } catch (e) { /* a fresh game always works; nothing left to do */ }
   try {
-    emit('toast', { title: 'Save not used', text: why + ' - a new farm was started.', kind: 'bad' });
+    emit('toast', { title: '저장을 쓰지 않았어요', text: why + ' - 새 농장을 시작했어요.', kind: 'bad' });
   } catch (e) { /* the bus is never the reason to fail here */ }
   return true;
 }
@@ -1527,9 +1527,9 @@ export function load() {
   // a reason to leave the player staring at a dead Continue button. Clear it, start a new farm and
   // say so. `load()` returns true here because a game IS running after the call; hud's
   // `ok === false` branch ("No save yet") therefore only ever fires when there is no save at all.
-  if (!d || typeof d !== 'object') return fallbackFromCorruptSave('The save could not be read');
+  if (!d || typeof d !== 'object') return fallbackFromCorruptSave('저장 데이터를 읽을 수 없어요');
   d = migrateSave(d);
-  if (!d) return fallbackFromCorruptSave('The save is from a newer version');
+  if (!d) return fallbackFromCorruptSave('더 새 버전의 저장 데이터예요');
   // version 1 (round 3, no `life`) still loads: the shape only ever grew (round 4, b71)
   try {
     for (const k of SAVE_FIELDS) {
@@ -1566,7 +1566,7 @@ export function load() {
     tut.timer = 0;
     if (!S.time) S.time = { lastSleepDay: 1, dayReport: null, dayEarned: 0 };
     if (typeof S.time.dayEarned !== 'number') S.time.dayEarned = 0;
-    if (!Array.isArray(S.cowNames) || !S.cowNames.length) S.cowNames = ['Daisy', 'Clover', 'Mabel', 'Rosie', 'Bella'];
+    if (!Array.isArray(S.cowNames) || !S.cowNames.length) S.cowNames = ['데이지', '클로버', '메이블', '로지', '벨라'];
     S.sack.baseCapMul = S.sack.baseCapMul || 1;
     S.sack.cap = sackCap();
 

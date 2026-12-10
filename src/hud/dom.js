@@ -53,6 +53,8 @@ export function phaseOf(t){
   return 'night';
 }
 export function titleCase(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+export const PHASE_KO = { dawn:'새벽', morning:'아침', noon:'정오', 'golden hour':'황금 시간대', golden:'황금 시간대', sunset:'노을', night:'밤' };
+export function phaseKo(ph){ return PHASE_KO[ph] || titleCase(ph); }
 
 export function canvas(w, h){
   const c = document.createElement('canvas');

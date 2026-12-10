@@ -107,7 +107,7 @@ const cb = {
   },
   continueGame(){
     const ok = D.state?.load?.();
-    if (ok === false){ toasts?.bad('No save yet', 'Start a new farm instead.'); return; }
+    if (ok === false){ toasts?.bad('저장 없음', '새 농장을 시작하세요.'); return; }
     closeScreen();
   },
   resume(){ closeScreen(); },
@@ -158,7 +158,7 @@ function build(root){
     // binding is safe.
     onSale(total, day, sales){
       if (!toasts) return;
-      toasts.push('Sold ' + money(total), 'Day ' + day + ' - the trailer takes it.', 'good', 3.2);
+      toasts.push(money(total) + '에 판매', day + '일차 - 트레일러가 받았어요.', 'good', 3.2);
       // core emits its own `ms_firstsale` milestone a moment earlier; the queue's
       // `seen` set drops the repeat because the id matches.
       if (sales <= 1) toasts.milestone('ms_firstsale', 'First Sale', 'The trailer is empty and your purse is not.');
@@ -255,12 +255,12 @@ function wire(){
   D.on('goal:done', e => {
     if (!e) return;
     dayGoals.push(e.title || e.id);
-    toasts.goal(e.id || e.title, 'Goal complete',
+    toasts.goal(e.id || e.title, '목표 완료',
       (e.title || e.id) + (e.reward ? '  -  ' + money(e.reward) : ''));
   });
   D.on('level:up', e => {
     if (!e) return;
-    toasts.level(e.level, e.points ? '+' + e.points + ' skill point - press Tab' : 'Press Tab to spend it');
+    toasts.level(e.level, e.points ? '+' + e.points + ' 스킬 포인트 - Tab을 누르세요' : 'Tab을 눌러 쓰세요');
     skills.refresh();
   });
   // b100 (round 6): ONE miller surface. The order lives in the chip under the clock and
@@ -338,7 +338,7 @@ function handleKey(code){
     // round 15 (stretch): F cycles the three grade filters - plain / warm / cool / mono
     else if (code === 'KeyF'){
       const id = photo.cycleFilter();
-      toasts?.push('Grade', id === 'none' ? 'No filter - the picture as core graded it.'
+      toasts?.push('색감', id === 'none' ? '필터 없음 - 있는 그대로의 화면.'
         : id + ' filter on the canvas (F cycles).', '', 1.6);
     }
     return;
@@ -347,7 +347,7 @@ function handleKey(code){
     if (Hud.screen === 'loading') return;
     if (Hud.screen === null){
       // Esc always pauses; a live tutorial hint goes with it
-      if (tutorial?.active){ tutorial.skipAll(); toasts.push('Hints off', 'Press J for the journal when you want them back.'); }
+      if (tutorial?.active){ tutorial.skipAll(); toasts.push('힌트 끔', '다시 보려면 J로 일지를 여세요.'); }
       openScreen('pause');
     } else if (Hud.screen === 'pause'){
       closeScreen();                       // Esc on the pause menu resumes
@@ -374,7 +374,7 @@ function handleKey(code){
 }
 
 function timeName(t){
-  return t === 0.24 ? 'Dawn' : t === 0.50 ? 'Noon' : t === 0.635 ? 'Golden hour' : t === 0.76 ? 'Sunset' : 'Night';
+  return t === 0.24 ? '새벽' : t === 0.50 ? '정오' : t === 0.635 ? '황금 시간대' : t === 0.76 ? '노을' : '밤';
 }
 
 // A safety net: if core ever stops forwarding key:<code>, these still work.
