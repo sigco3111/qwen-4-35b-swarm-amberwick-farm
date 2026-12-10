@@ -1,105 +1,81 @@
-# Amberwick Farm
+# 앰버윅 농장 (Amberwick Farm) 한글판
 
-A 3D farm game built entirely by **Qwen 4 (35B-A3B)**: a Qwen orchestrator and a team of Qwen agents, with no stronger model helping. This repo is the final game, after round 21.
+3D 농장 게임 **Amberwick Farm**의 비공식 한국어 번역판입니다. 원작은 **Qwen 4 (35B-A3B)** — Qwen 오케스트레이터와 Qwen 에이전트 팀이 더 강한 모델의 도움 없이 만든 게임입니다. 이 저장소는 [원본 저장소](https://github.com/realcodebear/qwen-4-35b-swarm-amberwick-farm)를 포크해 전체 UI를 한국어로 옮긴 것입니다.
 
-**Play it in your browser:** https://realcodebear.github.io/qwen-4-35b-swarm-amberwick-farm/
+- **원작:** https://github.com/realcodebear/qwen-4-35b-swarm-amberwick-farm (Code Bear 채널)
+- **원본 README:** [README.en.md](README.en.md)
 
-Cut the wheat, gather it, sell it at the trailer by the barn, and grow the farm: a bigger sack first, then the tractor, then the combine, more fields, animals, fishing, a skill tree, weather, and a full day and night.
+## 실행
 
-## Why this exists
+브라우저에서 바로 플레이: **https://sigco3111.github.io/qwen-4-35b-swarm-amberwick-farm/**
 
-On my last two videos, lots of people asked the same thing: *what if Qwen was also the orchestrator?* Last time, Opus 5.5 gave the orders and six Qwen agents wrote the code. This time Opus is off the team completely. **Qwen planned it, Qwen built it, Qwen checked it.**
+밀을 베고, 곡물을 모아 헛간 옆 트레일러에서 팔면서 농장을 키우는 게임입니다. 큰 자루부터 시작해 트랙터, 콤바인 수확기, 여섯 개의 밭, 동물, 낚시, 스킬 트리, 날씨, 낮과 밤의 흐름까지 담겨 있습니다.
 
-## The numbers
+## 한글화 내용
+
+- **전체 UI 한국어 번역** — 타이틀/로딩/일시정지/설정/플레이 방법/아침 보고/승리 화면, HUD(시계·날씨·자루·기계 상태), 상점 28개 품목, 스킬 13종, 목표 14종, 이정표 12종, 방앗간 주문, 튜토리얼 5단계, 토스트, 상호작용 프롬프트(타기/내리기/착유/쓰다듬기/낚시), 낚시 미니게임 문구, 동물 이름(데이지·클로버·메이블·로지·벨라, 개 '브램블'), 세이브 오류 메시지까지 한글화했습니다.
+- **월드 간판 텍스트** — 밭 표지판('집 앞 밀밭'), 상점 간판('앰버윅 농장/상점'), 벌통 간판, 미니맵·월드의 '매물(FOR SALE)' 표기도 한글로 바꿨습니다.
+- **한글 웹폰트 내장** — `fonts/`에 Noto Serif KR / Noto Sans KR 서브셋(실제 사용 글리프 391자만 추출, woff2 총 약 170KB)을 넣었습니다. 한글 글꼴이 없는 환경에서도 깨짐 없이 표시되며, 월드 간판처럼 캔버스로 그리는 텍스트를 위해 폰트 로드가 끝난 뒤 게임이 시작됩니다. (OFL 라이선스, `fonts/OFL.txt` 참고)
+- **로직/세이브 호환 유지** — 작물·품목·밭의 내부 ID, 아이콘 이름, 세이브 키 등 코드 식별자는 원문 그대로 두었습니다. 번역은 표시 문자열에만 적용됩니다.
+
+## 게임 시스템 (원작 구조)
+
+원작은 빌드 도구 없이 순수 ES 모듈 + three.js r187로 짰고, 여섯 개의 에이전트가 각자의 모듈을 맡았습니다.
+
+| 모듈 | 역할 |
+|---|---|
+| `src/main.js` (core) | 메인 루프, 상태(`state.js`), 경제, 날씨·시간 시계 |
+| `src/world/` (land) | 지형·높이장, 건물, 하늘, 물, 소품(간판 포함), 복셀 텍스처(`vox.js`) |
+| `src/crops/` (crops) | 여섯 작물의 성장·재생, 인스턴스드 식물 메시, 황금 이삭 |
+| `src/farmer/` (farmer) | 플레이어, 낫 휘두르기/줍기, 트랙터·콤바인, 상호작용 |
+| `src/life/` (life) | 소·닭·개·고양이·양·오리·까마귀·벌·물고기, 동물 사운드 |
+| `src/hud/` (hud) | 모든 화면 UI, 미니맵, 스킬 트리, 포토 모드, 저널 |
+
+알고리즘/기법 메모:
+
+- **15분의 낮, 2분의 밤** — 하루 주기는 실시간 1,020초(`CLOCK.cycle`). HUD 시계의 세 번째 줄은 새벽/밤까지 남은 실시간을 초 단위로 보여 줍니다.
+- **작물 색표(`pal`)** — 작물마다 10개의 고정 헥스(이삭·줄기·잎·밭바닥·짚 등). 메시와 미니맵·상점 썸네일이 같은 표를 읽고, 라운드 13에서 실측으로 검증된 값입니다.
+- **인스턴싱 렌더링** — 한 밭에 수천 그루의 작물을 인스턴스드 메시로 그립니다. 멀리 있는 밭은 빌보드/파 슬랩으로 전환됩니다.
+- **주문 시스템** — 방앗간 주인이 아침마다 품목·수량·마감·보너스가 있는 주문을 보내고, 저널과 토스트로 진행을 알려 줍니다. 스킬 '방앗간 주인의 친구'는 보수 +25%.
+- **까마귀 AI** — 떼가 밭을 노려 착륙·쪼아먹기를 반복합니다. 달려가거나 개를 보내거나 차로 지나가 쫓을 수 있고, 허수아비를 사면 착륙 전에 돌아갑니다.
+- **세이브** — `localStorage`에 버전과 마이그레이션 훅을 둔 자동 저장. 깨진 저장은 폐기하고 새 게임으로 복구합니다.
+- **포토 모드(P)** — 가이드/장식/노출·비네팅 조절과 4종 색감(기본/따뜻/차분/흑백)을 제공합니다.
+
+## 조작법
+
+| 키 | 동작 |
+|---|---|
+| 클릭 | 마우스 잠금 (드래그로도 시점 전환) |
+| W A S D | 걷기, 운전, 핸들 |
+| Shift | 달리기 |
+| Space | 점프 (기계에서는 브레이크) |
+| 왼쪽 마우스 | 낫 휘두르기 |
+| 오른쪽 마우스 | 누르고 있으면 곡물 줍기 |
+| E | 사용: 팔기, 상점, 착유, 쓰다듬기, 잠, 낚시 |
+| Tab | 스킬 트리 |
+| J | 농장 일지 |
+| P | 포토 모드 |
+| V | 카메라 전환 |
+| M | 음악 켜기/끄기 |
+| Esc | 일시정지 |
+| 1 2 3 4 5 | 아침, 정오, 황금, 노을, 밤으로 이동 |
+
+## 스크린샷
+
+배포 후 추가됩니다.
+
+## 원작 숫자 (원본 README 발췌)
 
 | | |
 |---|---|
-| Rounds | 21 |
-| Wall-clock time | about 17 hours |
-| Lines of game code | 53,610 |
-| Agent sessions | 128 (all finished cleanly) |
-| Turns | 22,240 |
-| Screenshot runs | 5,348 |
-| Agent time | 45.9 hours |
-| Tokens | 4.19 billion in, 19.2 million out |
+| 라운드 | 21 |
+| 소요 시간 | 약 17시간 |
+| 게임 코드 | 53,610줄 |
+| 에이전트 세션 | 128개 |
+| 토큰 | 입력 41.9억, 출력 1,920만 |
 
-## How we ran it
+원작이 남겨 둔 알려진 버그(밭 안의 나무, 잔디 대신 모래)는 원문 그대로 이 번역판에도 그대로 있습니다.
 
-1. **One prompt, nothing else.** I took the two farm games from my last videos (the one the team built and the one Opus built alone) and turned everything they had into one long prompt. That prompt is the only help Qwen got. **It's in this repo: [`PROMPT.md`](PROMPT.md)**, exactly as Qwen got it in round 1. Later, my three owner notes (below) were added at the top of it, word for word.
-2. **A Qwen orchestrator.** It read the prompt, wrote a full design (it named the game Amberwick Farm), split the work into jobs and wrote a brief for each agent.
-3. **Six Qwen agents, each with its own files:**
-   - `core` runs the main loop
-   - `land` builds the world
-   - `crops` grows the fields
-   - `farmer` is you
-   - `life` is the animals and the weather
-   - `hud` is every button on the screen
-4. **Rounds.** After every round the orchestrator played the game, took screenshots, wrote down what looked wrong, and turned that into the next round's orders. From round 7 it made its own rule: a fix that passes the numbers but fails the screenshot counts as a fail.
-5. **No hand-holding.** Nobody reviewed its plans, fixed its bugs, or told it when one of its fixes broke something else. Each agent ran in the Claude Code CLI, pointed at Qwen 4 35B-A3B served by vLLM on one rented GPU.
+## 라이선스
 
-### The three things I touched (all logged with their times)
-
-- **Runner fix (rounds 10–11):** the network between my Mac and the GPU dropped and agent sessions died. I patched the runner so that it waits for the model and resumes the same session. That code only runs the team, and none of it is in the game.
-- **Owner notes (after rounds 14 and 15):** I played the game and left three notes: make the day 15 minutes and the night 2 minutes, the tractor can't get into the field, and the store doesn't scroll. Qwen found and fixed the causes itself: a time-warp setting, a fence gap about 1 m wide, and a mouse-wheel handler that blocked scrolling on the whole page.
-- **One agent from round 16:** I cut the team down to the orchestrator plus a single agent, which the orchestrator named **Wright**. Wright's rounds were a bit faster, but it wrote much less code per round.
-
-## Known bugs Qwen never noticed
-
-These are left in on purpose. This is the raw result.
-
-- **Trees in the fields.** In round 16, Wright added 26 tree clumps, and many of them landed inside the crop fields (lavender, wheat, carrots).
-- **Sand instead of grass.** From round 17, the ground between the fields turned into flat sand. It looks fine from the player's height, but from high up it looks like a desert. Four more rounds ran after that and nobody caught it.
-
-## What it cost
-
-The model ran on a rented **H200 GPU** on Higgsfield at **134 credits an hour**. I had spare Higgsfield credits I wasn't using, so I spent them here.
-
-| GPU session | Rounds | Credits |
-|---|---|---|
-| H200 #1 | 1–12 | 1,299.29 |
-| H200 #2 | 13–21 | 799.40 |
-| **Total** | **21** | **≈ 2,099** |
-
-At Higgsfield's top-up prices (about $0.053–0.056 per credit), that comes to roughly **$110–117**, or about $7 per GPU hour.
-
-**For a real project you don't need to rent anything.** Qwen 4 35B-A3B is an open-weights model. Run it on your own machine with a local server such as vLLM, llama.cpp or LM Studio, point your coding agent at it, and the whole run costs nothing but electricity. I rented a GPU only because I had leftover credits.
-
-## Run it locally
-
-The game is plain JavaScript modules and three.js, with no build step, no npm and no CDN. You need any static file server:
-
-```bash
-git clone https://github.com/realcodebear/qwen-4-35b-swarm-amberwick-farm.git
-cd qwen-4-35b-swarm-amberwick-farm
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
-
-## Controls
-
-| Key | Action |
-|---|---|
-| Click | lock the mouse (drag also looks) |
-| Mouse | look around |
-| W A S D | walk, drive and steer |
-| Shift | run |
-| Space | jump; brake in a machine |
-| Left mouse | swing the scythe |
-| Right mouse | hold to gather grain |
-| E | use: sell, shop, milk, pet, sleep, fish |
-| Tab | skill tree |
-| J | farm journal |
-| P | photo mode |
-| V | cycle the camera |
-| M | music on and off |
-| Esc | pause |
-| 1 2 3 4 5 | jump to morning, noon, golden hour, sunset, night |
-
-## Notes
-
-- `src/` is exactly what Qwen wrote in round 21, comments included. The comments refer to prompt sections (see `PROMPT.md`), rounds and design notes by number.
-- `PROMPT.md` says to load three.js from `../../vendor/`. That was the folder layout during the run. In this repo it is `./vendor/`.
-- `vendor/` holds the parts of [three.js](https://threejs.org) r187 the game uses (MIT licence, see `vendor/LICENSE`). The import map in `index.html` was changed to point at this local copy.
-
-Made for the Code Bear YouTube channel.
+원본 저장소에는 별도 라이선스 파일이 없습니다(권리는 원작자에게 있습니다). 이 저장소는 원작자 크레딧을 밝히는 **비공식 한글판**으로, 원작자가 요청하면 비공개로 전환합니다. `vendor/`의 three.js는 MIT 라이선스(`vendor/LICENSE`), `fonts/`의 Noto 글꼴은 OFL(`fonts/OFL.txt`)입니다.
