@@ -1,0 +1,1251 @@
+/* ============================================================================
+   AMBERWICK FARM - the whole UI language (owner: hud)
+
+   ROUND 5 (DESIGN 23, brief P0-2). The frame is getting cooler - blue-violet
+   shadows, a night exposure of 1.34, a cool hemisphere fill - so warm brown
+   panels disappeared into the dirt they sit on. The HUD is now INTERFACE:
+   a cool neutral glass (a #141a24 slate at 0.72-0.82 alpha, a 1 px #3a4658
+   hairline, a soft blur) with ONE warm accent - the gold #e8c46a - reserved
+   for money, the sack bar and the next goal. Warm cream #f2e6cd for values,
+   cool #9fb0c4 for labels. Nothing pure white, nothing pure black.
+
+   Everything scales with vmin so 1280x720 and a laptop both look right.
+   The HUD layer never eats the mouse: pointer-events are none everywhere
+   except on real buttons and real panels.
+   ========================================================================= */
+
+@font-face{font-family:'Noto Serif KR';src:url('../../fonts/NotoSerifKR-sub.woff2') format('woff2');font-weight:100 900;font-display:block;}
+@font-face{font-family:'Noto Sans KR';src:url('../../fonts/NotoSansKR-sub.woff2') format('woff2');font-weight:100 900;font-display:block;}
+:root{
+  /* palette - round 5: cool glass + one warm accent */
+  --panel:      rgba(20,26,36,.78);      /* #141a24 @ .78 */
+  --panel-2:    rgba(26,34,47,.86);
+  --panel-3:    rgba(16,21,29,.94);
+  --edge:       rgba(58,70,88,.92);      /* #3a4658 - the 1 px cool hairline */
+  --edge-2:     rgba(98,115,140,.80);
+  --gold:       #e8c46a;                 /* THE warm accent, and only this */
+  /* round 8 (b133): the sky finally has a cool half, so the glass gets a two-tone
+     edge - a WARM 1 px top line (the horizon's light caught on the glass) over a
+     COOL body. One variable, used by every surface below. */
+  --edge-warm:  rgba(246,222,160,.26);
+  --edge-warm-2:rgba(246,222,160,.42);
+  --gold-2:     #f5dc9c;
+  --gold-deep:  #b98c25;
+  --cream:      #f2e6cd;                 /* values */
+  --label:      #9fb0c4;                 /* labels */
+  /* round 14 (R11d2). The round-13 contrast table's worst cell was 4.90 - the cool
+     label over the bright NOON sky behind the clock card. Five agents are repainting
+     the sky this round, so that cell needed head room, not a bigger font: one step
+     lighter in the same cool hue (179,195,212) measures 6.06 over the round-13
+     composite (48,62,78) and stays clearly below --cream, so the value/label
+     hierarchy is untouched. Used only where a small cool word sits over open sky. */
+  --label-2:    #b3c3d4;
+  --muted:      rgba(159,176,196,.80);
+  --muted-2:    rgba(159,176,196,.48);
+  --green:      #9dc46a;
+  --red:        #d2604a;
+  --blue:       #7fb4d8;
+  --shadow:     0 8px 26px rgba(4,8,14,.50);
+  --shadow-sm:  0 3px 10px rgba(4,8,14,.40);
+  --r:          12px;
+  --r-sm:       9px;
+  --r-lg:       16px;
+
+  /* type */
+  --serif:'Noto Serif KR',Georgia,'Times New Roman','Iowan Old Style',serif;
+  --sans:'Noto Sans KR',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs:   clamp(12px,1.70vmin,18px);
+  --fs-s: clamp(10px,1.38vmin,14px);
+  --fs-m: clamp(12px,1.95vmin,20px);
+  --fs-l: clamp(16px,2.9vmin,30px);
+  --fs-xl:clamp(34px,7.6vmin,86px);
+
+  --pad: clamp(7px,1.25vmin,13px);
+  --gap: clamp(5px,.95vmin,10px);
+  --mini: clamp(120px,22.5vmin,190px);
+  /* round 13 (F12): the skill row's icon column, one variable so the column, the icon
+     box and the probe all agree. Fixed per phase, never 0 px. */
+  --icw: clamp(22px,3vmin,28px);
+}
+
+/* ---------------------------------------------------------------- 0. base */
+#ui{
+  position:fixed; inset:0; overflow:hidden;
+  font-family:var(--sans); font-size:var(--fs); color:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  user-select:none; -webkit-user-select:none;
+  line-height:1.35; letter-spacing:.005em;
+  font-variant-numeric:tabular-nums;
+  z-index:20;
+}
+/* The reset is wrapped in :where() so it has zero specificity: a class rule such as
+   .panel{padding:...} must still win over it. (An "#ui *{padding:0}" reset would.) */
+#ui,:where(#ui *){ box-sizing:border-box; }
+:where(#ui, #ui *){ margin:0; padding:0; }
+#ui canvas{ display:block; }
+#ui ::-webkit-scrollbar{ width:0; height:0; }
+#ui{ scrollbar-width:none; }
+#ui b,#ui strong{ font-weight:650; }
+
+/* index.html (core) sets "#ui{font-family:Georgia}" and "#ui *{pointer-events:auto}" so the
+   mouse can reach the canvas. Those two rules beat plain class selectors, so everything here
+   that has to win uses html > #ui or #ui .x (one id + one class) instead. */
+html > #ui{ font-family:var(--sans); }
+/* index.html sets "#ui *{pointer-events:auto}", which beats a plain class rule, so every
+   layer that must not eat the mouse is listed here with an id + a class. */
+#ui .vignette, #ui .hud-layer, #ui .hud-layer *, #ui .floats, #ui .float, #ui .prompt,
+#ui .prompts, #ui .prompts *, #ui .photo-chip, #ui .photo-frame, #ui .mini-ring, #ui .mini-n,
+#ui .cross, #ui .toasts, #ui .toast, #ui .fishbar, #ui .fishbar *, #ui .win-fw,
+#ui .photo-flash, #ui .pourfx, #ui .saleline, #ui .photo-guides, #ui .photo-guides *,
+#ui .photo-grade, #ui .photo-grade *, #ui .photo-note, #ui .photo-pop,
+#ui .photo-corners, #ui .photo-corners *{ pointer-events:none; }
+#ui .tut, #ui .skill-badge{ pointer-events:auto; }
+
+/* vignette so the game never looks like a debug overlay. Round 3 kept it at 0.16
+   (0.30 turned the upper left of every wide shot into a black wedge); round 5 makes
+   it COOL, so it agrees with the blue-violet shadows instead of adding warm brown. */
+#ui .vignette{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(125% 100% at 50% 44%,rgba(0,0,0,0) 58%,rgba(10,16,26,.17) 100%);
+  mix-blend-mode:multiply;
+}
+#ui.hud-hidden .hud-layer,
+#ui.hud-hidden .vignette{ opacity:0; }
+
+/* ------------------------------------------------------------- 1. layers */
+#ui .hud-layer{ position:absolute; inset:0; pointer-events:none; transition:opacity .25s ease; }
+#ui .corner{ position:absolute; display:flex; gap:var(--gap); }
+#ui .tl{ top:clamp(9px,1.7vmin,20px); left:clamp(9px,1.7vmin,20px); flex-direction:column; align-items:flex-start; }
+#ui .tr{ top:clamp(9px,1.7vmin,20px); right:clamp(9px,1.7vmin,20px); flex-direction:column; align-items:flex-end; }
+#ui .bl{ bottom:clamp(9px,1.7vmin,20px); left:clamp(9px,1.7vmin,20px); flex-direction:column; align-items:flex-start; }
+#ui .bc{ bottom:clamp(9px,1.7vmin,20px); left:50%; transform:translateX(-50%); flex-direction:column; align-items:center; }
+#ui .tc{ top:clamp(9px,1.7vmin,20px); left:50%; transform:translateX(-50%); flex-direction:column; align-items:center; }
+#ui .mid{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+
+/* ------------------------------------------------------- 2. panel + parts
+   Round 5: cool neutral glass. A #141a24 slate at .78, a 1 px #3a4658 hairline,
+   a soft blur, and a cool inner highlight instead of a warm one. The only warm
+   thing left on a panel is the gold accent, and it is used for money, the sack
+   bar and the next goal - never for a border. */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--edge);
+  border-radius:var(--r);
+  box-shadow:var(--shadow), inset 0 1px 0 var(--edge-warm);
+  backdrop-filter:blur(8px) saturate(1.04);
+  -webkit-backdrop-filter:blur(8px) saturate(1.04);
+  padding:var(--pad);
+  pointer-events:none;
+}
+.label{ font-size:var(--fs-s); color:var(--label); letter-spacing:.10em; text-transform:uppercase; }
+.hdr{ font-family:var(--serif); letter-spacing:.02em; }
+.rule{ height:1px; background:linear-gradient(90deg,rgba(232,196,106,0),rgba(232,196,106,.55),rgba(232,196,106,0)); }
+.gold{ color:var(--gold); }
+.dim{ color:var(--muted); }
+.tiny{ font-size:var(--fs-s); }
+.row{ display:flex; align-items:center; gap:var(--gap); }
+.col{ display:flex; flex-direction:column; gap:var(--gap); }
+.hidden{ display:none !important; }
+.spacer{ flex:1 1 auto; }
+
+/* bars - the sack bar and the goal bar are the warm accent; everything else is cool */
+.bar{ position:relative; height:clamp(6px,.95vmin,10px); border-radius:99px; overflow:hidden;
+      background:rgba(8,12,19,.62); box-shadow:inset 0 1px 2px rgba(4,8,14,.65), inset 0 0 0 1px rgba(58,70,88,.75); }
+.bar > i{ position:absolute; top:0; bottom:0; left:0; width:0%; border-radius:99px;
+          background:linear-gradient(180deg,#a9c2dc,#5d7794);
+          box-shadow:0 0 10px rgba(127,180,216,.30); transition:width .18s ease-out; }
+.bar.green > i{ background:linear-gradient(180deg,#bfe08c,#69913a); box-shadow:0 0 10px rgba(157,196,106,.35); }
+.bar.thin{ height:clamp(4px,.62vmin,7px); }
+
+/* buttons - a cool neutral plate; only .primary carries the gold */
+.btn{
+  pointer-events:auto; cursor:pointer; position:relative;
+  display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+  font-family:var(--sans); font-size:var(--fs); color:var(--cream);
+  background:linear-gradient(180deg,rgba(38,48,64,.92),rgba(22,29,40,.94));
+  border:1px solid var(--edge-2); border-radius:var(--r-sm);
+  padding:.62em 1.15em; letter-spacing:.02em;
+  box-shadow:var(--shadow-sm), inset 0 1px 0 var(--edge-warm);
+  transition:transform .12s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.btn:hover{ transform:translateY(-1px); border-color:var(--edge-2); background:linear-gradient(180deg,rgba(48,60,80,.94),rgba(28,37,51,.96));
+  box-shadow:0 6px 18px rgba(4,8,14,.5), 0 0 0 1px rgba(159,176,196,.20) inset; }
+.btn:active{ transform:translateY(1px) scale(.995); }
+.btn.primary{
+  background:linear-gradient(180deg,#f0d089,#c9992f); color:#2b1f08; border-color:#f6e3ae;
+  text-shadow:0 1px 0 rgba(255,255,255,.30); font-weight:650;
+  box-shadow:var(--shadow-sm), 0 0 20px rgba(232,196,106,.22), inset 0 1px 0 rgba(255,246,214,.55);
+}
+.btn.primary:hover{ background:linear-gradient(180deg,#f7dea2,#d8a836); }
+.btn.ghost{ background:rgba(20,26,36,.62); }
+.btn.wide{ width:100%; justify-content:flex-start; }
+.btn[disabled],.btn.off{ opacity:.40; cursor:default; filter:saturate(.5); }
+.btn[disabled]:hover,.btn.off:hover{ transform:none; border-color:var(--edge); box-shadow:var(--shadow-sm); }
+.btn .k{ font-size:.82em; color:var(--muted); }
+
+/* key square - cool slate with a cream letter; the gold key is reserved for E */
+.key{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  min-width:1.9em; height:1.9em; padding:0 .42em; white-space:nowrap;
+  font-size:.92em; font-weight:700; color:#101722; line-height:1;
+  background:linear-gradient(180deg,#dfe8f3,#9fb0c4);
+  border:1px solid rgba(215,228,242,.75); border-radius:6px;
+  box-shadow:0 2px 0 rgba(4,8,14,.5), inset 0 1px 0 rgba(255,255,255,.45);
+  text-transform:uppercase; letter-spacing:.03em;
+}
+.key.dark{ background:linear-gradient(180deg,#33415a,#1b2432); color:var(--cream); border-color:rgba(98,115,140,.75); box-shadow:0 2px 0 rgba(4,8,14,.55); }
+
+/* ---------------------------------------------------- 3. top-left: field */
+/* field chip (round 4, brief 5): the crop's icon and colour swatch, its name, a thin bar
+   in the crop colour while the player stands INSIDE the field, and the distance line only
+   while they are outside it (`.away` hides the bar - a harvest nobody is standing in is
+   not news). */
+.field-card{ min-width:clamp(150px,20vmin,230px); transition:opacity .25s ease; }
+.field-card .fhead{ display:flex; align-items:center; gap:.45em; }
+.field-card .ficon{ width:clamp(15px,2.2vmin,21px); height:clamp(15px,2.2vmin,21px); flex:0 0 auto;
+  filter:drop-shadow(0 1px 2px rgba(4,8,14,.7)); }
+.field-card .fswatch{ width:.5em; height:.5em; border-radius:50%; flex:0 0 auto;
+  background:var(--gold); box-shadow:0 0 8px rgba(232,196,106,.6); }
+.field-card .fname{ font-family:var(--serif); font-size:var(--fs-m); color:var(--cream);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.field-card .bar{ width:100%; margin-top:.45em; }
+.field-card .fmeta{ display:flex; justify-content:space-between; gap:.8em; margin-top:.3em; }
+.field-card.away .bar{ display:none; }
+.field-card.away .fmeta{ margin-top:.22em; }
+/* standing outside every field: the nearest one, dimmed, with its distance.
+   ROUND 14: the dimming moved from `opacity:.72` to COLOUR. Opacity on the card made
+   the whole panel transparent, so over bright wheat the real composite was far lighter
+   than the glass stack the contrast probe composites - the name measured 5.26 on paper
+   and about 3.6 in the frame. Same lesson as the skill tree's locked rows in round 13:
+   dim by colour, never by opacity. */
+.field-card.away{ opacity:1; }
+.field-card.away .fname{ color:var(--label-2); }
+/* round 15: the away card's second line ("37 m away") was the table's worst cell at NOON -
+   4.91 over the brighter sky the world landed this round. It is the same cool hue as the
+   name above it now; the hierarchy holds on size (the name is serif and larger), not on
+   dimness, which is the round-14 rule. */
+.field-card.away .fmeta .tiny{ color:var(--label-2); }
+
+/* --------------------------------------------------- 4. top-right: clock */
+.clock-card{ display:flex; flex-direction:column; gap:.28em; align-items:flex-end; text-align:right; }
+.clock-card .clock{ font-family:var(--serif); font-size:var(--fs-m); color:var(--cream); white-space:nowrap; }
+/* round 14 (R11d2): the phase word is the round-13 table's worst cell (4.90 at noon)
+   because it is a small cool word with nothing but sky behind the glass. One step
+   lighter in the same hue, same size - 6.06 over the old composite. */
+.clock-card .phase{ font-size:var(--fs-s); color:var(--label-2); letter-spacing:.14em; text-transform:uppercase; }
+/* ROUND 15 (P10, the owner's clock): the third line counts the REAL seconds to the next
+   boundary - "night in 7:23" by day, "dawn in 1:41" at night. It sits under the phase word
+   in the same cool hue as --label-2 but one step DOWN in weight (no letter-spacing, no
+   caps) so the phase stays the headline and the countdown reads as the instrument it is.
+   Tabular figures keep it from jittering once a second. */
+.clock-card .csub{ font-size:var(--fs-s); color:var(--label-2); font-variant-numeric:tabular-nums;
+                   letter-spacing:.02em; opacity:1; }
+.clock-card .csub.hidden{ display:none; }
+/* round 7 (b125): the sky line names the WEATHER, not just the phase. A storm and a
+   shower read cool, a rainbow reads gold - the same accent the money owns - and the
+   moment the sky clears the plain phase label comes back on its own. */
+/* round 14: every state of this one word clears 4.5 - the shower tint was darker than
+   the base label (and --muted is a 0.80 alpha of it), so both steps went up with it. */
+#ui .clock-card .phase.wx-storm{ color:#a9c6e2; }
+#ui .clock-card .phase.wx-rain{ color:#adc9de; }
+#ui .clock-card .phase.wx-cloud{ color:var(--label-2); }
+#ui .clock-card .phase.wx-rainbow{ color:var(--gold-2); text-shadow:0 0 10px rgba(232,196,106,.35); }
+.weather{ width:clamp(18px,2.6vmin,26px); height:clamp(18px,2.6vmin,26px); }
+.mini-wrap{ position:relative; width:var(--mini); height:var(--mini); filter:drop-shadow(0 6px 16px rgba(4,8,14,.55)); }
+.mini-wrap canvas{ width:100%; height:100%; border-radius:50%; }
+/* round 5: the rim is a cool instrument ring, not a gold sticker */
+/* round 8 (b132): the rim is DARK - 1 px of near-black over a cool outer halo - so the
+   map reads as a printed card on a pink sky, a blue sky and a storm alike */
+.mini-ring{ position:absolute; inset:-3px; border-radius:50%; border:1px solid rgba(8,12,19,.92);
+            box-shadow:0 0 0 1px rgba(58,70,88,.55), inset 0 0 0 1px rgba(159,176,196,.16),
+                       inset 0 0 16px rgba(4,8,14,.55); pointer-events:none; }
+.mini-n{ position:absolute; top:-2px; left:50%; transform:translateX(-50%); font-size:var(--fs-s);
+         color:var(--cream); text-shadow:0 1px 3px rgba(4,8,14,.95); font-family:var(--serif); letter-spacing:.08em; }
+.fps{ font-size:var(--fs-s); color:var(--label); text-align:right; padding:.16em .6em; border-radius:99px;
+      background:rgba(16,21,29,.72); border:1px solid var(--edge); }
+
+/* ------------------------------------------------- 5. bottom-left: money
+   The money is the ONE warm thing on the panel: gold value, gold sack bar. */
+/* round 7: the number must never wrap or spill out of its box - at $1 000 000 the card
+   is still one line and the panel grows with it (it is a content-sized box) */
+.money{ display:flex; align-items:baseline; gap:.28em; white-space:nowrap; }
+.money .amt{ font-family:var(--serif); font-size:clamp(20px,3.5vmin,38px); color:var(--gold-2);
+             text-shadow:0 2px 10px rgba(4,8,14,.7); letter-spacing:.01em; white-space:nowrap; }
+.money .cur{ font-size:clamp(13px,2.1vmin,22px); color:var(--gold); opacity:.85; }
+.money-card{ min-width:clamp(190px,26vmin,300px); position:relative; }
+/* the money card gets a thin gold hairline: it is the accent panel */
+.money-card{ border-color:rgba(232,196,106,.34); box-shadow:var(--shadow), inset 0 1px 0 var(--edge-warm-2),
+            0 0 22px rgba(232,196,106,.07); }
+.sack{ margin-top:.5em; }
+.sack .stop{ display:flex; justify-content:space-between; align-items:baseline; }
+.sack .cap{ font-size:var(--fs-s); color:var(--label); }
+/* the sack bar is the warm accent, and it flashes on a big cut and on a sale */
+.sack .bar > i{ background:linear-gradient(180deg,var(--gold-2),var(--gold-deep));
+                box-shadow:0 0 10px rgba(232,196,106,.45); }
+.sack.full .bar > i{ background:linear-gradient(180deg,#ffab84,#c8452f); box-shadow:0 0 12px rgba(210,96,74,.6); }
+.sack .warn{ font-size:var(--fs-s); color:#ffb59c; opacity:0; transition:opacity .2s; margin-top:.25em; }
+.sack.full .warn{ opacity:1; animation:pulse 1.1s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{opacity:.55} 50%{opacity:1} }
+/* P1-4 / P0-1: a warm flash across the sack bar (a big swing, and the pour) */
+.sack.flash .bar:after{ content:''; position:absolute; inset:0; border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,246,214,0),rgba(255,240,200,.85),rgba(255,246,214,0));
+  animation:sackFlash .55s ease-out both; }
+@keyframes sackFlash{ 0%{ transform:translateX(-100%); opacity:0 } 25%{ opacity:1 }
+  100%{ transform:translateX(100%); opacity:0 } }
+.sack.flash .bar > i{ box-shadow:0 0 18px rgba(245,220,156,.85); }
+.goods{ display:flex; flex-wrap:wrap; gap:.42em; margin-top:.5em; }
+.good{ display:flex; align-items:center; gap:.32em; padding:.16em .48em .16em .3em; border-radius:99px;
+       background:rgba(8,12,19,.44); border:1px solid rgba(58,70,88,.85); font-size:var(--fs-s); }
+.good canvas{ width:clamp(13px,1.85vmin,19px); height:clamp(13px,1.85vmin,19px); }
+
+/* floats: +$120, +24 and the cut number (P1-4) */
+.floats{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.float{ position:absolute; font-family:var(--serif); font-size:var(--fs-m); color:var(--gold-2);
+        text-shadow:0 2px 8px rgba(4,8,14,.85); animation:floatUp 1.25s ease-out forwards; white-space:nowrap; }
+.float.bad{ color:#ffb59c; }
+
+/* ROUND 12 (W12a) - THE CUT NUMBER.
+   It was a 34-58 px GOLD number with a 22 px gold glow, launched 46 px above the
+   crosshair and then carried 96 px further up by its own animation, which put a
+   pale "+90" at about (600,230) - above the horizon, in the sky, in the slot a
+   banner uses (shots/farm-093229-52313-03.png). Now:
+     * 34-40 px (hud.js sets the size per number, inside this band);
+     * warm cream #f2e6cd with a SOFT DARK EDGE - a tight dark shadow and one
+       wide, faint one for legibility over gold wheat. No gold, no glow, no blur
+       halo: it must not be the loudest thing on the screen after a swing;
+     * anchored 90 px above the crosshair by cutSpot(), and it rises only --rise,
+       which hud.js computes as 0.8 m through the live camera (26-132 px);
+     * gone in 0.9 s, so it cannot stack with the next swing.
+   The money fly-ups (.float.earn, .float.bad) keep their own warm gold - they are
+   the purse talking, and the purse is allowed to be gold. */
+.float.cut{ color:var(--cream); font-weight:600; letter-spacing:.01em;
+  text-shadow:0 1px 0 rgba(10,14,20,.92), 0 2px 6px rgba(6,10,16,.85), 0 0 14px rgba(6,10,16,.55);
+  animation:floatCut .9s cubic-bezier(.2,.7,.3,1) forwards; }
+.float.cut.big{ font-weight:650; }
+/* The -50% on Y is deliberate: hud.js sets `top` to exactly 90 px above the
+   crosshair, and centring the box on that point means the NUMBER sits 90 px up
+   instead of its top edge. The rise is added on top of the centring. */
+@keyframes floatCut{
+  0%{ transform:translate(-50%,-50%) scale(.86); opacity:0 }
+  16%{ transform:translate(-50%,calc(-50% + var(--rise,46px) * -.18)) scale(1.04); opacity:1 }
+  62%{ transform:translate(-50%,calc(-50% + var(--rise,46px) * -.72)) scale(1); opacity:1 }
+  100%{ transform:translate(-50%,calc(-50% + var(--rise,46px) * -1)) scale(.98); opacity:0 }
+}
+@keyframes floatUp{
+  0%{ transform:translate(-50%,0) scale(.85); opacity:0 }
+  18%{ transform:translate(-50%,-8px) scale(1.06); opacity:1 }
+  100%{ transform:translate(-50%,-52px) scale(1); opacity:0 }
+}
+
+/* ------------------------------------------------ 6. bottom-centre: goal
+   The next-goal chip is the third warm accent (P0-2). */
+.goal-chip{ display:flex; align-items:center; gap:.6em; padding:.5em .95em; border-radius:99px;
+            background:var(--panel); border:1px solid rgba(232,196,106,.38); box-shadow:var(--shadow-sm);
+            backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.goal-chip .gname{ font-family:var(--serif); color:var(--gold-2); }
+.goal-chip .gneed{ color:var(--label); font-size:var(--fs-s); }
+.goal-chip .dot{ width:.42em; height:.42em; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold); }
+.skill-badge{ position:absolute; top:0; right:0; transform:translate(38%,-38%); pointer-events:none;
+  width:clamp(20px,3vmin,30px); height:clamp(20px,3vmin,30px); border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f7e2ac,#cf9c26); color:#2b1f08; font-weight:700;
+  display:flex; align-items:center; justify-content:center; font-size:var(--fs-s);
+  border:1px solid #f6e3ae; box-shadow:0 0 14px rgba(232,196,106,.55); animation:bob 2.4s ease-in-out infinite; }
+@keyframes bob{ 0%,100%{ transform:translate(38%,-38%) } 50%{ transform:translate(38%,-58%) } }
+.goal-wrap{ position:relative; }
+
+/* machine card: while S.player.inVehicle is set - tank, trailer, speed, cutter width */
+.machine-card{ display:flex; flex-direction:column; gap:.28em; min-width:clamp(190px,25vmin,280px); }
+.machine-card .bar{ flex:1 1 auto; }
+.machine-card .mk{ font-size:var(--fs-s); color:var(--label); letter-spacing:.12em; text-transform:uppercase; }
+.machine-card .mspd{ font-family:var(--serif); font-size:var(--fs-s); color:var(--cream); }
+.machine-card .mrow{ display:flex; align-items:center; gap:.5em; }
+.machine-card .mlab{ flex:0 0 auto; width:4.7em; font-size:var(--fs-s); color:var(--label);
+  letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.machine-card .mnum{ flex:0 0 auto; font-size:var(--fs-s); color:var(--cream); white-space:nowrap; }
+.machine-card .mfoot{ display:flex; justify-content:space-between; gap:.6em; font-size:var(--fs-s);
+  color:var(--label); border-top:1px dashed rgba(58,70,88,.9); padding-top:.25em; }
+.machine-card .mfoot .cut{ color:var(--cream); }
+.bar > i.full, .bar.full > i{ background:linear-gradient(180deg,#ffab84,#c8452f); box-shadow:0 0 12px rgba(210,96,74,.55); }
+
+/* --------------------------------------------- 6b. the miller's order chip
+   Under the clock, top right. One line, a thin progress bar and the time left.
+   Round 5: the same cool glass as every other panel; the accent stays a cool blue
+   so the gold keeps its job (money, sack, goal). */
+.order-chip{ min-width:clamp(170px,23vmin,260px); display:flex; flex-direction:column; gap:.3em;
+  border-color:rgba(127,180,216,.42); }
+.order-chip .oct{ display:flex; align-items:baseline; gap:.45em; flex-wrap:wrap; }
+.order-chip .oc-who{ font-size:var(--fs-s); letter-spacing:.12em; text-transform:uppercase; color:var(--blue); }
+.order-chip .oc-what{ font-family:var(--serif); color:var(--cream); }
+.order-chip .oc-when{ font-size:var(--fs-s); color:var(--label); }
+.order-chip .oc-pay{ margin-left:auto; font-family:var(--serif); color:var(--gold-2); }
+.order-chip .ocf{ display:flex; justify-content:space-between; gap:.6em; font-size:var(--fs-s); color:var(--label); }
+.order-chip .bar > i{ background:linear-gradient(180deg,#bfe0f2,#4a86ad); box-shadow:0 0 10px rgba(127,180,216,.4); }
+.order-chip.urgent{ border-color:rgba(210,96,74,.75); animation:pulse 1.1s ease-in-out infinite; }
+.order-chip.urgent .oc-when,.order-chip.urgent .oc-time{ color:#ffb59c; }
+.order-chip.urgent .bar > i{ background:linear-gradient(180deg,#ffab84,#c8452f); box-shadow:0 0 12px rgba(210,96,74,.55); }
+/* round 14: the delivered state dims by COLOUR, not by opacity - at .66 the chip's own
+   cream text fell under 4.5 against a bright sky (same lesson as the field card above). */
+.order-chip.done{ opacity:1; border-color:rgba(157,196,106,.5); }
+.order-chip.done .oc-who{ color:#cde79a; }
+.order-chip.done .oc-what,.order-chip.done .oc-when,.order-chip.done .ocf{ color:var(--label); }
+
+/* --------------------------------------------- 6c. the machine's work chips */
+.machine-card .mwork{ display:flex; gap:.4em; }
+.machine-card .mchip{ font-size:var(--fs-s); letter-spacing:.06em; padding:.1em .55em; border-radius:99px;
+  border:1px solid rgba(58,70,88,.9); color:var(--muted-2); background:rgba(8,12,19,.4); }
+.machine-card .mchip.on{ color:#2b1f08; background:linear-gradient(180deg,#f0d089,#c9992f);
+  border-color:#f6e3ae; box-shadow:0 0 12px rgba(232,196,106,.45); }
+.machine-card .mfull{ font-size:var(--fs-s); color:#ffd9a0; background:rgba(200,69,47,.22);
+  border:1px solid rgba(210,96,74,.6); border-radius:var(--r-sm); padding:.24em .5em;
+  animation:pulse 1.2s ease-in-out infinite; }
+.machine-card.tankfull{ border-color:rgba(210,96,74,.6); }
+
+/* -------------------------------------------------- 6d. the fishing bar
+   Under the crosshair: the message pill, the track with the green zone and the
+   sliding marker, the pips, and the result line. Owned by fishing.js. */
+.fishbar{
+  position:absolute; left:50%; transform:translateX(-50%); top:60%;
+  display:flex; flex-direction:column; align-items:center; gap:.42em;
+  pointer-events:none; width:min(420px,62vw);
+}
+.fishbar .fb-msg{
+  display:flex; align-items:center; gap:.5em; white-space:nowrap;
+  padding:.3em .8em .3em .38em; border-radius:99px;
+  background:rgba(16,21,29,.86); border:1px solid var(--edge-2);
+  box-shadow:0 6px 20px rgba(4,8,14,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  font-family:var(--serif); color:var(--cream);
+}
+.fishbar.bite .fb-msg{ border-color:var(--gold); color:var(--gold-2);
+  box-shadow:0 6px 22px rgba(4,8,14,.55), 0 0 20px rgba(232,196,106,.4); animation:pulse .5s ease-in-out infinite; }
+.fishbar.early .fb-msg{ color:var(--muted); }
+.fishbar .fb-track{
+  position:relative; width:100%; height:clamp(14px,2.4vmin,22px); border-radius:99px;
+  background:linear-gradient(180deg,rgba(10,18,28,.92),rgba(7,13,21,.94));
+  border:1px solid rgba(58,70,88,.95);
+  box-shadow:inset 0 2px 6px rgba(4,8,14,.7), 0 6px 18px rgba(4,8,14,.5);
+  overflow:hidden; opacity:.55; transition:opacity .2s ease;
+}
+.fishbar .fb-track.live{ opacity:1; }
+.fishbar .fb-zone{
+  position:absolute; top:0; bottom:0; left:40%; width:20%;
+  background:linear-gradient(180deg,rgba(191,224,140,.85),rgba(105,145,58,.85));
+  box-shadow:0 0 14px rgba(157,196,106,.55), inset 0 0 0 1px rgba(220,255,170,.5);
+}
+.fishbar .fb-mark{
+  position:absolute; top:-2px; bottom:-2px; left:50%; width:4px; margin-left:-2px; border-radius:2px;
+  background:linear-gradient(180deg,#fff6dd,#e8c46a);
+  box-shadow:0 0 10px rgba(255,246,220,.9), 0 0 3px rgba(4,8,14,.85);
+}
+.fishbar .fb-mark:after{ content:''; position:absolute; left:50%; top:-5px; transform:translateX(-50%);
+  border:5px solid transparent; border-top-color:#fff6dd; }
+.fishbar .fb-pips{ display:flex; gap:.34em; }
+.fishbar .fb-pips i{ width:.5em; height:.5em; border-radius:50%; background:rgba(159,176,196,.22);
+  box-shadow:inset 0 0 0 1px rgba(58,70,88,.9); }
+.fishbar .fb-pips i.on{ background:var(--gold-2); box-shadow:0 0 8px rgba(232,196,106,.8); }
+.fishbar .fb-res{
+  display:flex; align-items:center; gap:.5em; padding:.3em .9em; border-radius:99px;
+  background:rgba(16,21,29,.90); border:1px solid var(--edge-2); box-shadow:var(--shadow-sm);
+  font-family:var(--serif);
+}
+.fishbar .fb-res .fb-coin{ width:clamp(15px,2.3vmin,22px); height:clamp(15px,2.3vmin,22px); }
+.fishbar .fb-res .fb-fish{ color:var(--gold-2); }
+.fishbar .fb-res .fb-price{ color:var(--cream); }
+.fishbar .fb-res.bad{ border-color:rgba(200,69,47,.6); }
+.fishbar .fb-res.bad .fb-fish{ color:#ffb59c; }
+.fishbar .fb-res.tick .fb-coin{ animation:coinPop .55s cubic-bezier(.2,.9,.25,1.2) both; }
+@keyframes coinPop{
+  0%{ transform:scale(.4) rotate(-25deg); opacity:0 }
+  55%{ transform:scale(1.25) rotate(6deg); opacity:1 }
+  100%{ transform:scale(1) rotate(0); opacity:1 }
+}
+
+/* ------------------------------------------------------- 7. crosshair */
+.cross{ width:clamp(14px,2vmin,20px); height:clamp(14px,2vmin,20px); position:relative; opacity:.7; }
+.cross:before,.cross:after{ content:''; position:absolute; background:rgba(242,230,205,.88);
+  box-shadow:0 0 4px rgba(4,8,14,.85); border-radius:2px; }
+.cross:before{ left:50%; top:0; width:2px; height:100%; transform:translateX(-50%); }
+.cross:after{ top:50%; left:0; height:2px; width:100%; transform:translateY(-50%); }
+.cross.dot{ width:8px; height:8px; background:rgba(242,230,205,.9); border-radius:50%; box-shadow:0 0 6px rgba(4,8,14,.85); }
+.cross.dot:before,.cross.dot:after{ display:none; }
+
+/* --------------------------------------------------------- 8. prompts */
+.prompt{
+  position:absolute; transform:translate(-50%,-50%); pointer-events:none;
+  display:flex; align-items:center; gap:.55em; white-space:nowrap;
+  padding:.34em .7em .34em .4em; border-radius:99px;
+  background:rgba(16,21,29,.84); border:1px solid var(--edge-2);
+  box-shadow:0 6px 20px rgba(4,8,14,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  transition:opacity .16s ease;
+}
+.prompt .plabel{ font-size:var(--fs); color:var(--cream); }
+.prompt .pprice{ font-size:var(--fs-s); color:var(--gold); }
+.prompt .pprice.free{ color:var(--green); }
+
+/* --------------------------------------------------------- 9. banners
+   ROUND 12 (W12b). One at a time, 4 s each, in the top-centre column - toasts.js owns
+   the queue AND the width, so this container never holds more than one node and the
+   column can never reach the miller chip (`fit()` clamps it into the free band between
+   the two corner columns; at 1280 that is 360..920 against a chip starting at 1043).
+
+   The glass is the ONE language the rest of the HUD uses: a cool #141a24 plate, a 1 px
+   cool hairline, a warm 1 px top edge, a soft blur. The milestone used to be a warm
+   gradient with a 26 px gold glow - the loudest surface on the screen - and it is now
+   the same cool plate as everything else, with the gold kept only as the 1 px border
+   tint and the title colour, exactly like the next-goal chip. */
+.toasts{
+  display:flex; flex-direction:column; gap:var(--gap); align-items:center;
+  /* toasts.js `fit()` writes the width every time a banner is shown; this is the
+     pre-fit default and the ceiling, so the column is never wider than 560 px. */
+  width:min(560px,62vw); max-width:560px;
+}
+.toast{
+  pointer-events:none; width:100%; text-align:center; padding:.55em 1em;
+  background:var(--panel); border:1px solid var(--edge); border-radius:var(--r);
+  box-shadow:var(--shadow), inset 0 1px 0 var(--edge-warm);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  animation:toastIn .38s cubic-bezier(.2,.9,.25,1.05) both;
+}
+.toast.out{ animation:toastOut .32s ease-in forwards; }
+.toast .tt{ font-family:var(--serif); font-size:var(--fs-m); color:var(--cream);
+            text-shadow:0 2px 8px rgba(4,8,14,.9); }
+.toast .tx{ font-size:var(--fs-s); color:var(--muted); margin-top:.15em;
+            text-shadow:0 1px 6px rgba(4,8,14,.9); }
+/* a milestone keeps the gold ACCENT - a gold hairline and a gold title, the same
+   weight the next-goal chip uses - but the same cool plate as every other banner */
+.toast.milestone{ border-color:rgba(232,196,106,.55);
+  box-shadow:var(--shadow), inset 0 1px 0 var(--edge-warm-2); }
+.toast.milestone .tt{ font-size:var(--fs-l); letter-spacing:.03em; color:var(--gold-2); }
+.toast.good,.toast.goal{ border-color:rgba(157,196,106,.5); }
+.toast.good .tt,.toast.goal .tt{ color:#cde79a; }
+.toast.bad{ border-color:rgba(210,96,74,.5); }
+.toast.bad .tt{ color:#ffb59c; }
+.toast.order{ border-color:rgba(127,180,216,.45); }
+.toast.order .tt{ color:#bfe0f2; }
+@keyframes toastIn{ from{ transform:translateY(-26px) scale(.96); opacity:0 } to{ transform:none; opacity:1 } }
+@keyframes toastOut{ to{ transform:translateY(-14px) scale(.98); opacity:0 } }
+
+/* prompt pills live in one host; each is positioned by prompts.js */
+.prompts{ position:absolute; inset:0; pointer-events:none; }
+
+/* ---------------------------------------------------- 10. tutorial pill
+   Round 5: the same cool glass as the rest of the HUD, with the gold kept for
+   the key square and the title line only. */
+/* round 14 (R11b): the pill lives in the LEFT column now (see index.js), so its width
+   is capped at 34vw - wide enough for two lines of hint, narrow enough that the banner
+   column's fit() (which measures .corner.tl) still finds a free band at 900 px. */
+.tut{
+  pointer-events:auto; cursor:pointer; max-width:min(470px,34vw); text-align:left;
+  display:flex; align-items:center; gap:.6em; position:relative;
+  padding:.5em 2.2em .5em .7em; border-radius:99px;
+  background:linear-gradient(180deg,rgba(34,43,58,.92),rgba(18,24,33,.94));
+  border:1px solid var(--edge-2); box-shadow:0 8px 24px rgba(4,8,14,.55);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  animation:toastIn .4s ease both;
+}
+.tut .tkey{ flex:0 0 auto; display:flex; }
+/* the little arrow of the walking step: it points the way to the target */
+.tut .tdir{ flex:0 0 auto; width:1.5em; height:1.5em; border-radius:50%; position:relative;
+  background:rgba(8,12,19,.45); border:1px solid var(--edge); }
+.tut .tdir i{ position:absolute; left:50%; top:50%; width:0; height:0;
+  transform:translate(-50%,-50%);
+  border:5px solid transparent; border-bottom-color:var(--gold-2);
+  /* the rotation is set inline by tutorial.js; the translate keeps it centred */
+  margin-top:-2px; }
+.tut .tt{ font-family:var(--serif); color:var(--gold-2); font-size:var(--fs-s); white-space:nowrap; }
+.tut .tx{ font-size:var(--fs-s); color:var(--cream); }
+.tut .tx-x{ position:absolute; right:.5em; top:50%; transform:translateY(-50%);
+  width:1.5em; height:1.5em; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:var(--label); border:1px solid var(--edge); background:rgba(8,12,19,.45); font-size:var(--fs-s); }
+.tut .tx-x:hover{ color:var(--cream); border-color:var(--edge-2); }
+
+/* --------------------------------------------------- 11. photo mode
+   The whole HUD goes - the layer, the vignette, the prompts, the floats, the crosshair.
+   What is left is a hairline frame and the hint chip, and both fade away after two
+   seconds so a screenshot taken a moment later shows nothing but the world. */
+#ui.photo .hud-layer, #ui.photo .vignette{ opacity:0; }
+/* an invisible element still takes the mouse: nothing in the hud may be clicked in photo mode */
+#ui.photo .skill-badge, #ui.photo .tut, #ui.photo .goal-chip{ pointer-events:none; }
+#ui .photo-frame{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s ease;
+  box-shadow:inset 0 0 0 1px rgba(242,230,205,.16), inset 0 0 70px rgba(4,8,14,.22); }
+#ui .photo-frame.on{ opacity:1; }
+#ui .photo-chip{ position:absolute; left:50%; bottom:clamp(10px,2vmin,22px); transform:translateX(-50%);
+  pointer-events:none; padding:.45em 1em; border-radius:99px; background:rgba(12,17,25,.72);
+  border:1px solid var(--edge); font-size:var(--fs-s); letter-spacing:.16em; text-transform:uppercase; color:var(--cream);
+  opacity:0; transition:opacity .6s ease; }
+#ui .photo-chip.on{ opacity:1; }
+
+/* ============================================================ SCREENS ===
+   Round 5: every card is the same cool neutral glass as the HUD panels. */
+.screen{
+  position:absolute; inset:0; pointer-events:auto; display:none;
+  align-items:center; justify-content:center; font-size:var(--fs);
+}
+.screen.on{ display:flex; }
+.screen .scrim{ position:absolute; inset:0; background:radial-gradient(120% 100% at 50% 40%,rgba(6,10,17,.52),rgba(5,8,14,.86));
+  animation:fadeIn .3s ease both; }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+.card{
+  position:relative; background:linear-gradient(180deg,rgba(28,36,49,.94),rgba(15,20,28,.96));
+  border:1px solid var(--edge-2); border-radius:var(--r-lg);
+  box-shadow:0 22px 70px rgba(4,8,14,.65), inset 0 1px 0 rgba(159,176,196,.14);
+  backdrop-filter:blur(11px) saturate(1.06); -webkit-backdrop-filter:blur(11px) saturate(1.06);
+  padding:clamp(14px,2.6vmin,30px); max-height:88vh; overflow:auto;
+  animation:cardIn .3s cubic-bezier(.2,.9,.25,1.04) both;
+}
+@keyframes cardIn{ from{ transform:translateY(14px) scale(.985); opacity:0 } to{ transform:none; opacity:1 } }
+.card h2{ font-family:var(--serif); font-size:var(--fs-l); color:var(--cream); font-weight:400; letter-spacing:.02em; }
+.card h3{ font-family:var(--serif); font-size:var(--fs-m); color:var(--gold); font-weight:400; }
+.card .sub{ color:var(--muted); font-size:var(--fs-s); }
+.card .x{ position:absolute; top:clamp(8px,1.5vmin,16px); right:clamp(8px,1.5vmin,16px);
+  width:2em; height:2em; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--label); border:1px solid var(--edge); background:rgba(8,12,19,.4); font-size:var(--fs); }
+.card .x:hover{ color:var(--cream); border-color:var(--edge-2); }
+
+/* ------------------------------------------------------- 12. loading */
+#hud-loading{ background:radial-gradient(120% 100% at 50% 30%,#1b2432,#080c13 70%); flex-direction:column; gap:1.2em; }
+#hud-loading .sheaf{ width:clamp(90px,17vmin,180px); height:clamp(90px,17vmin,180px); filter:drop-shadow(0 8px 22px rgba(4,8,14,.65)); }
+#hud-loading .lt{ font-family:var(--serif); font-size:var(--fs-l); color:var(--gold-2); letter-spacing:.14em; text-transform:uppercase; }
+#hud-loading .ls{ font-family:var(--serif); font-style:italic; color:var(--muted); }
+#hud-loading .bar{ width:min(420px,60vw); height:clamp(6px,1vmin,11px); }
+#hud-loading .bar:after{ content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,244,214,.35),rgba(255,255,255,0));
+  animation:sheen 1.5s linear infinite; }
+@keyframes sheen{ from{ transform:translateX(-100%) } to{ transform:translateX(100%) } }
+
+/* ---------------------------------------------------------- 13. title
+   Round 5 (brief P1-5). Round 3/4 painted a brown wash down the left third of
+   the frame, which read as mud over a bright golden-hour sky. The title is now
+   ONE COMPOSED CARD: a cool neutral panel holding the kicker, the warm display
+   title, the tagline, the four buttons and the footer keys, with a soft radial
+   scrim behind it so the text stays legible over sky, over hills and over a
+   storm without darkening the rest of the postcard. */
+#hud-title{ align-items:stretch; justify-content:flex-start; }
+/* round 7 (b126): the poster column was 520 px wide and the title camera drifts slowly to
+   the RIGHT, which slides the barn towards the card - measured at 0.0014 rad/s and 0.14 m/s,
+   the barn's left edge reaches x 495 after a minute. The column is now 470 px, so the card
+   ends at x 449 and keeps 45 px of wheat between it and the barn for the whole drift.
+   On a narrow window the card drops to the bottom instead, over the wheat, so the barn and
+   the sky stay in the frame. */
+#hud-title .poster{
+  position:relative; z-index:2; height:100%; width:min(470px,40vw);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:0 clamp(16px,3vmin,40px);
+  background:none;
+}
+@media (max-width:820px){
+  #hud-title{ align-items:flex-end; }
+  #hud-title .poster{ height:auto; max-height:78%; width:min(470px,94vw);
+    justify-content:flex-end; padding-bottom:4vh; }
+}
+/* the card itself */
+#hud-title .tcard{
+  position:relative; display:flex; flex-direction:column; gap:.5em;
+  padding:clamp(16px,2.6vmin,30px) clamp(18px,3vmin,34px);
+  border-radius:var(--r-lg);
+  background:linear-gradient(180deg,rgba(24,31,43,.80),rgba(13,18,26,.86));
+  border:1px solid var(--edge-2);
+  box-shadow:0 24px 70px rgba(4,8,14,.60), inset 0 1px 0 rgba(159,176,196,.16);
+  backdrop-filter:blur(10px) saturate(1.05); -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  animation:cardIn .45s cubic-bezier(.2,.9,.25,1.04) both;
+}
+/* a thin gold rule under the title: the one warm line on the card */
+#hud-title .trule{ height:1px; margin:.15em 0 .1em;
+  background:linear-gradient(90deg,rgba(232,196,106,.75),rgba(232,196,106,.10)); }
+#hud-title .kicker{ font-size:var(--fs-s); letter-spacing:.42em; text-transform:uppercase; color:var(--label); }
+#hud-title h1{ font-family:var(--serif); font-weight:400; font-size:var(--fs-xl); line-height:.94;
+  color:var(--cream); letter-spacing:.015em; text-shadow:0 4px 26px rgba(4,8,14,.55); }
+#hud-title h1 em{ display:block; font-style:normal; color:var(--gold); }
+#hud-title .tagline{ font-family:var(--serif); font-style:italic; font-size:var(--fs-m); color:var(--muted);
+  display:inline-block; align-self:flex-start; padding:0 1.5em .45em 0; }
+#hud-title .menu{ display:flex; flex-direction:column; gap:.5em; margin-top:.5em; max-width:320px; }
+#hud-title .menu .btn{ justify-content:flex-start; padding:.7em 1.1em; font-size:var(--fs-m); }
+/* the save line under Continue: "Day 5 - $1 000 000" */
+#hud-title .tsave{ font-size:var(--fs-s); color:var(--label); letter-spacing:.04em; margin-top:-.15em; }
+#hud-title .tsave b{ color:var(--gold-2); font-weight:650; }
+#hud-title .tfoot{ display:flex; flex-wrap:wrap; gap:.15em .9em; margin-top:.7em;
+  padding-top:.6em; border-top:1px dashed rgba(58,70,88,.9);
+  font-size:var(--fs-s); color:var(--label); letter-spacing:.06em; }
+/* round 6: the floating sheaf mark that used to sit in the bottom-right corner is gone -
+   over the live scene it read as a white pom-pom prop. The card is the mark now. */
+
+/* ----------------------------------------------------- 14. small cards */
+#hud-pause .card,#hud-howto .card,#hud-settings .card,#hud-report .card,#hud-win .card{ width:min(640px,88vw); }
+.menu-list{ display:flex; flex-direction:column; gap:.5em; margin-top:1em; }
+.opt{ display:flex; align-items:center; gap:1em; padding:.5em 0; border-bottom:1px dashed rgba(58,70,88,.85); }
+.opt:last-child{ border-bottom:0; }
+.opt .oname{ flex:0 0 38%; color:var(--cream); }
+.opt .odesc{ flex:1 1 auto; font-size:var(--fs-s); color:var(--muted-2); text-align:right; }
+/* round 15 (P10): the read-only clock row. It is a fact, not a control, so it is drawn
+   like one: no widget, a hairline plate and the value in the cool label hue. Dimmed by
+   COLOUR (never opacity - the round-14 lesson), and the value clears 4.5 over the card. */
+.opt.readonly{ border-bottom:1px dashed rgba(58,70,88,.85); }
+.opt.readonly .oval{ flex:1 1 auto; text-align:right; color:var(--label-2);
+  font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+.opt.readonly .odesc{ color:var(--muted); }
+.seg{ display:inline-flex; border:1px solid var(--edge); border-radius:99px; overflow:hidden; pointer-events:auto; }
+.seg button{ cursor:pointer; border:0; background:rgba(8,12,19,.42); color:var(--label); padding:.34em .9em;
+  font-family:var(--sans); font-size:var(--fs-s); }
+.seg button.on{ background:linear-gradient(180deg,#f0d089,#c9992f); color:#2b1f08; font-weight:650; }
+/* round 7 (PROMPT 8): the pause menu's time-of-day switcher - five hours, the live one lit */
+#ui .trow{ margin-top:1.15em; display:flex; flex-direction:column; gap:.45em; align-items:flex-start; }
+#ui .trow .tlabel{ font-size:var(--fs-s); color:var(--label); letter-spacing:.12em; text-transform:uppercase; }
+#ui .seg.tseg{ flex-wrap:wrap; border-radius:var(--r-sm); max-width:100%; }
+#ui .seg.tseg button{ padding:.44em 1.05em; border-right:1px solid rgba(58,70,88,.7); }
+#ui .seg.tseg button:last-child{ border-right:0; }
+input[type=range].rng{ -webkit-appearance:none; appearance:none; pointer-events:auto; width:min(240px,32vw);
+  height:clamp(6px,1vmin,10px); border-radius:99px; background:rgba(8,12,19,.6);
+  box-shadow:inset 0 0 0 1px rgba(58,70,88,.9); outline:none; }
+input[type=range].rng::-webkit-slider-thumb{ -webkit-appearance:none; width:clamp(14px,2.2vmin,20px);
+  height:clamp(14px,2.2vmin,20px); border-radius:50%; background:radial-gradient(circle at 35% 30%,#f7e2ac,#cf9c26);
+  border:1px solid #f6e3ae; box-shadow:0 2px 6px rgba(4,8,14,.55); cursor:pointer; }
+input[type=range].rng::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; background:#e8c46a; border:1px solid #f6e3ae; }
+.toggle{ pointer-events:auto; cursor:pointer; width:3.1em; height:1.6em; border-radius:99px; position:relative;
+  background:rgba(8,12,19,.55); border:1px solid var(--edge); transition:background .18s; flex:0 0 auto; }
+.toggle i{ position:absolute; top:50%; left:.18em; transform:translateY(-50%); width:1.2em; height:1.2em; border-radius:50%;
+  background:#6b7c92; transition:left .18s, background .18s; }
+.toggle.on{ background:linear-gradient(180deg,rgba(232,196,106,.42),rgba(185,140,37,.42)); border-color:var(--gold); }
+.toggle.on i{ left:calc(3.1em - 1.38em); background:var(--gold-2); box-shadow:0 0 10px rgba(232,196,106,.6); }
+
+/* how to play */
+.keys{ display:grid; grid-template-columns:1fr 1fr; gap:.2em 1.4em; margin-top:.9em; }
+.keys .krow{ display:flex; align-items:center; gap:.6em; padding:.26em 0; border-bottom:1px dashed rgba(58,70,88,.7); }
+.keys .krow .key{ flex:0 0 auto; }
+.keys .krow span{ color:var(--muted); font-size:var(--fs-s); }
+
+/* ------------------------------------------------------------ 15. shop */
+#hud-shop .card{ width:min(1080px,94vw); max-height:88vh; display:flex; flex-direction:column; overflow:hidden; }
+.shop-head{ display:flex; align-items:baseline; gap:1em; padding-right:3.6em; }
+.shop-money{ font-family:var(--serif); font-size:var(--fs-m); color:var(--gold-2); }
+.shop-body{ overflow-y:auto; overflow-x:hidden; margin-top:.7em; padding-right:.4em; }
+/* the scrollbars are hidden, so a soft fade says "there is more below" */
+#hud-shop .card:after{ content:''; position:absolute; left:1px; right:1px; bottom:1px; height:30px;
+  pointer-events:none; border-radius:0 0 var(--r-lg) var(--r-lg);
+  background:linear-gradient(180deg,rgba(15,20,28,0),rgba(14,19,27,.92)); }
+.shop-group{ margin-bottom:1.1em; }
+.shop-group h3{ margin-bottom:.5em; display:flex; align-items:center; gap:.7em; }
+.shop-group h3:after{ content:''; flex:1 1 auto; height:1px; background:linear-gradient(90deg,rgba(232,193,90,.35),rgba(232,193,90,0)); }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(240px,33vmin,300px),1fr)); gap:var(--gap); }
+.item{
+  pointer-events:auto; cursor:pointer; display:flex; gap:.7em; align-items:center; text-align:left;
+  padding:.6em; border-radius:var(--r); border:1px solid var(--edge); overflow:hidden;
+  background:linear-gradient(180deg,rgba(36,46,62,.72),rgba(19,25,35,.78));
+  transition:transform .12s, border-color .16s, box-shadow .16s;
+}
+.item:hover{ transform:translateY(-2px); border-color:var(--edge-2); box-shadow:0 8px 22px rgba(4,8,14,.5); }
+.item.owned{ cursor:default; border-color:rgba(157,196,106,.4); }
+.item.owned:hover{ transform:none; border-color:rgba(157,196,106,.4); box-shadow:none; }
+.item.poor{ /* dimmed by colour in 22b, round 14 - not by opacity */ }
+.item .ic{ flex:0 0 auto; width:clamp(34px,5.4vmin,52px); height:clamp(34px,5.4vmin,52px);
+  border-radius:10px; background:rgba(8,12,19,.45); border:1px solid rgba(58,70,88,.85); }
+.item .tx{ flex:1 1 auto; min-width:0; }
+/* round 9 (b146): the names wrap instead of truncating - "Wide Hea..." in a four
+   column grid read as a bug, two lines read as a label */
+.item .nm{ font-family:var(--serif); color:var(--cream); font-size:var(--fs); line-height:1.2; }
+.item .ds{ font-size:var(--fs-s); color:var(--muted-2); line-height:1.25; }
+.item .st{ flex:0 0 auto; font-size:var(--fs-s); text-align:right; white-space:nowrap; }
+.item .st .p{ color:var(--gold); font-weight:650; }
+.item.owned .st .p{ color:var(--green); }
+.item.poor .st .p{ color:var(--muted); }
+.thumb{ width:100%; height:clamp(28px,4.4vmin,42px); border-radius:6px; margin-top:.3em; background:rgba(8,12,19,.4); }
+
+/* --------------------------------------------------------- 16. skills */
+#hud-skills .card{ width:min(1000px,94vw); }
+.tree{ position:relative; margin-top:.8em; }
+/* round 13 (F12). A CHILD selector, not a descendant one. The old `.tree canvas` also
+   matched every row icon (they live in .tree > .cols / .tree > .combos), took each one
+   out of the grid with position:absolute and collapsed the icon column to 0 px - which
+   is exactly "the glyph sits on the first letter of the label". Only the link canvas is
+   a direct child of .tree. */
+.tree > canvas{ position:absolute; top:0; left:0; pointer-events:none; }
+.cols{ position:relative; display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(10px,3vmin,40px); }
+.col-h{ text-align:center; font-family:var(--serif); font-size:var(--fs-m); margin-bottom:.6em; }
+.node{
+  pointer-events:auto; cursor:pointer; position:relative; z-index:1; margin-bottom:.55em;
+  width:100%; padding:.55em .7em; border-radius:var(--r);
+  border:1px solid var(--edge); background:linear-gradient(180deg,rgba(36,46,62,.78),rgba(19,25,35,.84));
+  transition:transform .12s, box-shadow .16s, border-color .16s; text-align:left;
+}
+.node:hover{ transform:translateY(-2px); }
+.node .nn{ font-family:var(--serif); color:var(--cream); }
+/* round 13: --muted, not --muted-2. The 0.48-alpha desc measured 2.7:1 on the node
+   glass; at 0.80 it is 5.3:1 and the row reads at every phase. */
+.node .nd{ font-size:var(--fs-s); color:var(--muted); }
+.node.g{ border-color:rgba(157,196,106,.45); } .node.g .nn{ color:#cde79a; }
+.node.c{ border-color:rgba(232,196,106,.45); } .node.c .nn{ color:var(--gold-2); }
+.node.s{ border-color:rgba(210,96,74,.45); } .node.s .nn{ color:#f0a893; }
+.node.combo{ border-color:rgba(98,115,140,.85); background:linear-gradient(180deg,rgba(46,58,78,.82),rgba(23,30,42,.88)); }
+.node.have{ box-shadow:0 0 0 1px rgba(157,196,106,.5), inset 0 0 18px rgba(157,196,106,.16); }
+/* round 13 (F12): the state is its own column (.ns), not an :after glued to the name, so
+   a long name can never push the state under the icon. Three states, three colours, all
+   measured >= 4.5 on the node glass at golden / noon / night / storm. */
+.node .ns{ grid-column:3; grid-row:1 / span 2; justify-self:end; align-self:center;
+  font-family:var(--sans); font-size:var(--fs-s); letter-spacing:.12em; text-transform:uppercase;
+  white-space:nowrap; }
+.node.have .ns{ color:var(--green); }
+.node.ready .ns{ color:var(--gold-2); }
+.node.locked .ns{ color:var(--label); }
+/* round 13: locked is DIMMED BY COLOUR, not by opacity. opacity:.4 multiplied the label
+   down to ~1.9:1, which no contrast table can pass; the colour version keeps the row
+   clearly dead and the text legible. */
+.node.locked{ cursor:default; border-color:rgba(58,70,88,.62);
+  background:linear-gradient(180deg,rgba(26,32,42,.82),rgba(15,20,28,.88)); }
+.node.locked .nn{ color:var(--label); }
+.node.locked .nd{ color:var(--muted); }
+.node.locked .nic{ filter:grayscale(.8) drop-shadow(0 1px 2px rgba(4,8,14,.7)); }
+.node.locked:hover{ transform:none; }
+.node.sel{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 8px 24px rgba(4,8,14,.55); }
+.ptbadge{ display:inline-flex; align-items:center; gap:.45em; padding:.22em .8em; border-radius:99px;
+  background:rgba(232,196,106,.16); border:1px solid var(--gold); color:var(--gold-2); font-size:var(--fs-s); }
+/* round 7 (P2): an unspent point is a promise - the badge glows while there is one to
+   spend and goes quiet, grey, when there is not */
+.ptbadge.zero{ opacity:.5; border-color:var(--edge); color:var(--label); background:rgba(20,26,36,.5); }
+.ptbadge:not(.zero){ animation:badgePulse 1.7s ease-in-out infinite; }
+@keyframes badgePulse{ 0%,100%{ box-shadow:0 0 0 rgba(232,196,106,0) }
+  50%{ box-shadow:0 0 15px rgba(232,196,106,.5) } }
+/* round 9 (b144): the combos are ONE row of four under the three branches, and the
+   .trunk band between them is the empty channel the link canvas routes through, so a
+   combo link can leave a parent sideways, run down a gutter and cross the tree in the
+   band without ever passing over a node. The canvas is 16 px wider than .tree on each
+   side (see skills.js drawLines) so the outer gutters exist too. */
+.combos{ display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap); margin-top:.5em; }
+.trunk{ height:46px; }
+.node.combo{ padding:.5em .6em; }
+.node.combo .nd{ font-size:calc(var(--fs-s) - 1px); }
+/* round 7 (P2): at a narrow window the two-column journal, the combo row and the key
+   list all collapse to one column instead of clipping */
+@media (max-width:900px){
+  .combos{ grid-template-columns:1fr 1fr; }
+  .trunk{ height:0; }
+}
+@media (max-width:760px){
+  .jgrid{ grid-template-columns:1fr; }
+  .combos{ grid-template-columns:1fr; }
+  .keys{ grid-template-columns:1fr; }
+}
+
+/* -------------------------------------------------------- 17. journal */
+#hud-journal .card{ width:min(860px,92vw); }
+.jgrid{ display:grid; grid-template-columns:1fr 1fr; gap:0 1.2em; margin-top:.7em; }
+.jrow{ display:flex; flex-direction:column; gap:.2em; padding:.38em 0; border-bottom:1px dashed rgba(58,70,88,.8); }
+.jrow .jt{ display:flex; align-items:baseline; gap:.5em; }
+.jrow .jn{ flex:1 1 auto; font-size:var(--fs); }
+.jrow .jp{ font-size:var(--fs-s); color:var(--muted-2); min-width:5.4em; text-align:right; }
+.jrow .jr{ font-size:var(--fs-s); color:var(--gold); min-width:3.6em; text-align:right; }
+.jrow.done .jn{ color:var(--green); }
+.jrow.done .jp:before{ content:'\2713 '; color:var(--green); }
+.jrow .bar{ width:100%; }
+.jcols{ display:grid; grid-template-columns:1.45fr 1fr; gap:1.2em; }
+.mlist{ display:flex; flex-direction:column; gap:.22em; margin-top:.4em; }
+.mlist .mi{ font-size:var(--fs-s); color:var(--muted-2); display:flex; gap:.45em; align-items:baseline; }
+.mlist .mi.done{ color:var(--gold-2); }
+.mlist .mi:before{ content:'\2606'; color:var(--muted-2); }
+.mlist .mi.done:before{ content:'\2605'; color:var(--gold); }
+.order-card{ margin-top:.8em; padding:.7em; border-radius:var(--r); border:1px solid var(--edge);
+  background:linear-gradient(180deg,rgba(38,48,64,.62),rgba(19,25,35,.72)); }
+
+/* ------------------------------------------------- 18. report + win */
+.rstats{ display:grid; grid-template-columns:1fr 1fr; gap:.2em 1.4em; margin-top:.8em; }
+.rstats .rs{ display:flex; justify-content:space-between; gap:1em; border-bottom:1px dashed rgba(58,70,88,.8); padding:.3em 0; }
+.rstats .rs b{ color:var(--gold-2); font-weight:650; }
+#hud-win .card{ text-align:center; width:min(640px,88vw); }
+#hud-win .crown{ width:clamp(70px,13vmin,130px); height:clamp(70px,13vmin,130px); margin:0 auto .3em;
+  filter:drop-shadow(0 8px 24px rgba(232,196,106,.45)); }
+#hud-win h2{ font-size:var(--fs-xl); }
+#hud-win .win-thanks{ margin-top:.9em; font-family:var(--serif); font-style:italic; color:var(--gold-2); }
+/* the 2D fireworks behind the card (land draws the village ones in the 3D world) */
+#hud-win .win-fw{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  mix-blend-mode:screen; opacity:.9; }
+#hud-win .card{ z-index:1; }
+#hud-win .win-purse{ margin-top:.35em; font-size:var(--fs-s); color:var(--muted); letter-spacing:.06em; }
+#hud-win .win-purse b{ color:var(--gold-2); }
+#hud-win .rstats{ text-align:left; }
+
+/* ------------------------------------------------- 18b. the morning report (round 4, c48)
+   A card, not a list: a drawn sun beside the day number, four stat tiles, the goals and the
+   miller's order, and a hint that the bed does this again. */
+.report-card{ width:min(620px,90vw); }
+.rep-head{ display:flex; align-items:center; gap:.7em; }
+.rep-sun{ width:clamp(34px,6vmin,52px); height:clamp(34px,6vmin,52px); flex:0 0 auto;
+  filter:drop-shadow(0 4px 14px rgba(232,196,106,.45)); }
+.rep-headtx{ display:flex; flex-direction:column; gap:.1em; }
+.rep-kicker{ font-size:var(--fs-s); letter-spacing:.3em; text-transform:uppercase; color:var(--label); }
+.rep-headtx h2{ font-size:var(--fs-l); }
+.rep-rule{ margin:.7em 0 .6em; }
+.rep-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin-top:.8em; }
+.rep-tile{ padding:.55em .8em; border-radius:var(--r); border:1px solid var(--edge);
+  background:linear-gradient(180deg,rgba(36,46,62,.72),rgba(19,25,35,.78));
+  box-shadow:inset 0 1px 0 rgba(159,176,196,.12); }
+.rep-tile .rt-v{ font-family:var(--serif); font-size:var(--fs-l); color:var(--cream); line-height:1.1; }
+.rep-tile .rt-l{ font-size:var(--fs-s); color:var(--label); letter-spacing:.08em; text-transform:uppercase;
+  margin-top:.15em; }
+.rep-tile.gold .rt-v{ color:var(--gold-2); text-shadow:0 0 18px rgba(232,196,106,.35); }
+.rep-tile.green .rt-v{ color:#cde79a; }
+.rep-miss{ margin-top:.7em; font-size:var(--fs-s); color:#ffb59c; }
+.order-card.goals .tiny{ padding:.12em 0; }
+.order-card.goals .tiny:before{ content:'\2605 '; color:var(--gold); }
+.rep-hint{ margin-top:.9em; font-size:var(--fs-s); color:var(--muted-2); font-style:italic;
+  border-top:1px dashed rgba(58,70,88,.85); padding-top:.6em; }
+
+/* ------------------------------------------------- 18c. the title over any backdrop
+   Round 5: the card carries its own plate now, so the scrim only has to lift the
+   area behind it. It is a soft COOL radial under the card and two very light
+   bands top and bottom - no brown wash down the left third, and the postcard on
+   the right two thirds stays exactly as bright as the sky is. */
+#hud-title:before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(78% 92% at 22% 50%, rgba(6,10,17,.46) 0%, rgba(6,10,17,.20) 52%, rgba(6,10,17,0) 78%),
+    linear-gradient(180deg, rgba(6,10,17,.20) 0%, rgba(6,10,17,0) 20%, rgba(6,10,17,0) 78%, rgba(6,10,17,.22) 100%);
+}
+
+/* ------------------------------------------------- 18d. photo mode (round 4, brief 6) */
+#ui .photo-flash{ position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:radial-gradient(120% 100% at 50% 50%, rgba(255,250,235,.95), rgba(255,244,214,.75)); }
+#ui .photo-flash.on{ animation:shutter .5s ease-out both; }
+@keyframes shutter{ 0%{opacity:.9} 100%{opacity:0} }
+/* round 14 (R11c): the four viewfinder corners live in their own node now, so they stay
+   for the whole of photo mode while the hairline frame and every piece of chrome fade.
+   They are the only chrome the postcard is allowed to keep. */
+#ui .photo-corners{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .45s ease; }
+#ui .photo-corners.on{ opacity:1; }
+#ui .photo-corners .pf-c{ position:absolute; width:clamp(16px,3vmin,30px); height:clamp(16px,3vmin,30px);
+  border:0 solid rgba(242,230,205,.5); }
+#ui .photo-corners .pf-c0{ top:10px; left:10px; border-top-width:1px; border-left-width:1px; }
+#ui .photo-corners .pf-c1{ top:10px; right:10px; border-top-width:1px; border-right-width:1px; }
+#ui .photo-corners .pf-c2{ bottom:10px; left:10px; border-bottom-width:1px; border-left-width:1px; }
+#ui .photo-corners .pf-c3{ bottom:10px; right:10px; border-bottom-width:1px; border-right-width:1px; }
+
+/* --------------------------------------------------- 19. low quality */
+#ui.lowq .panel,#ui.lowq .card,#ui.lowq .toast,#ui.lowq .prompt,#ui.lowq .goal-chip,#ui.lowq .tut,
+#ui.lowq #hud-title .tcard{
+  backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(17,23,32,.94);
+}
+#ui.lowq .vignette{ display:none; }
+
+/* ===========================================================================
+   20. THE SALE POUR (round 5, brief P0-1 / b74)
+   A 2D overlay canvas over the whole frame plus the money card's count-up.
+   The stream, the pile in the trailer and the "+$137" fly-up are all drawn here.
+   ========================================================================= */
+#ui .pourfx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+/* the money card pulses while it counts */
+.money-card.counting .amt{ animation:moneyPulse .5s ease-out; }
+@keyframes moneyPulse{ 0%{ transform:scale(1) } 30%{ transform:scale(1.06) } 100%{ transform:scale(1) } }
+/* the fly-up: rises from the money card and fades (P0-1) */
+.float.earn{ font-size:var(--fs-m); color:var(--gold-2); font-weight:650;
+  text-shadow:0 2px 10px rgba(4,8,14,.9), 0 0 18px rgba(232,196,106,.5);
+  animation:floatEarn 1.5s cubic-bezier(.16,.8,.3,1) forwards; }
+@keyframes floatEarn{
+  0%{ transform:translate(-50%,4px) scale(.8); opacity:0 }
+  16%{ transform:translate(-50%,-10px) scale(1.08); opacity:1 }
+  100%{ transform:translate(-50%,-74px) scale(1); opacity:0 }
+}
+/* the sale line under the money: "sold 3 600 grain" while the pour runs */
+.saleline{ position:absolute; left:0; right:0; bottom:100%; margin-bottom:.35em;
+  font-size:var(--fs-s); color:var(--gold-2); letter-spacing:.06em; opacity:0;
+  transition:opacity .2s ease; text-shadow:0 1px 8px rgba(4,8,14,.9); white-space:nowrap; }
+.saleline.on{ opacity:1; }
+
+/* ===========================================================================
+   21. ROUND 6 - THE SURFACE ROUND (owner: hud)
+
+   DESIGN 24.2 is the standard for everything drawn here: no pure black, no pure
+   white except a spark, and value structure rather than one flat fill. This section
+   adds the things round 5 did not have:
+
+   * the STORM skin - the panels dim and turn cool and a faint rain-streak film runs
+     across the glass itself, so the HUD reacts to the weather instead of ignoring it;
+   * the RAINBOW accent - one warm pulse of the single gold accent when land's rainbow
+     appears after a shower;
+   * PHOTO MODE's tools - framing guides (rule of thirds + a horizon level worked out
+     from the live camera), a grade strip with the live phase and exposure, the shutter
+     flash plus a one-frame white pop, and a corner note saying what P did.
+   ========================================================================= */
+
+/* --------------------------------------------- 21a. the storm on the glass (b100) */
+/* dim + cool: a darker, bluer plate and a colder hairline. The gold accent keeps its
+   job (it is the one warm thing) but the plate around it goes with the weather. */
+#ui .hud-layer.storm .panel{
+  position:relative;
+  background:rgba(13,18,26,.87);
+  border-color:rgba(72,86,106,.92);
+  box-shadow:0 8px 26px rgba(3,6,11,.62), inset 0 1px 0 rgba(138,158,184,.10);
+}
+#ui .hud-layer.storm .money-card{ border-color:rgba(150,170,196,.42); }
+#ui .hud-layer.storm .goal-chip{ border-color:rgba(150,170,196,.42); }
+/* the rain streaks ON the glass: a faint diagonal film that runs across every panel.
+   It is the panel's OWN background-image (not an overlay child), so it is clipped by
+   the panel's rounded box for free and the sale line above the money card is untouched. */
+#ui .hud-layer.storm .panel{
+  background-image:repeating-linear-gradient(101deg,
+    rgba(196,220,240,0) 0 9px, rgba(196,220,240,.05) 9px 10px, rgba(196,220,240,0) 10px 19px);
+  animation:stormStreak 1.4s linear infinite;
+}
+@keyframes stormStreak{ from{ background-position:0 0 } to{ background-position:-37px 185px } }
+/* 21b. round 9 (b146): the storm reaches the SCREENS too. The shop, the skill tree and
+   the journal are siblings of .hud-layer, so hud.js puts .storm on #ui as well and the
+   cards take the same dim cool plate and the rain film as the panels - and the warm
+   1 px top edge (22a) stays, dimmed to the same value, so a card is still a card in
+   the rain. Proved at golden / night / storm in rounds/r9. */
+#ui.storm .card{
+  background:rgba(13,18,26,.87);
+  border-color:rgba(72,86,106,.92);
+  background-image:repeating-linear-gradient(101deg,
+    rgba(196,220,240,0) 0 9px, rgba(196,220,240,.05) 9px 10px, rgba(196,220,240,0) 10px 19px);
+  animation:stormStreak 1.4s linear infinite;
+}
+#ui.storm .card{ border-top-color:rgba(246,222,160,.20); }
+/* the clock icon swaps by itself (hud.js drawWeather); the storm plate is the rest */
+
+/* --------------------------------------------- 21b. the rainbow, once (b100)
+   A shower ending in daylight raises land's rainbow. The single warm accent warms for
+   a few seconds and then goes back to exactly what it was - once, not a state. */
+#ui .hud-layer.rainbow{ --gold:#ffd98a; --gold-2:#ffedbb; }
+#ui .hud-layer.rainbow .money-card{ border-color:rgba(255,217,138,.55); }
+#ui .hud-layer.rainbow .sack .bar > i{ box-shadow:0 0 16px rgba(255,217,138,.6); }
+
+/* --------------------------------------------- 21c. the miller chip's arrival (b100)
+   The chip is the ONE miller surface now, so its arrival gets a single gold ring
+   instead of a second panel in the top-centre column saying the same order. */
+.order-chip.pulse{ animation:chipRing 1.5s ease-out both; }
+@keyframes chipRing{
+  0%{ box-shadow:0 0 0 0 rgba(232,196,106,.55), var(--shadow-sm); }
+  100%{ box-shadow:0 0 0 16px rgba(232,196,106,0), var(--shadow-sm); }
+}
+
+/* --------------------------------------------- 21d. the prompt price (b111)
+   Gold the moment it can be paid, grey the moment it cannot. */
+.prompt .pprice.poor{ color:var(--muted-2); }
+
+/* --------------------------------------------- 21e. photo mode tools (b101) */
+#ui .photo-guides{ position:absolute; inset:0; pointer-events:none; }
+#ui .photo-guides i{ position:absolute; background:rgba(242,230,205,.15); }
+#ui .photo-guides .pg-v{ top:0; bottom:0; width:1px; }
+#ui .photo-guides .pg-v1{ left:33.333%; }
+#ui .photo-guides .pg-v2{ left:66.666%; }
+#ui .photo-guides .pg-h{ left:0; right:0; height:1px; }
+#ui .photo-guides .pg-h1{ top:33.333%; }
+#ui .photo-guides .pg-h2{ top:66.666%; }
+/* the horizon level: photo.js sets `top` from the live camera every frame */
+#ui .photo-guides .pg-horizon{ left:0; right:0; top:50%; height:1px;
+  background:linear-gradient(90deg,rgba(232,196,106,0),rgba(232,196,106,.42) 12%,
+    rgba(232,196,106,.42) 88%,rgba(232,196,106,0)); }
+/* the grade strip: the live phase, the weather and the real renderer exposure.
+   It sits ABOVE the exit chip so the two never overlap (the chip fades after 4 s). */
+#ui .photo-grade{ position:absolute; left:50%; bottom:calc(clamp(10px,2vmin,22px) + 3.2em);
+  transform:translateX(-50%); display:flex; align-items:center; gap:.75em;
+  padding:.42em 1.1em; border-radius:99px; background:rgba(10,15,22,.68);
+  border:1px solid rgba(58,70,88,.85); box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  font-size:var(--fs-s); letter-spacing:.14em; text-transform:uppercase; color:var(--label); }
+#ui .photo-grade .pg-phase{ font-family:var(--serif); font-size:var(--fs); color:var(--cream);
+  letter-spacing:.04em; text-transform:none; }
+#ui .photo-grade .pg-dot{ width:3px; height:3px; border-radius:50%; background:rgba(159,176,196,.45); }
+#ui .photo-grade .pg-ev{ color:var(--gold); letter-spacing:.08em; }
+/* round 15 (stretch): the live grade filter, named on the strip so the player can see which
+   of the four F cycles to. Gold like the exposure - both are things the player set. */
+#ui .photo-grade .pg-filter{ color:var(--gold); letter-spacing:.08em; }
+/* the corner note: what P did and how to come back */
+/* round 7 (b125): the note was 10 px with 9.5 px of padding, so at a glance the first
+   character read as cut off by the box - and at a narrow window the 62vw cap pushed it
+   onto the viewfinder corner. It is now body size, sits clear of the corner brackets
+   (which live at 10 px + 3vmin), and carries a gold rule INSIDE the padding so the
+   first glyph can never touch an edge at any width. */
+#ui .photo-note{ position:absolute; left:clamp(18px,2.8vmin,30px); top:clamp(18px,2.8vmin,30px);
+  max-width:min(520px,66vw); padding:.62em 1.3em .62em 1.35em; border-radius:var(--r-sm);
+  background:rgba(10,15,22,.82); border:1px solid var(--edge); box-shadow:var(--shadow-sm);
+  color:var(--cream); font-size:var(--fs); line-height:1.5;
+  opacity:0; transition:opacity .5s ease; }
+#ui .photo-note:before{ content:''; position:absolute; left:.55em; top:.55em; bottom:.55em; width:2px;
+  border-radius:2px; background:linear-gradient(180deg,rgba(232,196,106,.9),rgba(232,196,106,.12)); }
+#ui .photo-note.on{ opacity:1; }
+/* the one-frame white pop of the shutter */
+#ui .photo-pop{ position:absolute; inset:0; background:rgba(255,252,244,.92); opacity:0; }
+#ui .photo-pop.on{ opacity:1; }
+/* in photo mode nothing of the hud may eat the mouse, guides included */
+#ui.photo .photo-guides, #ui.photo .photo-grade, #ui.photo .photo-note{ pointer-events:none; }
+
+/* --------------------------------------------- 21f. the loading screen (b112)
+   Never a black frame: a dusk sky over the field, in four values, with the sheaf and
+   the progress bar on top of it. */
+#hud-loading{
+  background:
+    linear-gradient(180deg, rgba(12,16,24,0) 0%, rgba(12,16,24,0) 58%,
+      rgba(26,20,12,.42) 60%, rgba(30,23,14,.66) 100%),
+    radial-gradient(80% 46% at 50% 60%, rgba(244,196,116,.26), rgba(244,196,116,0) 68%),
+    linear-gradient(180deg, #35415c 0%, #4b4a66 30%, #7c6a66 52%, #b08a5e 60%,
+      #6d5735 62%, #46371f 82%, #2e2515 100%);
+}
+#hud-loading .lpct{ font-family:var(--serif); font-size:var(--fs-m); color:var(--gold-2);
+  letter-spacing:.1em; }
+
+/* ===========================================================================
+   22. ROUND 8 (b133, b132, b126) - THE FRAME'S LANGUAGE
+   The sky finally has a cool half (DESIGN 26.2: rose between 14 and 24 degrees,
+   blue by 32), so every glass surface now carries the same two-tone edge:
+   a WARM 1 px top line - the horizon's light caught on the rim - over a COOL
+   body. It is done with border-top-color, not with box-shadow, so no surface
+   loses the shadow it already had, and the storm skin can dim it instead of
+   deleting it. Checked at golden / noon / storm / night (rounds/r8 report).
+   ========================================================================= */
+
+/* 22a. the warm top edge, every surface, one rule at the end of the file so it
+       wins over the shorthand borders above it */
+#ui .panel, #ui .card, #ui .toast, #ui .prompt, #ui .tut, #ui .goal-chip, #ui .item,
+#ui .node, #ui .order-card, #ui .rep-tile, #ui .fishbar .fb-msg, #ui .fishbar .fb-res,
+#ui .photo-note, #ui .fps, #ui .good, #ui .photo-grade, #ui .tcard{
+  border-top-color:var(--edge-warm-2);
+}
+/* the storm keeps its cool body but not its cool rim: one warm line, dimmed */
+#ui .hud-layer.storm .panel{ border-top-color:rgba(246,222,160,.20); }
+/* the night glass: the warm line stays, the body goes a step deeper */
+#ui .hud-layer .money-card, #ui .hud-layer .field-card{ border-top-color:var(--edge-warm-2); }
+
+/* 22b. the shop rows: one state per row, readable at a glance
+       can   = gold left edge, gold price, a Buy pill
+       poor  = cool left edge, grey price, "N to go"
+       owned = green left edge, "Owned"
+       and a hover that lifts the row and warms its rim. */
+.item{ position:relative; }
+.item:before{ content:''; position:absolute; left:0; top:10%; bottom:10%; width:2px;
+  border-radius:0 2px 2px 0; background:rgba(159,176,196,.28); }
+.item.can:before{ background:linear-gradient(180deg,var(--gold-2),var(--gold-deep)); }
+.item.owned:before{ background:var(--green); }
+.item.can .st .p{ color:var(--gold-2); }
+.item.can:hover{ border-color:rgba(232,196,106,.55);
+  box-shadow:0 10px 26px rgba(4,8,14,.55), 0 0 0 1px rgba(232,196,106,.28),
+             inset 0 1px 0 var(--edge-warm-2); }
+/* round 14: the poor / owned rows used to fade with `opacity` (.72 / .62), which took
+   their own background down with them and left the description near 3.4:1 against the
+   row. Dimmed by COLOUR instead - the name steps to --label and the description to
+   --muted (4.97:1 over the row plate), the stripe and the state word carry the meaning. */
+.item.poor .nm{ color:var(--label); }
+.item.poor .ds{ color:var(--muted); }
+.item.poor:before{ background:rgba(159,176,196,.30); }
+.item.owned .nm{ color:var(--label); }
+.item.owned .ds{ color:var(--muted); }
+.item.owned:hover{ border-color:rgba(157,196,106,.4); }
+/* the field rows carry their crop: the price and the thumbnail border take the pal */
+.item .st .p.crop{ text-shadow:0 0 12px rgba(0,0,0,.6); }
+/* the skill row (round 8 b133 drew the icon; round 13 F12 fixed the row): ONE grid,
+   three columns - a fixed icon column (--icw), the label column, the state column.
+   The icon is a grid item with an explicit column, so nothing can take it out of flow
+   and collapse column 1 to 0 px the way `.tree canvas` did. minmax(0,1fr) lets a long
+   name ellipsize inside its column instead of widening the row under the icon. */
+.node{ display:grid; grid-template-columns:var(--icw) minmax(0,1fr) auto; gap:.12em .7em;
+  align-items:center; }
+.node .nic{ grid-column:1; grid-row:1 / span 2; width:var(--icw); height:var(--icw);
+  justify-self:center; align-self:center;
+  filter:drop-shadow(0 1px 2px rgba(4,8,14,.7)); }
+/* the name wraps inside its column instead of ellipsizing: "Swift Har..." is worse than
+   two lines, and a wrapped row only grows its own height, never the icon column */
+.node .nn{ grid-column:2; grid-row:1; min-width:0; }
+.node .nd{ grid-column:2; grid-row:2; min-width:0; }
+.node:hover{ border-color:var(--edge-2); box-shadow:0 8px 22px rgba(4,8,14,.5),
+  inset 0 1px 0 var(--edge-warm); }
+.node.have:hover{ border-color:rgba(157,196,106,.6); }
+
+/* 22c. the journal: crop-coloured bars and an explicit reward line */
+.jrow .bar > i{ background:linear-gradient(180deg,#d9c07a,#a8842e); }
+.jrow .jwr{ font-size:var(--fs-s); color:var(--gold); letter-spacing:.04em; }
+.jrow.done .jwr{ color:var(--green); }
+
+/* 22d. photo mode: the exposure / vignette row and the hide-pills toggle */
+#ui .photo-row{ position:absolute; left:50%; bottom:calc(clamp(10px,2vmin,22px) + 6.4em);
+  transform:translateX(-50%); display:flex; align-items:center; gap:.9em;
+  padding:.4em .9em; border-radius:99px; background:rgba(10,15,22,.72);
+  border:1px solid var(--edge); border-top-color:var(--edge-warm-2);
+  box-shadow:var(--shadow-sm); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  opacity:0; transition:opacity .5s ease; pointer-events:none; }
+#ui .photo-row.on{ opacity:1; pointer-events:auto; }
+#ui .photo-row .pr-l{ font-size:var(--fs-s); letter-spacing:.14em; text-transform:uppercase; color:var(--label); }
+#ui .photo-row .seg{ pointer-events:auto; }
+#ui .photo-ev{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s ease; }
+#ui .photo-vg{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s ease;
+  background:radial-gradient(120% 100% at 50% 50%, rgba(0,0,0,0) 46%, rgba(4,8,14,1) 100%); }
+/* H hides the photo mode's own chrome for a clean frame */
+#ui.photo.clean .photo-chip, #ui.photo.clean .photo-note,
+#ui.photo.clean .photo-grade, #ui.photo.clean .photo-row{ opacity:0; pointer-events:none; }
+
+/* 22e. the morning report: the milestone line and the missed-orders line in the
+       new glass (round 8, P2) */
+.rep-ms{ margin-top:.7em; font-size:var(--fs-s); color:var(--gold-2); }
+.rep-ms:before{ content:'\2605 '; color:var(--gold); }
+.rep-grid .rep-tile.miss .rt-v{ color:#ffb59c; }
+
+/* ===========================================================================
+   23. ROUND 13 - THE AUTOSAVE PILL (H1).
+   One quiet line above the money card, shown for 1.5 s only while a `save:done`
+   event is on the bus (hud.js). It is `.hidden` by default, so a build where core
+   never emits the event shows nothing at all and nothing regresses.
+   ========================================================================= */
+#ui .savepill{ display:inline-flex; align-items:center; gap:.45em; padding:.22em .75em;
+  border-radius:99px; background:rgba(16,21,29,.72); border:1px solid var(--edge);
+  border-top-color:var(--edge-warm); color:var(--label); font-size:var(--fs-s);
+  letter-spacing:.06em; box-shadow:var(--shadow-sm); backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px); }
+#ui .savepill .dot{ width:.42em; height:.42em; border-radius:50%; background:var(--gold);
+  box-shadow:0 0 6px rgba(232,196,106,.6); flex:0 0 auto; }
+
+/* ===========================================================================
+   24. ROUND 17 (T1a) - THE OVERLAYS SCROLL, AND YOU CAN SEE THAT THEY DO.
+   The owner said "the store is not scrollable". THREE causes, three fixes:
+     1. input.js cancelled EVERY wheel event at the window, so the default scroll of every
+        overlay died with it. Fixed there: cancel only when no screen is open AND the target is
+        not inside a scrollable element (src/input.js onWheel, DESIGN 35.3 #4).
+     2. line 84 of this file, `#ui ::-webkit-scrollbar{ width:0; height:0 }`, hid every scrollbar
+        in the interface on purpose - round 5 wanted the cards clean. That is why nothing could be
+        seen even once it moved. The three scroll surfaces now carry the class `af-scroll` and are
+        exempted below, with a specificity that beats the hide rule (1 id + 1 class > 1 id).
+     3. nothing told you a surface could be pulled. hud/scroll.js adds drag-to-scroll and the
+        arrow / page keys, and ui.css gives them a grabbing cursor.
+   The bar is the glass language: a cool recessed track and a warm gold thumb, 10 px, rounded.
+   `::-webkit-scrollbar` owns Chrome / Edge / Safari; the standard `scrollbar-width` /
+   `scrollbar-color` pair is scoped to Firefox alone, because Chrome 121+ IGNORES the webkit
+   pseudo-elements on any element that also sets the standard ones - measured: with both on one
+   rule the bar came back `offsetWidth - clientWidth === 0`, an invisible overlay bar.
+   ========================================================================= */
+@supports (-moz-appearance:none){
+  #ui .af-scroll{ scrollbar-width:thin; scrollbar-color:rgba(232,196,106,.55) rgba(20,26,36,.55); }
+}
+#ui .af-scroll::-webkit-scrollbar{ width:10px; height:10px; }
+#ui .af-scroll::-webkit-scrollbar-track{
+  background:rgba(12,17,25,.55); border-radius:99px; border:1px solid rgba(58,70,88,.55); }
+#ui .af-scroll::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,rgba(245,220,156,.80),rgba(185,140,37,.74));
+  border-radius:99px; border:2px solid rgba(12,17,25,.6); background-clip:padding-box; }
+#ui .af-scroll::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,rgba(250,232,180,.94),rgba(200,155,45,.88));
+  background-clip:padding-box; }
+#ui .af-scroll::-webkit-scrollbar-corner{ background:transparent; }
+/* drag-to-scroll: a grab cursor says "this moves", and while the pointer is down the page says so
+   too, so a drag never selects the text on the way. */
+#ui .af-scroll{ cursor:default; }
+#ui .af-scroll.af-drag, #ui .af-scroll.af-drag *{ cursor:grabbing !important; user-select:none; }
+/* the "more below" fade stops short of the scrollbar so the bar stays readable */
+#hud-shop .card:after{ height:24px; right:16px; }
+/* the drawn rail (hud/scroll.js): this Chrome renders OVERLAY scrollbars that take no layout space
+   (measured: a styled 40 px `::-webkit-scrollbar` on `.shop-body` still left
+   `offsetWidth - clientWidth === 0`), so the native bar cannot be the proof that a surface moves.
+   The rail is ours - 5 px of the same glass with a gold thumb at the scroll fraction - visible in
+   every browser and in every still frame, and `pointer-events:none` so it never eats a click on a
+   shop row underneath it. */
+#ui .af-rail{ position:absolute; width:5px; border-radius:99px; pointer-events:none; opacity:0;
+  background:rgba(10,15,22,.45); border:1px solid rgba(58,70,88,.55); z-index:3;
+  transition:opacity .22s ease; }
+#ui .af-rail.on{ opacity:1; }
+#ui .af-rail i{ position:absolute; left:0; right:0; border-radius:99px; display:block;
+  background:linear-gradient(180deg,rgba(245,220,156,.88),rgba(185,140,37,.82));
+  box-shadow:0 0 6px rgba(232,196,106,.35); }
+
+/* 24b. ROUND 17 (T4, row S4): THE MONEY PANEL JOINS THE PILL LANGUAGE. The owner's HUD read was
+   "the money panel is a hard-cornered slab among rounded pills". Measured, it already carried
+   `border-radius: 12px` like every other `.panel` - which at 300 px wide over a dark yard is a
+   corner you can only see if you look for it, i.e. it read as square. Two moves, both on the two
+   cards that sit side by side in the eye's corner grammar: the radius goes to --r-lg (16 px) on the
+   money card AND the miller chip so they stay one language, and the money card's border softens
+   from .34 to .24 alpha with a deeper, softer drop shadow, so it sits ON the world instead of being
+   a slab in front of it. The sack bar inside was already a 99 px pill and is untouched. */
+#ui .money-card, #ui .order-chip{ border-radius:var(--r-lg); }
+#ui .money-card{ border-color:rgba(232,196,106,.24);
+  box-shadow:0 14px 34px rgba(4,8,14,.52), inset 0 1px 0 var(--edge-warm-2); }
