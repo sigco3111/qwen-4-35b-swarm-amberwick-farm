@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>앰버윅 농장</title>
+<!-- three.js r187 from the local copy only. No CDN, no npm, no bundler. -->
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+<!-- hud owns this file. If it 404s the link stays; hud creates it in the first minutes of the round. -->
+<link rel="stylesheet" href="./src/hud/ui.css">
+<link rel="preload" href="./fonts/NotoSerifKR-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/NotoSansKR-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  html,body{margin:0;padding:0;overflow:hidden;background:#0b1430;width:100%;height:100%;}
+  #app{display:block;position:fixed;inset:0;width:100%;height:100%;outline:none;touch-action:none;}
+  #ui{position:fixed;inset:0;pointer-events:none;z-index:10;font-family:'Noto Serif KR',Georgia,'Iowan Old Style','Times New Roman',serif;}
+  #ui *{pointer-events:auto;}
+  #boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:14px;background:#0b1430;color:#f3d9a6;
+        font-family:'Noto Serif KR',Georgia,'Iowan Old Style',serif;text-align:center;transition:opacity .4s;}
+  #boot .sheaf{width:54px;height:54px;border-radius:50% 50% 4px 4px;
+        background:radial-gradient(circle at 50% 30%,#ffe9a8,#e8c15a 60%,#a8842c);
+        box-shadow:0 0 40px #ffb85c88;animation:sway 2.4s ease-in-out infinite;}
+  #boot h1{font-size:26px;letter-spacing:.22em;margin:0;font-weight:normal;color:#ffd9a0;}
+  #boot p{font-size:13px;letter-spacing:.12em;margin:0;opacity:.75;}
+  @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="ui"></div>
+<div id="boot"><div class="sheaf"></div><h1>앰버윅 농장</h1><p id="bootmsg">밀을 기르는 중...</p></div>
+<script type="module">
+  // wait for the Korean webfonts before the canvas textures draw their signs
+  Promise.all([
+    document.fonts.load('16px "Noto Serif KR"'),
+    document.fonts.load('bold 30px "Noto Serif KR"'),
+    document.fonts.load('16px "Noto Sans KR"'),
+  ]).catch(() => {}).finally(() => import('./src/main.js'));
+</script>
+</body>
+</html>
