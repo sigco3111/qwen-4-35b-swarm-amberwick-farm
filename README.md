@@ -2,7 +2,7 @@
 
 A 3D farm game built entirely by **Qwen 4 (35B-A3B)**: a Qwen orchestrator and a team of Qwen agents, with no stronger model helping. This repo is the final game, after round 21.
 
-**Play it in your browser:** https://realcodebear.github.io/amberwick-farm/
+**Play it in your browser:** https://realcodebear.github.io/qwen-4-35b-swarm-amberwick-farm/
 
 Cut the wheat, gather it, sell it at the trailer by the barn, and grow the farm: a bigger sack first, then the tractor, then the combine, more fields, animals, fishing, a skill tree, weather, and a full day and night.
 
@@ -69,8 +69,8 @@ At Higgsfield's top-up prices (about $0.053–0.056 per credit), that comes to r
 The game is plain JavaScript modules and three.js, with no build step, no npm and no CDN. You need any static file server:
 
 ```bash
-git clone https://github.com/realcodebear/amberwick-farm.git
-cd amberwick-farm
+git clone https://github.com/realcodebear/qwen-4-35b-swarm-amberwick-farm.git
+cd qwen-4-35b-swarm-amberwick-farm
 python3 -m http.server 8000
 ```
 
