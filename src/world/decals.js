@@ -1479,7 +1479,7 @@ function buildStrawHeaps() {
 
 /* ---- 7. CONTACT DARKENING. A radial decal, alpha 0.35 at the centre falling to 0 at the rim,
    radius 1.2-3 m, under every building, prop, bale, crate, post and vehicle in the yard. This is
-   PROMPT 11's [...] in cheap form, and it is what makes a box sit
+   PROMPT 11's "ambient occlusion where shapes meet" in cheap form, and it is what makes a box sit
    IN the ground instead of hovering over it. Built from `Solids.debugSolids` at init so it can
    never drift out of sync with the collision world. */
 /* ROUND 15 (P3) - **THE TWO DARK ELLIPTICAL SMEARS, NAMED BY ABLATION.** The round-14 report said

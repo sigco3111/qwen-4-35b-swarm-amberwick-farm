@@ -2577,8 +2577,8 @@ export const DBG = {
   /**
    * **`DBG.camOcclusion()` - round 19 (contract 36.4 #2, row M3).**
    *
-   * PROMPT 6: the chase camera [...]
-   * . Round 18's chase png had a canopy filling the centre third
+   * PROMPT 6: the chase camera "slides around trees and buildings so nothing ever
+   * blocks the view". Round 18's chase png had a canopy filling the centre third
    * (farm-161532-31085-01) and nobody could say WHY, because nothing measured it.
    * This does, from the live camera and the live solids:
    *

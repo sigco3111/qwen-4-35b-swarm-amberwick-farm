@@ -1424,7 +1424,7 @@ export function save(why) {
     } catch (e) { /* crops not ready: the save still works */ }
     // round 4 (b71), FINISHED in round 7 (c78): the cows' milked-today flags, the eggs on the
     // ground, the hives' honey and Bramble's position. `time:slept` resets the daily flags anyway,
-    // but PROMPT 13 says the game [...], so the
+    // but PROMPT 13 says the game "saves by itself ... animals' daily state, everything", so the
     // block is written on every save - the 10 s autosave included - and read back by Continue.
     // Guarded per direction (round 7): a life module missing ONE of the two functions still saves
     // and still loads the other.

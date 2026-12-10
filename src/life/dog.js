@@ -157,7 +157,7 @@ function pet() {
   d.petT = 1.6;
   d.petCool = 2.5;
   d.attention = 1;
-  // round 7 (PROMPT 13): [...] is part of the daily state
+  // round 7 (PROMPT 13): "has he been petted today" is part of the daily state
   d.petDay = D.S.day;
   d.pets++;
   if (D.Audio && D.Audio.play) D.Audio.play('bark');
@@ -247,7 +247,7 @@ export function update(dt, elapsed) {
   else if (night) state = 'sleep';
   else if (veh) state = 'vehicle';
   else if (d.chaseT > 0) state = 'chase';
-  // ROUND 9 (b142, PROMPT 7): [...] - round 8 waited 4 s, which
+  // ROUND 9 (b142, PROMPT 7): "sits when you stop" - round 8 waited 4 s, which
   // at a standstill reads as "he is ignoring me".  1.8 s is the beat a player
   // expects, and the nap moves from 20 s to 12 s so "stand still long enough"
   // is reachable inside one photo run.

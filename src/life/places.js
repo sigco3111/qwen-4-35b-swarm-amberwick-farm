@@ -18,8 +18,8 @@ export const P = {
   /**
    * Round 7 (b123): the cat's spot.  `World.catSpot` puts it on the BARN RIDGE
    * at (14, 6.45, -14) and every close-up I have taken in three rounds ends up
-   * inside the roof (rounds 4, 5 and 6 all say so).  PROMPT 7 asks for [...]
-   * the player will actually FIND, so life now uses the shop
+   * inside the roof (rounds 4, 5 and 6 all say so).  PROMPT 7 asks for "a cat
+   * asleep somewhere" the player will actually FIND, so life now uses the shop
    * stall's sunlit awning instead: land builds it at `props.js` line 214,
    * `boxR(21 - 1.93 + i*0.55, y0 + 2.72, 8.8, ..., rx -0.22)`, i.e. a 3.4 m
    * striped canopy over the counter at y about 2.72 and z 7.1 to 10.5.  The cat

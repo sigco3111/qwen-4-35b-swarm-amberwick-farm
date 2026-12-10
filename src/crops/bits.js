@@ -6,8 +6,8 @@
 // vertex) and a tumble rotation about a random axis. update() therefore allocates and computes
 // nothing at all; flush() only marks the slots written during the last batch for upload.
 //
-// ROUND 3 (DESIGN 21.2): the pool went 6 000 -> 24 000. PROMPT.md asks for [...]
-// ; 200 000 quads is 400 000 triangles, which is a third of the whole 1 300 000
+// ROUND 3 (DESIGN 21.2): the pool went 6 000 -> 24 000. PROMPT.md asks for "about 200 000 bits in
+// the air at once"; 200 000 quads is 400 000 triangles, which is a third of the whole 1 300 000
 // frame budget for grain that is two or three pixels wide. 24 000 is 48 000 triangles (3.7 % of
 // the budget) and is more bits than the eye can count in a 3 m swath - about 8 per clump over a
 // 3 000 clump swing. It is still GPU-analytic and it still compacts on ring wrap.

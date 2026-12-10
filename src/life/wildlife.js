@@ -12,7 +12,7 @@ import { P, isNight, daylight } from './places.js';
 import { groundY } from './herd.js';
 
 /**
- * Round 7 (b124, PROMPT 7 [...]): the brief asks for **at
+ * Round 7 (b124, PROMPT 7 "the world must feel full"): the brief asks for **at
  * least 60 butterflies and bees within 40 m**.  Round 6 measured 46 + 20 = 66
  * within 30 m of the spawn, which passes, but the number that matters is what
  * the player SEES from the default view, and at 30 m a 0.22 m butterfly is four

@@ -333,8 +333,8 @@ export const SKY_ELEVATIONS_GOLDEN_R8 = [0, 6, 12, 20, 32, 60, 90];
  * camera, top edge +35 deg) the top box read rgb(174.7,140.8,161.9) **hue 322.7 sat 0.194** -
  * dusty mauve-pink over orange, because the whole band 12-32 deg was the rose-to-violet blend and
  * round 8's cool anchor sat at 32, above almost every pixel an eye-level frame holds. DESIGN 27.2
- * row P12 wants hue 195-240 sat >= 0.22 in that box, and `PROMPT.md` 11 wants [...]
- * .
+ * row P12 wants hue 195-240 sat >= 0.22 in that box, and `PROMPT.md` 11 wants "a blue sky fading
+ * to warm haze at the horizon".
  *
  * The ladder keeps SEVEN steps (land's `sky.js` reads `elevationsOf('golden')` into `uE[7]` and
  * resamples the other three phases onto it - the signature of `elevationsOf` does not change):

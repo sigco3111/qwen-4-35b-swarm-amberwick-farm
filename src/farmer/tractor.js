@@ -283,7 +283,7 @@ function buildShell() {
      dark, so at 4 m it floated: the wheels touched the soil and the space
      between them and the belly was lit exactly like the open yard. Two flat
      slabs under the whole footprint - a wide mid-dark one and a narrower
-     darker one under the axles - are the [...] PROMPT 11 asks
+     darker one under the axles - are the "dark contact line" PROMPT 11 asks
      of everything, and they cost 24 triangles. They sit at y 0.02/0.05 so the
      ground never z-fights them and the tyres (radius 0.45/0.70) cover their
      ends from every side. */

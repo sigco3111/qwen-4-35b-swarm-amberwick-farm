@@ -1072,7 +1072,7 @@ function makeClouds() {
   return { group, mesh, uni, cumulus, cards, cirrusMesh: cmesh, cirrusMat: cmat, meta: cmeta, scan: atlas.scan };
 }
 
-/* ROUND 7 (b117, PROMPT 3 and 8): [...] and a postcard sky. A cumulus
+/* ROUND 7 (b117, PROMPT 3 and 8): "wispy clouds lit warm from below" and a postcard sky. A cumulus
    has a LIT TOP and a SHADED BASE, and the base is not white - it is the colour of the sky it is
    backed by, so at golden hour it is a cool grey-violet and the top is warm white. Round 6 had the
    base as #c9d4e0, a pale blue, which is why the clouds read as flat white blobs. */

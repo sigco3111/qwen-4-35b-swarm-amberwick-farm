@@ -98,7 +98,7 @@ Then open http://localhost:8000.
 
 ## Notes
 
-- The code is exactly what Qwen wrote, with one change: short quotes from the prompt were removed from the code comments and replaced with `[...]`. The game itself is unchanged. The comments still refer to prompt sections (see `PROMPT.md`), rounds and design notes by number.
+- `src/` is exactly what Qwen wrote in round 21, comments included. The comments refer to prompt sections (see `PROMPT.md`), rounds and design notes by number.
 - `PROMPT.md` says to load three.js from `../../vendor/`. That was the folder layout during the run. In this repo it is `./vendor/`.
 - `vendor/` holds the parts of [three.js](https://threejs.org) r187 the game uses (MIT licence, see `vendor/LICENSE`). The import map in `index.html` was changed to point at this local copy.
 

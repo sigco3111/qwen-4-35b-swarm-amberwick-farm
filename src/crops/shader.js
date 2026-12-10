@@ -177,7 +177,7 @@ varying float vAO;
 `;
 
 // ---------------------------------------------------------------- the gust crest (round 5, b79)
-// PROMPT 4: [...] Round 4 used
+// PROMPT 4: "Gusts roll across the field as visible waves with a pale sheen." Round 4 used
 // `max(0, sin)` over a 15 m and a 19 m wavelength, which is positive over half the field at any
 // instant: it washed the whole field pale at once and no BAND was ever visible in a shot.
 //
@@ -454,7 +454,7 @@ const VERT_BODY = VERT_GUST + `
 		// (uClamp 1.7) is what keeps the last bright pixel of a field under lum 250.
 		cCol = mix( cCol, uGold * ( 1.05 + 0.35 * cPulse ) + vec3( cSpark * 0.55, cSpark * 0.42, cSpark * 0.18 ), aGolden * cHead );
 		// the gust crest: a pale WARM sheen that only exists inside the band, and it lifts the head
-		// value 15 % as well (PROMPT 4: [...] on a visible rolling wave)
+		// value 15 % as well (PROMPT 4: "a pale sheen" on a visible rolling wave)
 		// ROUND 7 (c71): 0.24/0.34 -> 0.12/0.14. cHead is true for role 1, which includes the AWNS
 		// - 3.5 mm triangles at random angles - and a 34 % mix toward #ffe9b4 turned every awn inside
 		// the crest into a pale cream sliver: the scattered paper look at 1-3 m. The wave still reads

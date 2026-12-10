@@ -233,8 +233,8 @@ export function dodge(a, b, c) {
 
 /**
  * core saves the animals' daily state with everything else (b71, round 4;
- * completed and proved in round 7 against PROMPT 13 [...]
- * ).  Still small on purpose - about 700 bytes of JSON for a whole
+ * completed and proved in round 7 against PROMPT 13 "animals' daily state,
+ * everything").  Still small on purpose - about 700 bytes of JSON for a whole
  * day of the farm:
  *
  *   { v: 3, day,

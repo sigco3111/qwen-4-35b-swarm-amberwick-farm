@@ -79,8 +79,8 @@ function mulberry(seed) {
   };
 }
 
-/* ROUND 9 (b136) - BARLEY IS PALER THAN WHEAT, NOT WHITE. PROMPT 4 asks for [...]
-   ; its table head #e6cf92 is 21 % lighter in value than wheat's #d9a63f and its headLit
+/* ROUND 9 (b136) - BARLEY IS PALER THAN WHEAT, NOT WHITE. PROMPT 4 asks for "barley paler with
+   whiskers"; its table head #e6cf92 is 21 % lighter in value than wheat's #d9a63f and its headLit
    #f6e8bc is 92 % of white, so at 2 m the whole field rendered as a cream mop-head
    (shots/farm-072245-19785-06.png). Every tone of a shifted crop is walked DOWN in value - a value
    shift of the table's own hexes, which DESIGN 27.5 allows, never a new one. */

@@ -784,7 +784,7 @@ function animal(t, f0, f1, dur, bands, peak) {
 }
 
 /* ------------------------------------------------ROUND 6 (row 8): distant thunder
-   PROMPT 8 asks for [...] and the round 6 brief asks for the thunder to be
+   PROMPT 8 asks for "thunder and lightning" and the round 6 brief asks for the thunder to be
    **panned and delayed by the distance to the strike**. Land's storm puts the bolt 260 m out and
    95 m up (a 277 m slant) and calls `Audio.play('thunder')` 0.4-1.2 s later with no numbers, so
    the voice now takes them:
@@ -1363,7 +1363,7 @@ export function setMusic(on) {
 export function toggleMusic() { setMusic(!musicOn); return musicOn; }
 
 /**
- * The wind bed (PROMPT 12: [...]). Round 4 set this **once**, at
+ * The wind bed (PROMPT 12: "wind, stronger in gusts and storms"). Round 4 set this **once**, at
  * the first user gesture, and never again - so a storm sounded exactly like a calm morning.
  * `wind:set` from land's weather (2.5 Hz) drives it now and `mixTick()` polls `S.wind` behind
  * it, so the bed follows the gusts and the 1.6x storm multiplier whether or not the event fires.
@@ -1602,7 +1602,7 @@ export function setCrickets(v) {
 // ------------------------------------------------ROUND 5 (P1-4): indoor muffling and the mix tick
 
 /**
- * **Indoor muffling (PROMPT 8: [...]).** While the player is inside
+ * **Indoor muffling (PROMPT 8: "Indoors the rain sounds muffled").** While the player is inside
  * a building a 700 Hz lowpass sits on the master and the outdoor beds (wind, birds, crickets)
  * drop 8 dB. Both ease over ~0.25 s, so walking through the farmhouse door is a fade and not a
  * click. `World.isIndoor()` is the source of truth; `S.indoors` is what land writes every frame
@@ -1931,8 +1931,8 @@ on('game:won', () => {
  * ROUND 13 (C5) - **THE BIG HARVEST BELL WAS SILENT.** farmer's bell interaction
  * (`src/farmer/interact.js:370`) emits `bell:ring { n }` when the player presses E at land's bronze
  * bell on the north-west ridge, and **nothing in audio.js listened to it**: the `bell` voice only
- * ever ran on `game:won`. So PROMPT 5.5's finale - [...]
- * - cut 27 032 plants in total silence, which I proved this round
+ * ever ran on `game:won`. So PROMPT 5.5's finale - "one press at the bell ... thousands of bits
+ * rain down into a golden carpet" - cut 27 032 plants in total silence, which I proved this round
  * (`DBG.ringBell()` cut 27 032 and `DBG.audio().bell.played` stayed **0**).
  *
  * The voice has existed since round 4 (128 Hz plus three inharmonic partials over a hum, peak

@@ -491,7 +491,7 @@ function waterMaterial() {
          hexes were value-separated 2.5x in linear luminance and measured 33.9 / 40.5 / 36.8 on
          screen, because two of the three bands were 1-3 m wide and off the frame (see the band
          block). The placement is fixed there; here the three are re-valued so that the shallow end
-         is a WARM GREEN (PROMPT: [...]), the mid a true TEAL and the
+         is a WARM GREEN (PROMPT: "shallow warm-green at the shore"), the mid a true TEAL and the
          deep a dark SLATE, each one a clear value step below the next:
            uDeep  #22343f  hue 202  the deep centre, the darkest thing on the pond
            uMid   #3d6070  hue 197  the mid water, teal, the widest band

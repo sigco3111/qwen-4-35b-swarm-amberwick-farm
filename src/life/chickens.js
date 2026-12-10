@@ -735,7 +735,7 @@ export function eggCount() {
 
 // --------------------------------------------------------------- the save ---
 /**
- * Round 7 (b123 / PROMPT 13 [...]): WHICH HENS ARE
+ * Round 7 (b123 / PROMPT 13 "animals' daily state, everything"): WHICH HENS ARE
  * IN THE COOP AND WHICH ARE OUT.  A hen's state is derived from the time of day
  * every frame, so on its own it would be redundant - but the *position* is not,
  * and a hen that was roosting at the run when the tab closed should still be

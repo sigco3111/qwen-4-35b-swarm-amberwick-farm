@@ -1,7 +1,7 @@
 // The round minimap (DESIGN.md 14, round 5 brief P1-3 / b77).
 //
-// PROMPT 13 wants [...]
-// . Round 4 drew a green circle with yellow rectangles; round 5 draws
+// PROMPT 13 wants "fields, lanes, buildings, the pond, the machines, the dog, animals,
+// eggs, crows and you". Round 4 drew a green circle with yellow rectangles; round 5 draws
 // a MAP:
 //   * every field in its own crop colour, with the harvested fraction as a darker fill
 //     level climbing from the north edge;

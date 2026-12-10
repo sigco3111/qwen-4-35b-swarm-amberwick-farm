@@ -434,7 +434,7 @@ export function writeDots(dots, i) {
 
 // --------------------------------------------------------------- the save ---
 /**
- * Round 7 (PROMPT 13, [...]): the five cows'
+ * Round 7 (PROMPT 13, "animals' daily state, everything"): the five cows'
  * MILKED-TODAY flags **and where each of them is grazing**.  The flags were in
  * the save since round 4; the positions were not, so a Continue put all five
  * back at their random spawn points instead of where they had wandered to.

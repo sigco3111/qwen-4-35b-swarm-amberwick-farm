@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
 // THE SALE POUR (round 5, brief P0-1 / backlog b74).
 //
-// PROMPT 2.3: [...]
-// 
+// PROMPT 2.3: "Walk to the farm trailer by the barn and press E: the sack pours a
+// golden stream into the trailer, the grain piles up, and money counts up."
 //
 // farmer owns the 3D pour (interact.js grainPour) and land owns the trailer mesh
 // and its pile; neither is mine to edit, and from the player's eye the 6 cm cubes
